@@ -1,0 +1,11 @@
+### PocoZip.dll
+PocoZip.dll:     file format pei-i386
+Magic			010b	(PE32)
+ImageBase		10000000
+MajorSubsystemVersion	5
+MinorSubsystemVersion	1
+Subsystem		00000003	(Windows CUI)
+	DLL Name: PocoFoundation.dll
+	DLL Name: MSVCP100.dll
+	DLL Name: MSVCR100.dll
+	DLL Name: KERNEL32.dll

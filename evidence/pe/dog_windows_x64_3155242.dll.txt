@@ -1,0 +1,8 @@
+### dog_windows_x64_3155242.dll
+dog_windows_x64_3155242.dll:     file format pei-x86-64
+Magic			020b	(PE32+)
+ImageBase		0000000002000000
+MajorSubsystemVersion	5
+MinorSubsystemVersion	2
+Subsystem		00000002	(Windows GUI)
+	DLL Name: KERNEL32.dll

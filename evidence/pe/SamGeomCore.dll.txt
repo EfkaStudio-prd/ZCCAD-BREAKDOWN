@@ -1,0 +1,18 @@
+### SamGeomCore.dll
+SamGeomCore.dll:     file format pei-i386
+Magic			010b	(PE32)
+ImageBase		10000000
+MajorSubsystemVersion	5
+MinorSubsystemVersion	1
+Subsystem		00000003	(Windows CUI)
+	DLL Name: KERNEL32.dll
+	DLL Name: USER32.dll
+	DLL Name: WINSPOOL.DRV
+	DLL Name: ADVAPI32.dll
+	DLL Name: WS2_32.dll
+	DLL Name: PSAPI.DLL
+	DLL Name: MSVCP100.dll
+	DLL Name: MSVCR100.dll
+	[20515] +base[20516]  5023 ?MagicNumber@FSD_BinaryFile@@CAPBDXZ
+	[20516] +base[20517]  5024 ?MagicNumber@FSD_CmpFile@@CAPBDXZ
+	[20517] +base[20518]  5025 ?MagicNumber@FSD_File@@CAPBDXZ
