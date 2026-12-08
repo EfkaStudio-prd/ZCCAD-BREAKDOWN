@@ -1,0 +1,31 @@
+### SharpGL.dll
+
+SHA-256: 0f1e30f5c7c988c085c1ba8c619467b7ea75a364dcf2ce276e00132748c9f88e
+Size:    365568 bytes
+Machine: 0x014c (IMAGE_FILE_MACHINE_I386)
+Timestamp: 2023-09-18T03:22:59 UTC
+Subsystem: 3
+ImageBase: 0x10000000
+EntryPoint: 0x5ab3a
+Characteristics: 0x2022
+
+Sections:
+  .text    VA=0x00002000 VSize=0x00058b60 Raw=0x00000200 RawSize=0x00058c00 Flags=0x60000020
+  .rsrc    VA=0x0005c000 VSize=0x000003a4 Raw=0x00058e00 RawSize=0x00000400 Flags=0x40000040
+  .reloc   VA=0x0005e000 VSize=0x0000000c Raw=0x00059200 RawSize=0x00000200 Flags=0x42000040
+
+Imports:
+  mscoree.dll: _CorDllMain
+
+VersionInfo:
+  Assembly Version: 2.4.0.0
+  Comments: SharpGL Core
+  CompanyName: Dave Kerr
+  FileDescription: SharpGL
+  FileVersion: 2.4.0.0
+  InternalName: SharpGL.dll
+  LegalCopyright: Copyright © Dave Kerr 2015
+  LegalTrademarks: 
+  OriginalFilename: SharpGL.dll
+  ProductName: SharpGL
+  ProductVersion: 2.4.0.0

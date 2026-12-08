@@ -1,5 +1,10 @@
 # ZCCAD static reverse-engineering findings
 
+> **Superseded (2026-12-08).** This is an earlier high-level pass. The
+> current analysis is `01-architecture.md` .. `11-gaps-and-open-questions.md`.
+> Some paths here refer to an external LetterLab workspace and do not
+> exist in this repo. Kept for history only.
+
 Date: 2026-11-18. Scope: local S528 vendor installation, supplied manuals/config/G-code and prior LetterLab analysis. Read-only. No vendor binary/settings were modified and no license mechanism was bypassed.
 
 ## Artifact identity

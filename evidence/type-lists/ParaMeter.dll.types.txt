@@ -1,7 +1,0 @@
-Class <Module>
-Class DotfuscatorAttribute
-Class ParaMeter.Key
-Class ParaMeter.password
-Class ParaMeter.UserControlPara
-Class ParaMeter.Class1
-Class ParaMeter.IniFile

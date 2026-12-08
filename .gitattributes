@@ -1,0 +1,12 @@
+# Normalize text, keep binaries intact
+* text=auto
+
+*.pdb binary
+*.ico binary
+*.jpg binary
+*.png binary
+*.dxf -text
+*.gcode text
+*.ini text
+*.cs text
+*.py text

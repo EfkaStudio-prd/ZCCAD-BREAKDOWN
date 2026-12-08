@@ -1,0 +1,21 @@
+decoder	seed	owning_assembly	hits
+Individual.b	465059797	NestingLibPort.dll	83
+IniFile.b	232796093	ParaMeter.dll	656
+Selections.b	1037016161	3D Print Software S528.exe	757
+TextReaderExtensions.c	786560533	DXFLib.dll	7
+Vector3FloatEx.b	1902820814	MatterLib.dll	116
+
+skipped: 13
+low printability 0.25	decompiled/DXFLib/-.cs	'TextReaderExtensions.c("龹鏞矜猥漺猸眽猴", a_)'
+low printability 0.00	decompiled/DXFLib/-.cs	'TextReaderExtensions.c("鿜鏟矍猳漥猺", a_)'
+low printability 0.00	decompiled/DXFLib/-.cs	'TextReaderExtensions.c("鿛鏝矆猲漢", a_)'
+low printability 0.00	decompiled/DXFLib/-.cs	'TextReaderExtensions.c("鿜鏟矍猳漥猺", a_)'
+low printability 0.17	decompiled/DXFLib/DXFLib/DXFDocument.cs	'TextReaderExtensions.c("菀ﾲπ\\u0731\\u0330༥", a_)'
+low printability 0.40	decompiled/DXFLib/DXFLib/DXFDocument.cs	'TextReaderExtensions.c("菤ﾟϜݔ\\u0352", a_)'
+low printability 0.28	decompiled/DXFLib/DXFLib/DXFDocument.cs	'TextReaderExtensions.c("菒ﾔΚݵ\\u0368\\u0f7eͿܡ\\u0366ὴͷݴ\\u036f\\u0f95莔蟯莡뿐菓蟤菳辱菺蟤菨鿿菴蟯莡迿菐蟬菤缟\\u0351ݻʹལ\\u0331ݒ\\u0364ὺ\\u0365ݨ\\u036e༟'
+low printability 0.36	decompiled/DXFLib/DXFLib/DXFDocument.cs	'TextReaderExtensions.c("菅ﾐ\\u0385ݤ\\u0368\\u0f74Ϳݥ\\u0364ἱʹݳͳ\\u0f94莘蟢菩뿅莑蟠菣迴菣螡菨鿼菼蟤菳辑菟蟮菢缙\\u0351ݮ\\u0367\\u0f77ʹݯ\\u0364ἱ\\u0342ݤ\\u'
+low printability 0.00	decompiled/DXFLib/ᜥ.cs	'TextReaderExtensions.c("뻧ꋨꛦꋺ껣拤", a_)'
+low printability 0.00	decompiled/DXFLib/ᜥ.cs	'TextReaderExtensions.c("뻶ꋧꛠꋢ껧", a_)'
+low printability 0.00	decompiled/DXFLib/ᜥ.cs	'TextReaderExtensions.c("뻧ꋨꛦꋺ껣拤", a_)'
+low printability 0.50	decompiled/DXFLib/ᝂ.cs	'TextReaderExtensions.c("琧簉䰝㑱㑺౸", a_)'
+low printability 0.67	decompiled/ParaMeter/ParaMeter/password.cs	'IniFile.b("\\u009e즿퀶", a_)'

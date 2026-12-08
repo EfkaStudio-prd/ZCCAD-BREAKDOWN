@@ -1,0 +1,73 @@
+Controls=button1=Auto generate base plate
+Controls=button2=Import
+Controls=button3=Export
+Controls=button58=Open
+Controls=button59=Save
+Controls=button4=Combine
+Controls=button5=Break Up
+Controls=button7=floor
+Controls=button6=To page
+Controls=button9=Machine layout size
+Controls=label1=Width
+Controls=label2=High
+Controls=button49=OK
+Controls=button10=Horizontal mirroring
+Controls=checkBox2=Toolbar
+Controls=checkBox1=Status Bar
+Controls=button12=3D preview
+Controls=button11=WiFi transmission
+Controls=button8=Language
+Controls=label8=Width
+Controls=label7=High
+Controls=label9=Rotate
+Controls=button48=OK
+Controls=checkBox3=Ratio
+Controls=button53=Menu Hidden
+Controls=button15=Copy
+Controls=button14=Generate bottom panel
+Controls=button13=Panel selection
+Controls=button18=Horizontal Mirror
+Controls=button17=Vertical Mirror
+Controls=button19=WiFi transmission
+Controls=button16=Align Right
+Controls=button22=Page Center
+Controls=button21=Align Above
+Controls=button23=Align Bottom
+Controls=button29=Combine
+Controls=button28=Break Up
+Controls=button27=Center single line
+Controls=button25=Error detection
+Controls=button20=Align Middle
+Controls=button54=Menu Hidden
+Controls=button26=Font
+Controls=button24=Language
+Controls=button31=Combine
+Controls=button33=WiFi transmission
+Controls=button32=WiFi transmission
+Controls=button55=Menu Hidden
+Controls=button37=Line
+Controls=button35=Polygon
+Controls=button36=Circle
+Controls=button43=Welding
+Controls=button42=Ungroup
+Controls=button41=Offset
+Controls=button39=Line segmentation
+Controls=button40=Lock Graph
+Controls=button38=Start point editing
+Controls=button47=Combine
+Controls=button45=Break Up
+Controls=button46=Center single line
+Controls=button44=Error detection
+Controls=button50=Layout
+Controls=button51=Fill
+Controls=button52=Button cancelled
+Controls=button62=Page Center
+Controls=button61=panel
+Controls=button60=bottom outlet
+Controls=button57=Print Order Editing
+Controls=button56=Menu Hidden
+Controls=button30=Break Up
+Controls=button34=rectangle
+Controls=button114=Rotate
+Controls=button14=2 Num
+Controls=button15=3 Num

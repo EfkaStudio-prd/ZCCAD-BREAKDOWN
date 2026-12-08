@@ -1,0 +1,29 @@
+### netDxf.dll
+
+SHA-256: a44c2e124780b2ed3bc089749dafa75dd61f156809ba1dfd89a3e1eabef30173
+Size:    604672 bytes
+Machine: 0x014c (IMAGE_FILE_MACHINE_I386)
+Timestamp: 2016-11-08T10:38:29 UTC
+Subsystem: 3
+ImageBase: 0x400000
+EntryPoint: 0x9501e
+Characteristics: 0x2102
+
+Sections:
+  .text    VA=0x00002000 VSize=0x00093024 Raw=0x00000200 RawSize=0x00093200 Flags=0x60000020
+  .rsrc    VA=0x00096000 VSize=0x00000350 Raw=0x00093400 RawSize=0x00000400 Flags=0x40000040
+  .reloc   VA=0x00098000 VSize=0x0000000c Raw=0x00093800 RawSize=0x00000200 Flags=0x42000040
+
+Imports:
+  mscoree.dll: _CorDllMain
+
+VersionInfo:
+  Assembly Version: 2.0.1.0
+  Comments: .net Dxf Reader-Writer
+  FileDescription: netDxf
+  FileVersion: 2.0.1.0
+  InternalName: netDxf.dll
+  LegalCopyright: Daniel Carvajal ©  2016
+  OriginalFilename: netDxf.dll
+  ProductName: netDxf
+  ProductVersion: 2.0.1.0

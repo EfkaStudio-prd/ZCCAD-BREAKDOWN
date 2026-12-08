@@ -1,0 +1,31 @@
+### INDALLB.dll
+
+SHA-256: bc0bd8b043ef897de6aa782502caa38eea3cced36b44d78904cf2708cab27e2f
+Size:    38400 bytes
+Machine: 0x014c (IMAGE_FILE_MACHINE_I386)
+Timestamp: 2021-11-02T02:00:20 UTC
+Subsystem: 3
+ImageBase: 0x10000000
+EntryPoint: 0xacb6
+Characteristics: 0x2022
+
+Sections:
+  .text    VA=0x00002000 VSize=0x00008cbc Raw=0x00000200 RawSize=0x00008e00 Flags=0x60000020
+  .rsrc    VA=0x0000c000 VSize=0x0000038c Raw=0x00009000 RawSize=0x00000400 Flags=0x40000040
+  .reloc   VA=0x0000e000 VSize=0x0000000c Raw=0x00009400 RawSize=0x00000200 Flags=0x42000040
+
+Imports:
+  mscoree.dll: _CorDllMain
+
+VersionInfo:
+  Assembly Version: 0.0.0.2
+  Comments: 
+  CompanyName: Microsoft
+  FileDescription: INDALLB
+  FileVersion: 0.0.0.2
+  InternalName: INDALLB.dll
+  LegalCopyright: Copyright © Microsoft 2020
+  LegalTrademarks: 
+  OriginalFilename: INDALLB.dll
+  ProductName: INDALLB
+  ProductVersion: 0.0.0.2

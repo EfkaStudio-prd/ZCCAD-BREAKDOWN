@@ -1,0 +1,17 @@
+<Module>
+INDALLB.AlarmMessage
+INDALLB.CADShow
+INDALLB.CadEntity
+INDALLB.CadBlock
+INDALLB.IElectrical
+INDALLB.ILamp
+INDALLB.Combo
+INDALLB.Lamp
+INDALLB.Button
+INDALLB.Numerical
+INDALLB.StatusShow
+style
+style
+Option
+DataType
+status

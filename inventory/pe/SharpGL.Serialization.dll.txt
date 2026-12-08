@@ -1,0 +1,31 @@
+### SharpGL.Serialization.dll
+
+SHA-256: 74a55270f4f70ec3b8db72ce17dad21fd84f6ad037e5fa321c9a4e5a485ff2dd
+Size:    22528 bytes
+Machine: 0x014c (IMAGE_FILE_MACHINE_I386)
+Timestamp: 2023-09-18T03:22:59 UTC
+Subsystem: 3
+ImageBase: 0x10000000
+EntryPoint: 0x6fb6
+Characteristics: 0x2022
+
+Sections:
+  .text    VA=0x00002000 VSize=0x00004fbc Raw=0x00000200 RawSize=0x00005000 Flags=0x60000020
+  .rsrc    VA=0x00008000 VSize=0x000003e0 Raw=0x00005200 RawSize=0x00000400 Flags=0x40000040
+  .reloc   VA=0x0000a000 VSize=0x0000000c Raw=0x00005600 RawSize=0x00000200 Flags=0x42000040
+
+Imports:
+  mscoree.dll: _CorDllMain
+
+VersionInfo:
+  Assembly Version: 2.4.0.0
+  Comments: 
+  CompanyName: Dave Kerr
+  FileDescription: SharpGL.Serialization
+  FileVersion: 2.4.0.0
+  InternalName: SharpGL.Serialization.dll
+  LegalCopyright: Copyright © Dave Kerr 2015
+  LegalTrademarks: 
+  OriginalFilename: SharpGL.Serialization.dll
+  ProductName: SharpGL
+  ProductVersion: 2.4.0.0

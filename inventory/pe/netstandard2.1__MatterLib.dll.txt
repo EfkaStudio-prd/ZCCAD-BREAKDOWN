@@ -1,0 +1,29 @@
+### MatterLib.dll
+
+SHA-256: 497ae2459f04740715c655b5a84e4af8c3af403c4ced78f02d6e5b855db8b0af
+Size:    164864 bytes
+Machine: 0x014c (IMAGE_FILE_MACHINE_I386)
+Timestamp: 2055-05-23T13:17:51 UTC
+Subsystem: 3
+ImageBase: 0x10000000
+EntryPoint: 0x29b66
+Characteristics: 0x2022
+
+Sections:
+  .text    VA=0x00002000 VSize=0x00027b6c Raw=0x00000200 RawSize=0x00027c00 Flags=0x60000020
+  .rsrc    VA=0x0002a000 VSize=0x0000031c Raw=0x00027e00 RawSize=0x00000400 Flags=0x40000040
+  .reloc   VA=0x0002c000 VSize=0x0000000c Raw=0x00028200 RawSize=0x00000200 Flags=0x42000040
+
+Imports:
+  mscoree.dll: _CorDllMain
+
+VersionInfo:
+  Assembly Version: 1.0.0.0
+  CompanyName: MatterLib
+  FileDescription: MatterLib
+  FileVersion: 1.0.0.0
+  InternalName: MatterLib.dll
+  LegalCopyright:  
+  OriginalFilename: MatterLib.dll
+  ProductName: MatterLib
+  ProductVersion: 1.0.0

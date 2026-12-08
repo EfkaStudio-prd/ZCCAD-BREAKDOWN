@@ -1,0 +1,31 @@
+### Newtonsoft.Json.dll
+
+SHA-256: 9cc3e3b5f018963554674be86b2a77fac12ec62f97a9fdf7ba818fb5408e6ff6
+Size:    580880 bytes
+Machine: 0x014c (IMAGE_FILE_MACHINE_I386)
+Timestamp: 2073-01-12T11:36:42 UTC
+Subsystem: 3
+ImageBase: 0x10000000
+EntryPoint: 0x8c306
+Characteristics: 0x2022
+
+Sections:
+  .text    VA=0x00002000 VSize=0x0008a3e0 Raw=0x00000200 RawSize=0x0008a400 Flags=0x60000020
+  .rsrc    VA=0x0008e000 VSize=0x000004b4 Raw=0x0008a600 RawSize=0x00000600 Flags=0x40000040
+  .reloc   VA=0x00090000 VSize=0x0000000c Raw=0x0008ac00 RawSize=0x00000200 Flags=0x42000040
+
+Imports:
+  mscoree.dll: _CorDllMain
+
+VersionInfo:
+  Assembly Version: 13.0.0.0
+  Comments: Json.NET is a popular high-performance JSON framework for .NET
+  CompanyName: Newtonsoft
+  FileDescription: Json.NET .NET 2.0
+  FileVersion: 13.0.3.27908
+  InternalName: Newtonsoft.Json.dll
+  LegalCopyright: Copyright © James Newton-King 2008
+  LegalTrademarks: 
+  OriginalFilename: Newtonsoft.Json.dll
+  ProductName: Json.NET
+  ProductVersion: 13.0.3+0a2e291c0d9c0c7675d445703e51750363a549ef

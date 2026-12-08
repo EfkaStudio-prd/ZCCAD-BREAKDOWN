@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>LitCAD</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>True</UseWindowsForms>
+    <TargetFramework>net47</TargetFramework>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="-.protect" />
+    <EmbeddedResource Include="-.protect" LogicalName=".protect" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="lcdb">
+      <HintPath>..\..\..\Downloads\3D Print Software S528\3D Print Software S528\S528\lcdb.dll</HintPath>
+    </Reference>
+    <Reference Include="LitMath">
+      <HintPath>..\..\..\Downloads\3D Print Software S528\3D Print Software S528\S528\LitMath.dll</HintPath>
+    </Reference>
+    <Reference Include="clipper_library">
+      <HintPath>..\..\..\Downloads\3D Print Software S528\3D Print Software S528\S528\clipper_library.dll</HintPath>
+    </Reference>
+    <Reference Include="lcinterface">
+      <HintPath>..\..\..\Downloads\3D Print Software S528\3D Print Software S528\S528\lcinterface.dll</HintPath>
+    </Reference>
+    <Reference Include="OutPutG">
+      <HintPath>..\..\..\Downloads\3D Print Software S528\3D Print Software S528\S528\OutPutG.dll</HintPath>
+    </Reference>
+    <Reference Include="NestingLibPort">
+      <HintPath>..\..\..\Downloads\3D Print Software S528\3D Print Software S528\S528\NestingLibPort.dll</HintPath>
+    </Reference>
+    <Reference Include="SharpGL.SceneGraph">
+      <HintPath>..\..\..\Downloads\3D Print Software S528\3D Print Software S528\S528\SharpGL.SceneGraph.dll</HintPath>
+    </Reference>
+    <Reference Include="netDxf">
+      <HintPath>..\..\..\Downloads\3D Print Software S528\3D Print Software S528\S528\netDxf.dll</HintPath>
+    </Reference>
+    <Reference Include="DXFLib">
+      <HintPath>..\..\..\Downloads\3D Print Software S528\3D Print Software S528\S528\DXFLib.dll</HintPath>
+    </Reference>
+    <Reference Include="MatterLib">
+      <HintPath>..\..\..\Downloads\3D Print Software S528\3D Print Software S528\S528\MatterLib.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

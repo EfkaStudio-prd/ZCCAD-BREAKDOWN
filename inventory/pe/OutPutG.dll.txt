@@ -1,0 +1,28 @@
+### OutPutG.dll
+
+SHA-256: b0bf0bb1941223bd90806ac3f75d7600165457f21fcc02c4a19118d63a3d05d6
+Size:    381952 bytes
+Machine: 0x014c (IMAGE_FILE_MACHINE_I386)
+Timestamp: 2024-05-29T03:51:44 UTC
+Subsystem: 3
+ImageBase: 0x400000
+EntryPoint: 0x5eabe
+Characteristics: 0x2102
+
+Sections:
+  .text    VA=0x00002000 VSize=0x0005cac4 Raw=0x00000200 RawSize=0x0005cc00 Flags=0x60000020
+  .rsrc    VA=0x00060000 VSize=0x000002f8 Raw=0x0005ce00 RawSize=0x00000400 Flags=0x40000040
+  .reloc   VA=0x00062000 VSize=0x0000000c Raw=0x0005d200 RawSize=0x00000200 Flags=0x42000040
+
+Imports:
+  mscoree.dll: _CorDllMain
+
+VersionInfo:
+  Assembly Version: 1.0.0.0
+  FileDescription: OutPutG
+  FileVersion: 1.0.0.0
+  InternalName: OutPutG.dll
+  LegalCopyright: Copyright ©  2023
+  OriginalFilename: OutPutG.dll
+  ProductName: OutPutG
+  ProductVersion: 1.0.0.0

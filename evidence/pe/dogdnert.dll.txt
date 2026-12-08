@@ -1,9 +1,0 @@
-### dogdnert.dll
-dogdnert.dll:     file format pei-i386
-Magic			010b	(PE32)
-ImageBase		10000000
-MajorSubsystemVersion	6
-MinorSubsystemVersion	0
-Subsystem		00000002	(Windows GUI)
-	DLL Name: USER32.dll
-	DLL Name: KERNEL32.dll

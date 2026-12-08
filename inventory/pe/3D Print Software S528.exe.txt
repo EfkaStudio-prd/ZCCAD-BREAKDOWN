@@ -1,0 +1,33 @@
+### 3D Print Software S528.exe
+
+SHA-256: c5e71d26e50d55ee10d8c8b483b98e293d930899f69140f1c090fa4bdacc7490
+Size:    4749568 bytes
+Machine: 0x014c (IMAGE_FILE_MACHINE_I386)
+Timestamp: 1970-01-01T00:00:00 UTC
+Subsystem: 2
+ImageBase: 0x400000
+EntryPoint: 0x2b592b
+Characteristics: 0x010e
+
+Sections:
+  .text    VA=0x00001000 VSize=0x002b5000 Raw=0x00000400 RawSize=0x002b4a00 Flags=0x60000020
+  .data    VA=0x002b6000 VSize=0x00001000 Raw=0x002b4e00 RawSize=0x00001000 Flags=0xc0000040
+  .import  VA=0x002b7000 VSize=0x00000200 Raw=0x002b5e00 RawSize=0x00000200 Flags=0x40000040
+  .reloc   VA=0x002b8000 VSize=0x00000200 Raw=0x002b6000 RawSize=0x00000200 Flags=0x42000040
+  .rsrc    VA=0x002b9000 VSize=0x001d1600 Raw=0x002b6200 RawSize=0x001d1600 Flags=0x40000040
+
+Imports:
+  mscoree.dll: _CorExeMain
+
+VersionInfo:
+  Assembly Version: 1.0.0.0
+  Comments: 
+  CompanyName: 
+  FileDescription: LitCAD
+  FileVersion: 1.0.0.0
+  InternalName: LitCAD.exe
+  LegalCopyright: Copyright ©  2017
+  LegalTrademarks: 
+  OriginalFilename: LitCAD.exe
+  ProductName: LitCAD
+  ProductVersion: 1.0.0.0

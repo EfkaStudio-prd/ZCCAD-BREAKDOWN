@@ -1,0 +1,38 @@
+### dogdnert_x64.dll
+
+SHA-256: deff3c095623bf36431ecd2b51890faad09be0f004a434b58d27d1a33d2a7855
+Size:    402716 bytes
+Machine: 0x8664 (IMAGE_FILE_MACHINE_AMD64)
+Timestamp: 2020-08-10T07:13:40 UTC
+Subsystem: 2
+ImageBase: 0x180000000
+EntryPoint: 0x19edc
+Characteristics: 0x2022
+
+Sections:
+  .text    VA=0x00001000 VSize=0x00046770 Raw=0x00000400 RawSize=0x00046800 Flags=0x60000020
+  .rdata   VA=0x00048000 VSize=0x0001520c Raw=0x00046c00 RawSize=0x00015400 Flags=0x40000040
+  .data    VA=0x0005e000 VSize=0x000057b8 Raw=0x0005c000 RawSize=0x00001600 Flags=0xc0000040
+  .pdata   VA=0x00064000 VSize=0x00003e94 Raw=0x0005d600 RawSize=0x00004000 Flags=0x40000040
+  _RDATA   VA=0x00068000 VSize=0x00000094 Raw=0x00061600 RawSize=0x00000200 Flags=0x40000040
+  .rsrc    VA=0x00069000 VSize=0x000003d8 Raw=0x00061800 RawSize=0x00000400 Flags=0xc0000040
+  .reloc   VA=0x0006a000 VSize=0x00000750 Raw=0x00061c00 RawSize=0x00000800 Flags=0x42000040
+
+Imports:
+  USER32.dll: GetWindowThreadProcessId, EnumWindows, SetWindowLongPtrA, GetWindowLongPtrA, DefWindowProcA
+  KERNEL32.dll: InterlockedFlushSList, OutputDebugStringA, InitializeCriticalSection, MoveFileExW, DeleteFileW, IsBadReadPtr, CloseHandle, DuplicateHandle, WaitForSingleObject, CreateMutexA, GetCurrentProcess, GetCurrentProcessId, ExitProcess, CreateThread, GetCurrentThreadId, OpenThread, SuspendThread, ResumeThread, VirtualQueryEx, GetModuleHandleA, GetProcAddress, LoadLibraryA, CreateToolhelp32Snapshot, Thread32First, Thread32Next, Module32First, Module32Next, GetEnvironmentVariableW, FindClose, FindFirstFileW, FindNextFileW, GetSystemDirectoryW, GetWindowsDirectoryW, GetModuleFileNameW, MultiByteToWideChar, HeapAlloc, GetProcessHeap, HeapFree, HeapReAlloc, GetFileInformationByHandle
+
+Exports (2):
+     1 0x000021d0 haspdnert_dispatch
+     2 0x00001c70 haspdnert_dispatch_ctx
+
+VersionInfo:
+  CompanyName: Thales Group
+  FileDescription: SuperDog Envelope Runtime for Microsoft .NET
+  FileVersion: 4.10
+  InternalName: dogdnert_x64.dll
+  LegalCopyright: (c) 2020 Thales Group.
+  OriginalFilename: dogdnert_x64.dll
+  Originator:  
+  ProductName: SuperDog Envelope Runtime for Microsoft .NET
+  ProductVersion: 4.10

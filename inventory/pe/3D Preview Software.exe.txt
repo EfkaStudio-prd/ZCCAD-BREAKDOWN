@@ -1,0 +1,35 @@
+### 3D Preview Software.exe
+
+SHA-256: 41797cea381073b85ddaa3708d1f14e494e799d9a99c77224c3f77be051eb57e
+Size:    272327453 bytes
+Machine: 0x8664 (IMAGE_FILE_MACHINE_AMD64)
+Timestamp: 2024-06-17T06:19:26 UTC
+Subsystem: 2
+ImageBase: 0x140000000
+EntryPoint: 0xb310
+Characteristics: 0x0022
+
+Sections:
+  .text    VA=0x00001000 VSize=0x00028800 Raw=0x00000400 RawSize=0x00028800 Flags=0x60000020
+  .rdata   VA=0x0002a000 VSize=0x00012b16 Raw=0x00028c00 RawSize=0x00012c00 Flags=0x40000040
+  .data    VA=0x0003d000 VSize=0x000103f8 Raw=0x0003b800 RawSize=0x00000e00 Flags=0xc0000040
+  .pdata   VA=0x0004e000 VSize=0x000020c4 Raw=0x0003c600 RawSize=0x00002200 Flags=0x40000040
+  _RDATA   VA=0x00051000 VSize=0x0000015c Raw=0x0003e800 RawSize=0x00000200 Flags=0x40000040
+  .rsrc    VA=0x00052000 VSize=0x00006b91 Raw=0x0003ea00 RawSize=0x00006c00 Flags=0x40000040
+  .reloc   VA=0x00059000 VSize=0x00000758 Raw=0x00045600 RawSize=0x00000800 Flags=0x42000040
+
+Imports:
+  USER32.dll: CreateWindowExW, MessageBoxW, MessageBoxA, SystemParametersInfoW, DestroyIcon, SetWindowLongPtrW, GetWindowLongPtrW, GetClientRect, InvalidateRect, ReleaseDC, GetDC, DrawTextW, GetDialogBaseUnits, EndDialog, DialogBoxIndirectParamW, MoveWindow, SendMessageW
+  COMCTL32.dll: 
+  KERNEL32.dll: GetStringTypeW, GetFileAttributesExW, HeapReAlloc, FlushFileBuffers, GetCurrentDirectoryW, IsValidCodePage, GetACP, GetModuleHandleW, MulDiv, GetLastError, SetDllDirectoryW, GetModuleFileNameW, GetProcAddress, GetCommandLineW, GetEnvironmentVariableW, GetOEMCP, ExpandEnvironmentStringsW, CreateDirectoryW, GetTempPathW, WaitForSingleObject, Sleep, GetExitCodeProcess, CreateProcessW, GetStartupInfoW, FreeLibrary, LoadLibraryExW, SetConsoleCtrlHandler, FindClose, FindFirstFileExW, CloseHandle, GetCurrentProcess, LocalFree, FormatMessageW, MultiByteToWideChar, WideCharToMultiByte, GetCPInfo, GetEnvironmentStringsW, FreeEnvironmentStringsW, GetProcessHeap, GetTimeZoneInformation
+  ADVAPI32.dll: OpenProcessToken, GetTokenInformation, ConvertStringSecurityDescriptorToSecurityDescriptorW, ConvertSidToStringSidW
+  GDI32.dll: SelectObject, DeleteObject, CreateFontIndirectW
+
+VersionInfo:
+  Comments: Beijing ThumbPrint Technology Co., Ltd
+  CompanyName: Beijing ThumbPrintTechnology Co., Ltd
+  FileDescription: FFF 3D Word Slicer, Powered by mzy3d.taobao.com
+  FileVersion: 3.6.0.22
+  LegalCopyright: Copyright (C)
+  ProductName: 3D Word Slicer
+  ProductVersion: 3.6.0.1000

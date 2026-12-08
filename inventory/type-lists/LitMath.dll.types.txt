@@ -1,0 +1,11 @@
+<Module>
+LitMath.Utils
+LitMath.Matrix4
+LitMath.Matrix3
+LitMath.Vector3
+LitMath.Vector2
+LitMath.Line2
+LitMath.ViewUtils
+LitMath.Quaternion
+LitMath.Rectangle2
+LitMath.Circle2

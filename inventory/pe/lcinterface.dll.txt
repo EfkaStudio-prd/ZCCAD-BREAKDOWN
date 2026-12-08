@@ -1,0 +1,31 @@
+### lcinterface.dll
+
+SHA-256: f2958ee83a4f8724f08a2237d093b050bb905459dcdbdb53c6c0a3ce541ffbf4
+Size:    6656 bytes
+Machine: 0x014c (IMAGE_FILE_MACHINE_I386)
+Timestamp: 2024-05-26T01:35:01 UTC
+Subsystem: 3
+ImageBase: 0x10000000
+EntryPoint: 0x31ce
+Characteristics: 0x2102
+
+Sections:
+  .text    VA=0x00002000 VSize=0x000011d4 Raw=0x00000200 RawSize=0x00001200 Flags=0x60000020
+  .rsrc    VA=0x00004000 VSize=0x00000388 Raw=0x00001400 RawSize=0x00000400 Flags=0x40000040
+  .reloc   VA=0x00006000 VSize=0x0000000c Raw=0x00001800 RawSize=0x00000200 Flags=0x42000040
+
+Imports:
+  mscoree.dll: _CorDllMain
+
+VersionInfo:
+  Assembly Version: 1.0.0.0
+  Comments: 
+  CompanyName: 
+  FileDescription: lcinterface
+  FileVersion: 1.0.0.0
+  InternalName: lcinterface.dll
+  LegalCopyright: Copyright ©  2018
+  LegalTrademarks: 
+  OriginalFilename: lcinterface.dll
+  ProductName: lcinterface
+  ProductVersion: 1.0.0.0

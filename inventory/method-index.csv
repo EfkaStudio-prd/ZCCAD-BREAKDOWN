@@ -1,0 +1,129 @@
+assembly,class,method,line,signature
+OutPutG.dll,OutKF,OutKF,907,public OutKF()
+OutPutG.dll,OutKF,LoadSetting,933,private static void LoadSetting()
+OutPutG.dll,OutKF,SetDefaultCulture,938,private static void SetDefaultCulture(CultureInfo culture)
+OutPutG.dll,OutKF,getParaOutputG,959,public WorkData getParaOutputG()
+OutPutG.dll,OutKF,FuncInCall,966,public void FuncInCall()
+OutPutG.dll,OutKF,setEnglishText,973,public void setEnglishText(int type = 0)
+OutPutG.dll,OutKF,TextComponentSet,1483,public void TextComponentSet()
+OutPutG.dll,OutKF,TextComponentGet,1674,public void TextComponentGet()
+OutPutG.dll,OutKF,writeGcodePara,1824,public void writeGcodePara()
+OutPutG.dll,OutKF,readMachineP,2003,public void readMachineP()
+OutPutG.dll,OutKF,readGcodePara,2051,public void readGcodePara()
+OutPutG.dll,OutKF,thread_pro_func,2252,public void thread_pro_func()
+OutPutG.dll,OutKF,button48_Click,2296,"private void button48_Click(object sender, EventArgs e)"
+OutPutG.dll,OutKF,writeGcodeHead,2312,private void writeGcodeHead(StreamWriter sw)
+OutPutG.dll,OutKF,writeGcodeCoordinate,2352,private void writeGcodeCoordinate(StreamWriter sw)
+OutPutG.dll,OutKF,writeGcodeTear,2365,private void writeGcodeTear(StreamWriter sw)
+OutPutG.dll,OutKF,writeGcode_G00,2406,"private void writeGcode_G00(StreamWriter sw, double x, double y, bool bStartV = false)"
+OutPutG.dll,OutKF,getCurLayerNum,2442,public void getCurLayerNum()
+OutPutG.dll,OutKF,setColorLayerGlue,2489,private void setColorLayerGlue()
+OutPutG.dll,OutKF,setFillVisible,2633,private void setFillVisible(bool en = true)
+OutPutG.dll,OutKF,getCurGlueDistance,2650,"private double getCurGlueDistance(int f, double d, double dbGlueWidth)"
+OutPutG.dll,OutKF,getSpecialShape,2666,public bool getSpecialShape(StreamWriter sw)
+OutPutG.dll,OutKF,getPreSideFrame,2701,public void getPreSideFrame(ref WorkData wd)
+OutPutG.dll,OutKF,calculatePreSide,2709,"private bool calculatePreSide(StreamWriter sw, WorkData wd, double endX, double endY)"
+OutPutG.dll,OutKF,footStepProcess,2822,"private bool footStepProcess(StreamWriter sw, WorkData wd, int n, double h, int no)"
+OutPutG.dll,OutKF,footStepProcess_horizontal,3097,"private bool footStepProcess_horizontal(StreamWriter sw, WorkData wd, int n, double h, int no)"
+OutPutG.dll,OutKF,preventCurlProcess,3236,"private void preventCurlProcess(StreamWriter sw, WorkData wd, int n, double h)"
+OutPutG.dll,OutKF,preventCurlUpDateCoor,3252,"private void preventCurlUpDateCoor(StreamWriter sw, WorkData wd, int n, double h, bool bExtra_in)"
+OutPutG.dll,OutKF,preventCurlPreSide,3457,"private void preventCurlPreSide(StreamWriter sw, WorkData wd, int n, double h, bool bExtra_in, int iOffsetNum)"
+OutPutG.dll,OutKF,getAngle,3648,"public double getAngle(cncPoint p1, cncPoint p2)"
+OutPutG.dll,OutKF,preventCurlFindAngle,3671,"private void preventCurlFindAngle(StreamWriter sw, WorkData wd, double r_max)"
+OutPutG.dll,OutKF,preventCurlFindPointV,3711,"private void preventCurlFindPointV(StreamWriter sw, WorkData wd, WorkData wd_new, bool bExtra_in)"
+OutPutG.dll,OutKF,getPoint2Line,3849,"private bool getPoint2Line(cncPoint p1, cncPoint p2, double D, cncPoint p3, cncPoint p4)"
+OutPutG.dll,OutKF,surroundSideProcess_flat,3896,"private void surroundSideProcess_flat(StreamWriter sw, WorkData wd, int n, double h)"
+OutPutG.dll,OutKF,surroundSideProcess_sharp,4025,"private void surroundSideProcess_sharp(StreamWriter sw, WorkData wd, int n, double h)"
+OutPutG.dll,OutKF,surroundSideProcess_old,4172,"private void surroundSideProcess_old(StreamWriter sw, WorkData wd, int n, double h, double inCurOffset)"
+OutPutG.dll,OutKF,thichnessProcess,4302,"private void thichnessProcess(StreamWriter sw, WorkData wd, int n, double h, double inCurOffset)"
+OutPutG.dll,OutKF,thichnessProcess_Height,4416,"private void thichnessProcess_Height(StreamWriter sw, WorkData wd, int n, double h, double inCurOffset)"
+OutPutG.dll,OutKF,printSortProcess,4446,"private void printSortProcess(StreamWriter sw, WorkData wd, int n)"
+OutPutG.dll,OutKF,getWordDataFrameFirst,4510,"private void getWordDataFrameFirst(StreamWriter sw, WorkData wd, bool b = false)"
+OutPutG.dll,OutKF,RotatePoint_double,4617,"private void RotatePoint_double(double fXPos, double fYPos, double fXCen, double fYCen, double fAngle, out double fNewXPos, out double fNewYPos)"
+OutPutG.dll,OutKF,IsOddItem,4632,"private bool IsOddItem(StreamWriter sw, int n)"
+OutPutG.dll,OutKF,connectWordProcess,4646,"private bool connectWordProcess(StreamWriter sw, WorkData wd, WorkData rect, WorkData wd_new, int n, double h)"
+OutPutG.dll,OutKF,connectWordProcess_rhombus,4908,"private bool connectWordProcess_rhombus(StreamWriter sw, WorkData wd, WorkData rect, WorkData wd_new, int n, double h)"
+OutPutG.dll,OutKF,fillLineSeparateExtruder,5138,"private void fillLineSeparateExtruder(StreamWriter sw, WorkData wd, int n, int fill_type = 0, bool start = true, bool cur_extruder = false)"
+OutPutG.dll,OutKF,getLineDistance,5182,"private double getLineDistance(cncPoint a, cncPoint b, cncPoint p)"
+OutPutG.dll,OutKF,fillLineProcess,5195,"private bool fillLineProcess(StreamWriter sw, WorkData wd_old, int n, WorkData wd_org, WorkData wd_cur, int flower_n = 0)"
+OutPutG.dll,OutKF,fillLineProcess_2,5748,"private bool fillLineProcess_2(StreamWriter sw, WorkData wd_old, int n, WorkData wd_org, WorkData wd_cur, int flower_n = 0)"
+OutPutG.dll,OutKF,extruderProcess,6316,"private void extruderProcess(StreamWriter sw, int iGlueNo, int n, double h, double dbStandbyPosX, double dbStandbyPosY, int iNozzle_1 = 0)"
+OutPutG.dll,OutKF,extruderProcess_123,6445,"private void extruderProcess_123(StreamWriter sw, int iGlueNo, int n, double h, double dbStandbyPosX, double dbStandbyPosY, int iNozzle_1 = 0)"
+OutPutG.dll,OutKF,extruderProcess_old,6559,"private void extruderProcess_old(StreamWriter sw, int iGlueNo, int n, double h, double dbStandbyPosX, double dbStandbyPosY, int iNozzle_1 = 0)"
+OutPutG.dll,OutKF,nozzle2Process,6656,"private void nozzle2Process(StreamWriter sw, WorkData wd, int n, double h)"
+OutPutG.dll,OutKF,boardPauseProcess,6796,"private void boardPauseProcess(StreamWriter sw, int n, double h)"
+OutPutG.dll,OutKF,panelProcess,6807,"private bool panelProcess(StreamWriter sw, WorkData wd, WorkData wd_cur, int n, double h)"
+OutPutG.dll,OutKF,updateCoor,6990,"private void updateCoor(StreamWriter sw, WorkData wd, int n, double h, WorkData wd_new, ref double outCurOffset)"
+OutPutG.dll,OutKF,separateWorkPoint,7102,"private void separateWorkPoint(StreamWriter sw, WorkData wd)"
+OutPutG.dll,OutKF,IsCCW,7251,private bool IsCCW(WorkData wd)
+OutPutG.dll,OutKF,IsCCW,7316,private bool IsCCW(GroupPoint mG)
+OutPutG.dll,OutKF,judgeWidthToRect,7362,private void judgeWidthToRect(GroupPoint mG)
+OutPutG.dll,OutKF,judgeDirToRect,7399,private void judgeDirToRect(WorkData wd)
+OutPutG.dll,OutKF,judgeWordDirectToRect,7437,private void judgeWordDirectToRect(WorkData wd)
+OutPutG.dll,OutKF,IsLineIntersect,7530,"private bool IsLineIntersect(cncPoint a, cncPoint b, cncPoint c, cncPoint d, ref cncPoint pIntersect)"
+OutPutG.dll,OutKF,judgeWordDataPin,7552,private void judgeWordDataPin(WorkData wd)
+OutPutG.dll,OutKF,calculateRectSupport,7607,private void calculateRectSupport(StreamWriter sw)
+OutPutG.dll,OutKF,calculateRectSupport_1,7900,private void calculateRectSupport_1()
+OutPutG.dll,OutKF,IsPointInsideShape,8107,"private bool IsPointInsideShape(cncPoint p, GroupPoint mG)"
+OutPutG.dll,OutKF,rectSupportProcess,8142,"private bool rectSupportProcess(StreamWriter sw, int n, double h, double inCurOffset)"
+OutPutG.dll,OutKF,sortPrint3D,8363,private void sortPrint3D(StreamWriter sw)
+OutPutG.dll,OutKF,calculateSideSlope,8581,private void calculateSideSlope(StreamWriter sw)
+OutPutG.dll,OutKF,deleteSamePoint,8886,private void deleteSamePoint(WorkData wd)
+OutPutG.dll,OutKF,deleteSameAnglePoint,8925,"private void deleteSameAnglePoint(WorkData wd, int segment = 50)"
+OutPutG.dll,OutKF,deleteClosePoint,8973,"private void deleteClosePoint(WorkData wd, double gap = 0.0)"
+OutPutG.dll,OutKF,deleteClosePoint_2,9028,"private void deleteClosePoint_2(StreamWriter sw, WorkData wd, double gap = 0.0)"
+OutPutG.dll,OutKF,AddSamePoint,9046,private void AddSamePoint(WorkData wd)
+OutPutG.dll,OutKF,copyPoint,9074,"private void copyPoint(WorkData wd_old, WorkData wd_new, bool copy = true)"
+OutPutG.dll,OutKF,printfAll_NOT_CCW,9113,private void printfAll_NOT_CCW(WorkData wd)
+OutPutG.dll,OutKF,printfAll_Y_DEC,9128,"private void printfAll_Y_DEC(WorkData wd, int n, double h)"
+OutPutG.dll,OutKF,printfAll_X_ADD,9191,private void printfAll_X_ADD(WorkData wd)
+OutPutG.dll,OutKF,extraPoint,9195,"private bool extraPoint(StreamWriter sw, WorkData wd, double extra, bool union, WorkData wd_new, bool rect = false)"
+OutPutG.dll,OutKF,GetClipType,9311,private ClipType GetClipType()
+OutPutG.dll,OutKF,GetPolyFillType,9316,private PolyFillType GetPolyFillType()
+OutPutG.dll,OutKF,PolygonToPointFArray,9321,"private static PointF[] PolygonToPointFArray(List<IntPoint> pg, int scale)"
+OutPutG.dll,OutKF,PolygonToPointFArray1,9332,"private void PolygonToPointFArray1(List<IntPoint> pg, int scale, GroupPoint mG)"
+OutPutG.dll,OutKF,findStartPos,9348,"private void findStartPos(StreamWriter sw, WorkData wd, WorkData wd_new)"
+OutPutG.dll,OutKF,findStartPos_2,9404,"private void findStartPos_2(StreamWriter sw, WorkData wd, WorkData wd_new)"
+OutPutG.dll,OutKF,findStartPos_angle,9521,"private void findStartPos_angle(StreamWriter sw, WorkData wd, WorkData wd_new)"
+OutPutG.dll,OutKF,dasanWorkPoint,9619,"private void dasanWorkPoint(WorkData wd, WorkData wd_new, double split = 0.5, bool bEndSegment = false)"
+OutPutG.dll,OutKF,reverseWorkPoint,9684,"private void reverseWorkPoint(WorkData wd, WorkData wd_new)"
+OutPutG.dll,OutKF,reverseWorkPoint,9711,"private void reverseWorkPoint(WorkData wd, int pageVectorNOW_no = 0)"
+OutPutG.dll,OutKF,getCountEarlyOff,9727,"private int getCountEarlyOff(WorkData wd, int pageVectorNOW_no = 0)"
+OutPutG.dll,OutKF,timer1_Tick,9759,"private void timer1_Tick(object sender, EventArgs e)"
+OutPutG.dll,OutKF,tabControl3_SelectedIndexChanged,9774,"private void tabControl3_SelectedIndexChanged(object sender, EventArgs e)"
+OutPutG.dll,OutKF,tabControl3_DrawItem,9783,"private void tabControl3_DrawItem(object sender, DrawItemEventArgs e)"
+OutPutG.dll,OutKF,showProgressInfo,9813,"public void showProgressInfo(string str, bool bNull = false, int iCurLayer = 0)"
+OutPutG.dll,OutKF,button1_Click,9935,"private void button1_Click(object sender, EventArgs e)"
+OutPutG.dll,OutKF,comboBox2_SelectedIndexChanged,9958,"private void comboBox2_SelectedIndexChanged(object sender, EventArgs e)"
+OutPutG.dll,OutKF,GetVectorDXF,9985,private List<GroupPoint> GetVectorDXF(string FileNAME)
+OutPutG.dll,OutKF,GetAngleArcSegment,10149,"private double GetAngleArcSegment(decimal Radius, decimal maxLenght)"
+OutPutG.dll,OutKF,button20_Click,10154,"private void button20_Click(object sender, EventArgs e)"
+OutPutG.dll,OutKF,rbasis,10250,"public List<double> rbasis(int c, double t, int npts, List<double> x, List<double> h)"
+OutPutG.dll,OutKF,rbspline,10303,"public void rbspline(int npts, int k, int p1, List<Vector2> b, List<double> h, List<Vector2> p)"
+OutPutG.dll,OutKF,rbsplinu,10328,"public void rbsplinu(int npts, int k, int p1, List<Vector2> b, List<double> h, List<Vector2> p)"
+OutPutG.dll,OutKF,button12_Click,10353,"private void button12_Click(object sender, EventArgs e)"
+OutPutG.dll,OutKF,checkBox1_CheckedChanged,10381,"private void checkBox1_CheckedChanged(object sender, EventArgs e)"
+OutPutG.dll,OutKF,checkBox15_CheckedChanged,10402,"private void checkBox15_CheckedChanged(object sender, EventArgs e)"
+OutPutG.dll,OutKF,checkBox8_CheckedChanged,10411,"private void checkBox8_CheckedChanged(object sender, EventArgs e)"
+OutPutG.dll,OutKF,checkBox14_CheckedChanged,10434,"private void checkBox14_CheckedChanged(object sender, EventArgs e)"
+OutPutG.dll,OutKF,checkBox12_CheckedChanged,10450,"private void checkBox12_CheckedChanged(object sender, EventArgs e)"
+OutPutG.dll,OutKF,checkBox7_CheckedChanged,10458,"private void checkBox7_CheckedChanged(object sender, EventArgs e)"
+OutPutG.dll,OutKF,button16_Click,10466,"private void button16_Click(object sender, EventArgs e)"
+OutPutG.dll,OutKF,button17_Click,10519,"private void button17_Click(object sender, EventArgs e)"
+OutPutG.dll,OutKF,button18_Click,10579,"private void button18_Click(object sender, EventArgs e)"
+OutPutG.dll,OutKF,binomial,10584,"public double binomial(int n, int i)"
+OutPutG.dll,OutKF,bezier_curve,10594,"public void bezier_curve(WorkData wd, double t, ref double x, ref double y)"
+OutPutG.dll,OutKF,get_data_bezier,10614,"public void get_data_bezier(WorkData wd, int num)"
+OutPutG.dll,OutKF,get_data_bezier_line,10619,public void get_data_bezier_line(WorkData wd)
+OutPutG.dll,OutKF,get_data_bezier_line_1,10794,public void get_data_bezier_line_1(WorkData wd)
+OutPutG.dll,OutKF,drawView_letter,10881,"public bool drawView_letter(int nType, bool bPrintDir, WorkData wd = null)"
+OutPutG.dll,OutKF,SetVectorDXF,10953,"private void SetVectorDXF(string FileName, WorkData wd)"
+OutPutG.dll,OutKF,getBasePlate,10978,private void getBasePlate(StreamWriter sw)
+OutPutG.dll,OutKF,button50_Click,11019,"private void button50_Click(object sender, EventArgs e)"
+OutPutG.dll,OutKF,button19_Click,11038,"private void button19_Click(object sender, EventArgs e)"
+OutPutG.dll,OutKF,bubble_sort,11057,"private void bubble_sort(GroupPoint mG, int len, bool isX = true)"
+OutPutG.dll,OutKF,find_outPoint,11096,"private bool find_outPoint(cncPoint p1, cncPoint p2, double d, cncPoint outPoint1, cncPoint outPoint2)"
+OutPutG.dll,OutKF,getGridSegment,11108,"private void getGridSegment(WorkData wd, WorkData wd_gridx, WorkData wd_gridy, int angle = 0)"
+OutPutG.dll,OutKF,getBigGrid,11472,"private void getBigGrid(StreamWriter sw, WorkData wd, int n, WorkData wd_gridx, WorkData wd_gridy)"
+OutPutG.dll,OutKF,Dispose,11493,protected override void Dispose(bool disposing)
+OutPutG.dll,OutKF,InitializeComponent,11502,private void InitializeComponent()

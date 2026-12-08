@@ -1,0 +1,31 @@
+### NestingLibPort.dll
+
+SHA-256: 23d12782847e8327f22a5c9bba4534120332d55e61304c2d1099cf2510fd430a
+Size:    112640 bytes
+Machine: 0x014c (IMAGE_FILE_MACHINE_I386)
+Timestamp: 2024-05-26T01:35:02 UTC
+Subsystem: 3
+ImageBase: 0x10000000
+EntryPoint: 0x1cf3e
+Characteristics: 0x2102
+
+Sections:
+  .text    VA=0x00002000 VSize=0x0001af44 Raw=0x00000200 RawSize=0x0001b000 Flags=0x60000020
+  .rsrc    VA=0x0001e000 VSize=0x000003c0 Raw=0x0001b200 RawSize=0x00000400 Flags=0x40000040
+  .reloc   VA=0x00020000 VSize=0x0000000c Raw=0x0001b600 RawSize=0x00000200 Flags=0x42000040
+
+Imports:
+  mscoree.dll: _CorDllMain
+
+VersionInfo:
+  Assembly Version: 1.0.0.0
+  Comments: 
+  CompanyName: HP Inc.
+  FileDescription: NestingLibPort
+  FileVersion: 1.0.0.0
+  InternalName: NestingLibPort.dll
+  LegalCopyright: Copyright © HP Inc. 2018
+  LegalTrademarks: 
+  OriginalFilename: NestingLibPort.dll
+  ProductName: NestingLibPort
+  ProductVersion: 1.0.0.0

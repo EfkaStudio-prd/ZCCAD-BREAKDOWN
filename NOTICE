@@ -1,0 +1,72 @@
+# NOTICE
+
+## No licence granted
+
+This repository is a **reverse-engineering research archive**. Nothing in
+this repository grants a licence to the vendor software, its binaries,
+its embedded resources, its strings, or any decompiled derivative.
+
+The absence of a licence file is intentional. Do not assume that the
+repository content is open source.
+
+## Vendor material
+
+The following are proprietary products and/or trademarks of their
+respective owners:
+
+- **ZCCAD / 3D Print Software S528** and the **LitCAD** framework.
+- **DongGuan ZhenCai** / **ZhenCaiKeJi** branding and machine profiles.
+- **Virbox Protector** (Virbox / SenseShield).
+- **Thales / SafeNet SuperDog** dongle runtime.
+- **PreEmptive Dotfuscator** obfuscation metadata.
+- **SamGeom** geometry kernel.
+- **FreeImage**, **POCO C++ Libraries** (their own licences apply).
+- **HP NestingLibPort** (HP Inc.).
+- **netDxf**, **SharpGL**, **Newtonsoft.Json**, **Clipper** and other
+  third-party libraries (their own licences apply).
+
+Decompiled C# files, recovered strings, extracted configs, G-code
+samples, UI images, special-shape DXF/JPG files and PDB files are
+included **solely** for interoperability research, security review,
+format documentation, and preservation of evidence. They are not
+intended for redistribution as a functional replacement.
+
+The vendor `log.txt` records a serial-verification attempt. No licence
+mechanism was bypassed, patched, or circumvented during this work.
+
+## Cura material
+
+`preview-cura/` contains decompiled Python derived from **Ultimaker
+Cura 4.10.0** and vendor modifications. Cura is licensed under the
+**GNU Affero General Public License v3.0 (AGPL-3.0)**. The upstream
+source is available at:
+
+- https://github.com/Ultimaker/Cura/tree/4.10.0
+
+The Cura name, Ultimaker name, and related marks are trademarks of
+Ultimaker B.V. This repository is not affiliated with or endorsed by
+Ultimaker.
+
+The embedded RSA public key, endpoint URLs, and machine-identification
+strings are reproduced as **evidence of the vendor's custom behaviour**,
+not as credentials. Public keys are not secrets.
+
+## Third-party binaries
+
+No large vendor binaries are committed. The 272 MB
+`3D Preview Software.exe` and other large native DLLs are represented
+only by hashes, PE metadata, decompiled managed code, and extracted
+Python/resources.
+
+## Takedown / contact
+
+If you are a rights holder and believe content in this repository
+infringes your rights, contact the repository owner or open an issue
+with the specific path and basis for the request.
+
+## Recommended use
+
+Keep this repository **private** unless you have a documented legal
+basis to publish vendor-derived material. Use the analysis to build
+clean-room, independently written interoperability code, not to
+redistribute the vendor implementation.

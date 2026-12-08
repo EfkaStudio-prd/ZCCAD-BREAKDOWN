@@ -1,0 +1,231 @@
+section,key,value,referenced,convert_type,target_field,note
+letterShell,iSideLineSel,0,yes,Int32,mWorkD.cal.let.iSideLineSel,
+letterShell,bPrintDir,False,yes,Boolean,mWorkD.cal.let.bPrintDir,
+letterShell,dbHeightShell,25,yes,Double,mWorkD.cal.let.dbHeightShell,
+letterShell,dbWidthSide,0,yes,Double,mWorkD.cal.let.dbWidthSide,
+letterShell,dbHeightTop,0,yes,Double,mWorkD.cal.let.dbHeightTop,
+letterShell,dbHeightLow,0,yes,Double,mWorkD.cal.let.dbHeightLow,
+letterShell,dbHeightLayer,0.3,yes,Double,mWorkD.cal.let.dbHeightLayer,
+letterShell,dbOffsetPreSide,15,yes,Double,mWorkD.cal.let.dbOffsetPreSide,
+letterShell,iNumPreSide,2,yes,Int32,mWorkD.cal.let.iNumPreSide,
+letterShell,dbWidthKnife,0.4,yes,Double,mWorkD.cal.let.dbWidthKnife,
+letterShell,dbThicknessOrigin,1.2,yes,Double,mWorkD.cal.let.dbThicknessOrigin,
+letterShell,iThichnessType,0,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+letterShell,dbThichnessCompensate,0,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+letterShell,iThichnessCount,3,yes,Int32,mWorkD.cal.let.iThichnessCount,
+letterShell,dbHeightPin,0,yes,Double,mWorkD.cal.let.dbHeightPin,
+letterShell,dbWidthSidePin,0,yes,Double,mWorkD.cal.let.dbWidthSidePin,
+letterShell,dbThichnessHeight,0,yes,Double,mWorkD.cal.let.dbThichnessHeight,
+letterShell,dbThichnessOffset,0.9,yes,Double,mWorkD.cal.let.dbThichnessOffset,
+letterShell,dbThicknessCompensate,0,yes,Double,mWorkD.cal.let.dbThicknessCompensate,
+letterShell,sCurFileName,ÒìÐÍ±ß7.dxf,yes,String,mWorkD.cal.let.sCurFileName,
+colorControl,iLayerNum,1,yes,Int32,mWorkD.cal.col.iLayerNum,
+colorControl,dbLayerOffset,0,yes,Double,mWorkD.cal.col.dbLayerOffset,
+colorControl,dbLayerHeight[0],25,yes,Double,mWorkD.cal.col.dbLayerHeight[0],
+colorControl,dbLayerHeight[1],10,yes,Double,mWorkD.cal.col.dbLayerHeight[1],
+colorControl,dbLayerHeight[2],5,yes,Double,mWorkD.cal.col.dbLayerHeight[2],
+colorControl,dbLayerHeight[3],5,yes,Double,mWorkD.cal.col.dbLayerHeight[3],
+colorControl,dbLayerHeight[4],8,yes,Double,mWorkD.cal.col.dbLayerHeight[4],
+colorControl,dbLayerHeight[5],8,yes,Double,mWorkD.cal.col.dbLayerHeight[5],
+colorControl,dbLayerHeight[6],8,yes,Double,mWorkD.cal.col.dbLayerHeight[6],
+colorControl,iLayerGlueNo[0],3,yes,Int32,mWorkD.cal.col.iLayerGlueNo[0],
+colorControl,iLayerGlueNo[1],3,yes,Int32,mWorkD.cal.col.iLayerGlueNo[1],
+colorControl,iLayerGlueNo[2],3,yes,Int32,mWorkD.cal.col.iLayerGlueNo[2],
+colorControl,iLayerGlueNo[3],3,yes,Int32,mWorkD.cal.col.iLayerGlueNo[3],
+colorControl,iLayerGlueNo[4],3,yes,Int32,mWorkD.cal.col.iLayerGlueNo[4],
+colorControl,iLayerGlueNo[5],3,yes,Int32,mWorkD.cal.col.iLayerGlueNo[5],
+colorControl,iLayerGlueNo[6],3,yes,Int32,mWorkD.cal.col.iLayerGlueNo[6],
+colorControl,bNozzleUsed,False,yes,Boolean,mWorkD.cal.col.bNozzleUsed,
+colorControl,dbNozzleOffset,1,yes,Double,mWorkD.cal.col.dbNozzleOffset,
+colorControl,iNozzleCount,1,yes,Int32,mWorkD.cal.col.iNozzleCount,
+colorControl,iSpeed,2400,yes,Int32,mWorkD.cal.col.iSpeed,
+colorControl,dbGlueWidth,1.2,yes,Double,mWorkD.cal.col.dbGlueWidth,
+footStep,bUsed[0],True,yes,Boolean,mWorkD.cal.foo.bUsed[0],
+footStep,bUsed[1],True,yes,Boolean,mWorkD.cal.foo.bUsed[1],
+footStep,bUsed[2],False,yes,Boolean,mWorkD.cal.foo.bUsed[2],
+footStep,dbPos[0],8,yes,Double,mWorkD.cal.foo.dbPos[0],
+footStep,dbPos[1],22,yes,Double,mWorkD.cal.foo.dbPos[1],
+footStep,dbPos[2],22,yes,Double,mWorkD.cal.foo.dbPos[2],
+footStep,dbHeight[0],0,yes,Double,mWorkD.cal.foo.dbHeight[0],
+footStep,dbHeight[1],0,yes,Double,mWorkD.cal.foo.dbHeight[1],
+footStep,dbHeight[2],0,yes,Double,mWorkD.cal.foo.dbHeight[2],
+footStep,dbWtop[0],3,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+footStep,dbWtop[1],2.4,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+footStep,dbWtop[2],2.4,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+footStep,dbWbottom[0],0,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+footStep,dbWbottom[1],0,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+footStep,dbWbottom[2],0,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+footStep,iSpeed,1800,yes,Int32,mWorkD.cal.foo.iSpeed,
+footStep,dbGlueOffsetXY,0.6,yes,Double,mWorkD.cal.foo.dbGlueOffsetXY,
+footStep,dbGlueWidth,1.2,yes,Double,mWorkD.cal.foo.dbGlueWidth,
+footStep,dbWidth[0],2.4,yes,Double,mWorkD.cal.foo.dbWidth[0],
+footStep,dbWidth[1],2.4,yes,Double,mWorkD.cal.foo.dbWidth[1],
+footStep,dbWidth[2],2.4,yes,Double,mWorkD.cal.foo.dbWidth[2],
+footStep,dbGlueThickness,0.9,yes,Double,mWorkD.cal.foo.dbGlueThickness,
+footStep,bUsed[3],False,yes,Boolean,mWorkD.cal.foo.bUsed[3],
+footStep,bUsed[4],False,yes,Boolean,mWorkD.cal.foo.bUsed[4],
+footStep,bUsed[5],False,yes,Boolean,mWorkD.cal.foo.bUsed[5],
+footStep,bUsed[6],False,yes,Boolean,mWorkD.cal.foo.bUsed[6],
+footStep,dbPos[3],55,yes,Double,mWorkD.cal.foo.dbPos[3],
+footStep,dbPos[4],55,yes,Double,mWorkD.cal.foo.dbPos[4],
+footStep,dbPos[5],55,yes,Double,mWorkD.cal.foo.dbPos[5],
+footStep,dbPos[6],55,yes,Double,mWorkD.cal.foo.dbPos[6],
+footStep,dbHeight[3],0,yes,Double,mWorkD.cal.foo.dbHeight[3],
+footStep,dbHeight[4],0,yes,Double,mWorkD.cal.foo.dbHeight[4],
+footStep,dbHeight[5],0,yes,Double,mWorkD.cal.foo.dbHeight[5],
+footStep,dbHeight[6],0,yes,Double,mWorkD.cal.foo.dbHeight[6],
+footStep,dbWidth[3],1.2,yes,Double,mWorkD.cal.foo.dbWidth[3],
+footStep,dbWidth[4],1.2,yes,Double,mWorkD.cal.foo.dbWidth[4],
+footStep,dbWidth[5],1.2,yes,Double,mWorkD.cal.foo.dbWidth[5],
+footStep,dbWidth[6],1.2,yes,Double,mWorkD.cal.foo.dbWidth[6],
+preventCurl,dbCurlBaseOffset,3,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+preventCurl,dbCurlPressureWidth,0.2,yes,Double,mWorkD.cal.pre.dbCurlPressureWidth,
+preventCurl,dbCurlGlueWidth,1.2,yes,Double,mWorkD.cal.pre.dbCurlGlueWidth,
+preventCurl,iCurlSpeed,2400,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+preventCurl,dbCurlHeight,0.3,yes,Double,mWorkD.cal.pre.dbCurlHeight,
+preventCurl,bGridUsed,False,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+preventCurl,dbGridDisX,20,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+preventCurl,dbGridDisY,20,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+preventCurl,dbGridWidth,1.2,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+preventCurl,dbGridAngle,45,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+preventCurl,bGridAllConnect,False,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+preventCurl,bVcurlUsedOut,False,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+preventCurl,bVcurlUsedIn,False,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+preventCurl,dbVcurlDis,8,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+preventCurl,dbVcurlGap,3,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+preventCurl,bMiniUsed,False,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+preventCurl,dbMiniWidthMin,0,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+preventCurl,dbMiniDis,0,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+preventCurl,dbMiniThickness,0,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+preventCurl,dbCurlWidth,3,yes,Double,mWorkD.cal.pre.dbCurlWidth,
+preventCurl,bCurlUsedOut,True,yes,Boolean,mWorkD.cal.pre.bCurlUsedOut,
+preventCurl,bCurlUsedIn,False,yes,Boolean,mWorkD.cal.pre.bCurlUsedIn,
+preventCurl,dbCurlLong,8,yes,Double,mWorkD.cal.pre.dbCurlLong,
+preventCurl,dbCurlGap,3,yes,Double,mWorkD.cal.pre.dbCurlGap,
+preventCurl,iSpeed,1260,yes,Int32,mWorkD.cal.pre.iSpeed,
+surroundSide,bUsed,False,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+surroundSide,bOutside,False,yes,Boolean,mWorkD.cal.sur.bOutside,
+surroundSide,dbHeight,2.2,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+surroundSide,dbWtop,2,yes,Double,mWorkD.cal.sur.dbWtop,
+surroundSide,dbWbottom,2,yes,Double,mWorkD.cal.sur.dbWbottom,
+surroundSide,iSpeed,2400,yes,Int32,mWorkD.cal.sur.iSpeed,
+surroundSide,dbGlueOffset,0.8,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+surroundSide,dbGlueWidth,1.2,yes,Double,mWorkD.cal.sur.dbGlueWidth,
+surroundSide,bUsedFlat,False,yes,Boolean,mWorkD.cal.sur.bUsedFlat,
+surroundSide,bUsedSharp,False,yes,Boolean,mWorkD.cal.sur.bUsedSharp,
+surroundSide,dbHeight1,0.9,yes,Double,mWorkD.cal.sur.dbHeight1,
+surroundSide,dbHeight2,3,yes,Double,mWorkD.cal.sur.dbHeight2,
+surroundSide,dbWidth,3,yes,Double,mWorkD.cal.sur.dbWidth,
+surroundSide,bUsedBoard,False,yes,Boolean,mWorkD.cal.sur.bUsedBoard,
+surroundSide,dbBoardPosX,300,yes,Double,mWorkD.cal.sur.dbBoardPosX,
+surroundSide,dbBoardPosY,300,yes,Double,mWorkD.cal.sur.dbBoardPosY,
+surroundSide,dbBoardHeight,5,yes,Double,mWorkD.cal.sur.dbBoardHeight,
+surroundSide,dbOffsetFlat,0.8,yes,Double,mWorkD.cal.sur.dbOffsetFlat,
+surroundSide,dbOffsetSharp,0.4,yes,Double,mWorkD.cal.sur.dbOffsetSharp,
+ThousandColor,bUsed,False,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+ThousandColor,dbOffset,0,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+ThousandColor,dbHeight,0,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+bottomFill,bUsed,False,yes,Boolean,mWorkD.cal.bot.bUsed,
+bottomFill,dbSideOffset,0.8,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+bottomFill,dbHeight,0.6,yes,Double,mWorkD.cal.bot.dbHeight,
+bottomFill,dbDistance,8,yes,Double,mWorkD.cal.bot.dbDistance,
+bottomFill,dbGlueWidth,1.2,yes,Double,mWorkD.cal.bot.dbGlueWidth,
+bottomFill,dbAngle,45,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+bottomFill,iSpeed,1260,yes,Int32,mWorkD.cal.bot.iSpeed,
+bottomFill,bBottUsed,False,yes,Boolean,mWorkD.cal.bot.bBottUsed,
+bottomFill,bGridUsed,False,yes,Boolean,mWorkD.cal.bot.bGridUsed,
+bottomFill,iExtruder,0,yes,Int32,mWorkD.cal.bot.iExtruder,
+bottomFill,dbInWidth,0.8,yes,Double,mWorkD.cal.bot.dbInWidth,
+bottomFill,dbHeight2,1.5,yes,Double,mWorkD.cal.bot.dbHeight2,
+bottomFill,dbDistance2,8,yes,Double,mWorkD.cal.bot.dbDistance2,
+bottomFill,dbGlueWidth2,1.2,yes,Double,mWorkD.cal.bot.dbGlueWidth2,
+bottomFill,iSpeed2,3000,yes,Int32,mWorkD.cal.bot.iSpeed2,
+bottomFill,iExtruder2,0,yes,Int32,mWorkD.cal.bot.iExtruder2,
+bottomFill,dbInWidth2,0.8,yes,Double,mWorkD.cal.bot.dbInWidth2,
+bottomFill,iType,1,yes,Int32,mWorkD.cal.bot.iType,
+bottomFill,iType2,1,yes,Int32,mWorkD.cal.bot.iType2,
+surfaceCalculate,bLightUsed,False,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+surfaceCalculate,bLightInside,False,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+surfaceCalculate,dbLightOffset,0,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+surfaceCalculate,bBottomUsed,False,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+surfaceCalculate,bBottomInside,False,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+surfaceCalculate,dbBottomOffset,0.6,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+surfaceCalculate,bGlueUsed,False,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+surfaceCalculate,dbGlueHeight,0,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+surfaceCalculate,dbGlueDensity,0,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+surfaceCalculate,dbGluePara,0,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+surfaceCalculate,dbGlueWaste,0,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+printf3D_base,strCurFilePath,D:\S FIX INFINITY.gcode,yes,String,mWorkD.pri.pri.strCurFilePath,
+printf3D_base,iSpeedWork,3000,yes,Int32,mWorkD.pri.pri.iSpeedWork,
+printf3D_base,iSpeedZ,1200,yes,Int32,mWorkD.pri.pri.iSpeedZ,
+printf3D_base,iSpeedGlueAhead,3600,yes,Int32,mWorkD.pri.pri.iSpeedGlueAhead,
+printf3D_base,iSpeedGlueBack,3600,yes,Int32,mWorkD.pri.pri.iSpeedGlueBack,
+printf3D_base,iSpeedFirstLayer,1260,yes,Int32,mWorkD.pri.pri.iSpeedFirstLayer,
+printf3D_base,dbDisGluePoint,50,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+printf3D_base,iSpeedIdle,18000,yes,Int32,mWorkD.pri.pri.iSpeedIdle,
+printf3D_base,dbHeightIdle,0.3,yes,Double,mWorkD.pri.pri.dbHeightIdle,
+printf3D_base,dbEndPosGluePoint,0,yes,Double,mWorkD.pri.pri.dbEndPosGluePoint,
+printf3D_base,iT0,220,yes,Int32,mWorkD.pri.pri.iT0,
+printf3D_base,iT1,220,yes,Int32,mWorkD.pri.pri.iT1,
+printf3D_base,bHeadTear,False,yes,Boolean,mWorkD.pri.pri.bHeadTear,
+printf3D_base,dbDisClear,8,yes,Double,mWorkD.pri.pri.dbDisClear,
+printf3D_base,dbDisIdle,1200,yes,Double,mWorkD.pri.pri.dbDisIdle,
+printf3D_base,dbDisEarlyOff,0,yes,Double,mWorkD.pri.pri.dbDisEarlyOff,
+printf3D_base,iMachineSel,1,yes,Int32,mWorkD.pri.pri.iMachineSel,
+printf3D_base,bNonPullback,False,yes,Boolean,mWorkD.pri.pri.bNonPullback,
+printf3D_base,dbHeightIdleSta,0.3,yes,Double,mWorkD.pri.pri.dbHeightIdleSta,
+gluePara,dbStuffWidth,1.75,yes,Double,mWorkD.pri.glu.dbStuffWidth,
+gluePara,dbDisGlueBack,3,yes,Double,mWorkD.pri.glu.dbDisGlueBack,
+gluePara,dbCompensateNear,0.01,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+gluePara,dbCompensateFar,0.02,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+gluePara,dbCompensateDis,50,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+gluePara,dbDisOriginBack,0,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+gluePara,iSpeedColorSwitch,1200,yes,Int32,mWorkD.pri.glu.iSpeedColorSwitch,
+gluePara,dbDisColorBack,85,yes,Double,mWorkD.pri.glu.dbDisColorBack,
+gluePara,dbCompensateColor,5,yes,Double,mWorkD.pri.glu.dbCompensateColor,
+gluePara,dbCompensateNear[0],0.1,yes,Double,mWorkD.pri.glu.dbCompensateNear[0],
+gluePara,dbCompensateFar[0],0.1,yes,Double,mWorkD.pri.glu.dbCompensateFar[0],
+gluePara,dbCompensateDis[0],30,yes,Double,mWorkD.pri.glu.dbCompensateDis[0],
+gluePara,dbCompensateNear[1],0.1,yes,Double,mWorkD.pri.glu.dbCompensateNear[1],
+gluePara,dbCompensateFar[1],0.1,yes,Double,mWorkD.pri.glu.dbCompensateFar[1],
+gluePara,dbCompensateDis[1],30,yes,Double,mWorkD.pri.glu.dbCompensateDis[1],
+gluePara,dbCompensateNear[2],0.1,yes,Double,mWorkD.pri.glu.dbCompensateNear[2],
+gluePara,dbCompensateFar[2],0.1,yes,Double,mWorkD.pri.glu.dbCompensateFar[2],
+gluePara,dbCompensateDis[2],30,yes,Double,mWorkD.pri.glu.dbCompensateDis[2],
+gluePara,iSpeedColorBack,1200,yes,Int32,mWorkD.pri.glu.iSpeedColorBack,
+gluePara,dbPointGap,0,yes,Double,mWorkD.pri.glu.dbPointGap,
+panelFill,bUsedFlower,False,yes,Boolean,mWorkD.cal.pan.bUsedFlower,
+panelFill,iColourType,0,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+panelFill,bLineSide,True,yes,Boolean,mWorkD.cal.pan.bLineSide,
+panelFill,dbHeight,0.2,yes,Double,mWorkD.cal.pan.dbHeight,
+panelFill,dbInterval,1,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+panelFill,dbWidth,1.2,yes,Double,mWorkD.cal.pan.dbWidth,
+panelFill,dbDistance,1,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+panelFill,dbAngle,45,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+panelFill,iSpeed,2400,yes,Int32,mWorkD.cal.pan.iSpeed,
+panelFill,dbGlueWidth,1.2,yes,Double,mWorkD.cal.pan.dbGlueWidth,
+panelFill,bUsedFill,False,yes,Boolean,mWorkD.cal.pan.bUsedFill,
+panelFill,dbThickBot,0.6,yes,Double,mWorkD.cal.pan.dbThickBot,
+panelFill,iExtruder,0,yes,Int32,mWorkD.cal.pan.iExtruder,
+connectWord,bUsed,False,yes,Boolean,mWorkD.cal.con.bUsed,
+connectWord,bType,False,yes,Boolean,mWorkD.cal.con.bType,
+connectWord,dbWidth,10,yes,Double,mWorkD.cal.con.dbWidth,
+connectWord,dbHeight,10,yes,Double,mWorkD.cal.con.dbHeight,
+connectWord,dbHeightLow,5,yes,Double,mWorkD.cal.con.dbHeightLow,
+connectWord,dbOffsetSupport,2.5,yes,Double,mWorkD.cal.con.dbOffsetSupport,
+connectWord,dbExtra,0,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+connectWord,dbRow,0,yes,Double,mWorkD.cal.con.dbRow,
+boardCompensate,bUsedTop,False,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+boardCompensate,bAlignTop,False,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+boardCompensate,dbComensateTop,0,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+boardCompensate,bUsedBottom,False,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+boardCompensate,bAlignBottom,False,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+boardCompensate,dbComensateBottom,0,no-literal,,,no literal readIni/writeIni reference in decompiled OutPutG
+baseplateGet,bUsed[0],False,yes,Boolean,mWorkD.cal.bas.bUsed[0],
+baseplateGet,bOutside[0],False,yes,Boolean,mWorkD.cal.bas.bOutside[0],
+baseplateGet,dbAlignment[0],0,yes,Double,mWorkD.cal.bas.dbAlignment[0],
+baseplateGet,strCurPathBasplate[0],D:\baseplate.dxf,yes,String,mWorkD.cal.bas.strCurPathBasplate[0],
+baseplateGet,bUsed[1],False,yes,Boolean,mWorkD.cal.bas.bUsed[1],
+baseplateGet,bOutside[1],False,yes,Boolean,mWorkD.cal.bas.bOutside[1],
+baseplateGet,dbAlignment[1],0,yes,Double,mWorkD.cal.bas.dbAlignment[1],
+baseplateGet,strCurPathBasplate[1],D:\panel.dxf,yes,String,mWorkD.cal.bas.strCurPathBasplate[1],

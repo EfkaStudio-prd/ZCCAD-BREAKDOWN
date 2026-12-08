@@ -1,5 +1,8 @@
 # OrcaSlicer source and installed profile reconnaissance
 
+> **Not part of this breakdown.** This is unrelated OrcaSlicer
+> reconnaissance from the same workstation. Kept for reference only.
+
 Date: 2026-11-18. Source branch and profile inspection only; no Orca source files modified.
 
 ## Source baseline

@@ -1,0 +1,10 @@
+<Module>
+SharpGL.OpenGLControl
+SharpGL.RenderEventHandler
+SharpGL.RenderEventArgs
+SharpGL.RenderTrigger
+SharpGL.SceneControl
+SharpGL.WinForms.IdleTimeManager
+SharpGL.Controls.GLColourPicker
+SharpGL.Controls.MaterialListViewItem
+SharpGL.Controls.VertexControl

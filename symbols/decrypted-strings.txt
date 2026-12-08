@@ -1,0 +1,923 @@
+
+ rx = 	NestingLibPort.dll
+
+<svg xmlns='http://www.w3.org/2000/svg' version='1.1'>
+
+  <svg  x='10' y='10' width='{0}' height='{1}' overflow='visible'>
+    <marker id='MidMarker' viewBox='0 0 5 5' refX='2.5' refY='2.5' markerUnits='strokeWidth' markerWidth='5' markerHeight='5' stroke='lightblue' stroke-width='.5' fill='none' orient='auto'>
+      <path d='M 0 0 L 5 2.5 M 0 5 L 5 2.5'/>
+    </marker>
+    <defs>
+      <pattern id='smallGrid' width='1' height='1' patternUnits='userSpaceOnUse'>
+        <path d='M 1 0 L 0 0 0 1' fill='none' stroke='#ccc' stroke-width='0.2' />
+      </pattern>
+      <pattern id='grid' width='10' height='10' patternUnits='userSpaceOnUse'>
+        <rect width='10' height='10' fill='url(#smallGrid)' />
+        <path d='M 10 0 L 0 0 0 10' fill='none' stroke='#ccc' stroke-width='0.4' />
+      </pattern>
+      <marker id='arrowS' markerWidth='15' markerHeight='15' refX='1.4' refY='3' orient='auto' markerUnits='strokeWidth' viewBox='0 0 20 20'>
+        <path d='M0,3 L7,6 L7,0 z' />
+      </marker>
+      <marker id='arrowE' markerWidth='15' markerHeight='15' refX='5.6' refY='3' orient='auto' markerUnits='strokeWidth' viewBox='0 0 20 20'>
+        <path d='M0,0 L0,6 L7,3 z' />
+      </marker>
+    </defs>
+    <rect width='100%' height='100%' fill='url(#grid)' opacity='0.5' transform='translate(0, 0)' />
+
+    <g fill-rule='evenodd' style='fill: gray; stroke:#333; stroke-width:1'>	MatterLib.dll
+  	NestingLibPort.dll
+      	3D Print Software S528.exe
+    </g>	MatterLib.dll
+    <path marker-mid='url(#MidMarker)' d='	MatterLib.dll
+    <polyline marker-mid='url(#MidMarker)' points='	MatterLib.dll
+    <rect x="0" y="0" width="	NestingLibPort.dll
+    <text x='-4.5' y='{0}' style='fill: #bbb; font-size: 0.13em;'>{1}</text>	MatterLib.dll
+    <text x='{0}' y='-1' style='fill: #bbb; font-size: 0.13em;'>{1}</text>	MatterLib.dll
+  </svg>	MatterLib.dll
+ # {0}	MatterLib.dll
+ , rotation = 	NestingLibPort.dll
+ , source = 	NestingLibPort.dll
+ , width = 	NestingLibPort.dll
+ , y = 	NestingLibPort.dll
+ , ymin = 	NestingLibPort.dll
+ <g transform="translate(	NestingLibPort.dll
+ angle = 	NestingLibPort.dll
+ center = 	NestingLibPort.dll
+ extent = 	NestingLibPort.dll
+ for source length 	NestingLibPort.dll
+ largearc = 	NestingLibPort.dll
+ p1 = 	NestingLibPort.dll
+ p2 = 	NestingLibPort.dll
+ ry = 	NestingLibPort.dll
+ sweep = 	NestingLibPort.dll
+ theta = 	NestingLibPort.dll
+"  fill="none" stroke="#010101" stroke-width="1" />
+	NestingLibPort.dll
+" height="	NestingLibPort.dll
+# 	MatterLib.dll
+$this.Icon	3D Print Software S528.exe
+' style='fill: none; stroke:red; stroke-width:0.3' />	MatterLib.dll
+'/>	MatterLib.dll
+({0}, {1})	MatterLib.dll
+) for source length 	NestingLibPort.dll
+) or count + (	NestingLibPort.dll
+) rotate(	NestingLibPort.dll
+)">
+	NestingLibPort.dll
+)"> 
+	NestingLibPort.dll
+, 	MatterLib.dll
+, height = 	NestingLibPort.dll
+, y = 	NestingLibPort.dll
+-40	3D Print Software S528.exe
+.dxf	3D Print Software S528.exe
+0.8	3D Print Software S528.exe
+0904	ParaMeter.dll
+10	3D Print Software S528.exe
+111	3D Print Software S528.exe
+11111	3D Print Software S528.exe
+123	ParaMeter.dll
+150	3D Print Software S528.exe
+2 Num	3D Print Software S528.exe
+2 Selecting	3D Print Software S528.exe
+2 num	3D Print Software S528.exe
+2 号机	3D Print Software S528.exe
+2 选择	3D Print Software S528.exe
+20	3D Print Software S528.exe
+222	3D Print Software S528.exe
+2222	3D Print Software S528.exe
+2号	3D Print Software S528.exe
+3 Num	3D Print Software S528.exe
+3 Select	3D Print Software S528.exe
+3 num	3D Print Software S528.exe
+3 号机	3D Print Software S528.exe
+3 选择	3D Print Software S528.exe
+333	3D Print Software S528.exe
+3333	3D Print Software S528.exe
+3号	3D Print Software S528.exe
+4444	3D Print Software S528.exe
+5555	3D Print Software S528.exe
+66666	3D Print Software S528.exe
+7777	3D Print Software S528.exe
+800	3D Print Software S528.exe
+; LAYER:[layer_num]	MatterLib.dll
+; some gcode to look at the layer segments
+	MatterLib.dll
+</g> 
+	NestingLibPort.dll
+</svg>	MatterLib.dll,NestingLibPort.dll
+<?xml version="1.0" standalone="no"?>
+
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" 
+"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+ 
+<svg width="100%" height="100%" version="1.1"
+xmlns="http://www.w3.org/2000/svg">
+	NestingLibPort.dll
+<g transform="translate(	NestingLibPort.dll
+<path d="	NestingLibPort.dll
+ALLPara	ParaMeter.dll
+APara	ParaMeter.dll
+AdditionalArgsToProcess	MatterLib.dll
+All print	3D Print Software S528.exe
+Angle	3D Print Software S528.exe
+Arial	3D Print Software S528.exe
+Array is null	NestingLibPort.dll
+AutoGenDB	3D Print Software S528.exe
+Available Values: 	MatterLib.dll
+BPara	ParaMeter.dll
+Backspace	ParaMeter.dll
+Boolean	MatterLib.dll
+Bottom plate filling	3D Print Software S528.exe
+Boundary distance	3D Print Software S528.exe
+Cancel	3D Print Software S528.exe
+Capacity cannot be set to a value less than Count	NestingLibPort.dll
+Capacity must be greater than 0.	NestingLibPort.dll
+Configuring Nest	3D Print Software S528.exe
+Controls	3D Print Software S528.exe
+D:{0:0.###} V:x{1:0.###}, y{2:0.###}, z{3:0.###}	MatterLib.dll
+DBChoose	3D Print Software S528.exe
+DBOffset	3D Print Software S528.exe
+DBWKNS	3D Print Software S528.exe
+DKCancel	3D Print Software S528.exe
+Data文件(*.data)|*.data	3D Print Software S528.exe
+Data文件(*.data;*.dxf)|*.data;*.dxf	3D Print Software S528.exe
+Destination array cannot be null.	NestingLibPort.dll
+Destination array is of incorrect type.	NestingLibPort.dll
+DocumentForm	3D Print Software S528.exe
+Double	MatterLib.dll
+DoublePoint	MatterLib.dll
+Draw	3D Print Software S528.exe
+Drawing Editing	3D Print Software S528.exe
+Edit	3D Print Software S528.exe
+EndAngle != Range0ToTau(EndAngle)	MatterLib.dll
+English	3D Print Software S528.exe
+Enter	ParaMeter.dll
+Exit	3D Print Software S528.exe
+F1	ParaMeter.dll
+F2	3D Print Software S528.exe
+F3	ParaMeter.dll
+FMatrix3x3	MatterLib.dll
+File	3D Print Software S528.exe
+Fill spacing	3D Print Software S528.exe
+Fill spacing2	3D Print Software S528.exe
+G1 X{0} Y{1}
+	MatterLib.dll
+G1 X{0} Y{1} E{2}
+	MatterLib.dll
+Glass X Boundary	3D Print Software S528.exe
+Glass Y Boundary	3D Print Software S528.exe
+Grid filling	3D Print Software S528.exe
+Horizontal Mirror	3D Print Software S528.exe
+INFILL_TYPE	MatterLib.dll
+InfillType	3D Print Software S528.exe
+Int32	MatterLib.dll
+Int64	MatterLib.dll
+IntPoint	MatterLib.dll
+IntPoint[]	MatterLib.dll
+Invalid count 	NestingLibPort.dll
+Invalid existing index 	NestingLibPort.dll
+Invalid new index 	NestingLibPort.dll
+Invalid offset 	NestingLibPort.dll
+Invalid offset (	NestingLibPort.dll
+Item is not of the correct type.	NestingLibPort.dll
+Key	ParaMeter.dll
+LJCYN	3D Print Software S528.exe
+LJCYNDB	3D Print Software S528.exe
+LJCYNMB	3D Print Software S528.exe
+LJCancel	3D Print Software S528.exe
+Language	3D Print Software S528.exe
+LanguageBox	3D Print Software S528.exe
+Layer	3D Print Software S528.exe
+LayerItemForm	3D Print Software S528.exe
+LayersManagementForm	3D Print Software S528.exe
+LitCAD.Properties.Resources	3D Print Software S528.exe
+LitCAD.Resource1	3D Print Software S528.exe
+LitCAD文件(*.litcad)|*.litcad	3D Print Software S528.exe
+LitCAD文件(*.litcad;*.dxf)|*.litcad;*.dxf	3D Print Software S528.exe
+LitcadCanvas	3D Print Software S528.exe
+M104 S0                     ;extruder heater off
+M140 S0                     ;heated bed heater off (if you have it)
+M84                         ;steppers off
+	MatterLib.dll
+M109 S210     ;Heatup to 210C
+G21           ;metric values
+G90           ;absolute positioning
+G28           ;Home
+G92 E0        ;zero the extruded length
+	MatterLib.dll
+MBCYN	3D Print Software S528.exe
+MBCYNDB	3D Print Software S528.exe
+MBCYNMB	3D Print Software S528.exe
+MBChoose	3D Print Software S528.exe
+MBOffset	3D Print Software S528.exe
+MBWKNS	3D Print Software S528.exe
+Machine Params1	ParaMeter.dll
+Machine Params2	ParaMeter.dll
+Machine Params3	ParaMeter.dll
+MachineL	3D Print Software S528.exe
+MachineP	3D Print Software S528.exe
+MachineSizeX	3D Print Software S528.exe
+MachineSizeY	3D Print Software S528.exe
+MachineW	3D Print Software S528.exe
+Main	3D Print Software S528.exe
+MainWin	3D Print Software S528.exe
+Matrix is singular and cannot be inverted.	MatterLib.dll
+Matrix4X4	MatterLib.dll
+ModelSpace	3D Print Software S528.exe
+ModelSpace1	3D Print Software S528.exe
+Modify	3D Print Software S528.exe
+Move	3D Print Software S528.exe
+Must be positive.	MatterLib.dll
+Nuberstring	ParaMeter.dll
+OK	3D Print Software S528.exe
+OUTPUT	ParaMeter.dll
+OUTPUT_TYPE	MatterLib.dll
+OutDist	3D Print Software S528.exe
+OutDistDB	3D Print Software S528.exe
+PLPara	3D Print Software S528.exe
+Panel filling	3D Print Software S528.exe
+PanelCancel	3D Print Software S528.exe
+PanelSelectCancel	3D Print Software S528.exe
+PassWord_Control	ParaMeter.dll
+Property	3D Print Software S528.exe
+REPAIR_OUTLINES	MatterLib.dll
+REPAIR_OVERLAPS	MatterLib.dll
+RPara	ParaMeter.dll
+Rotate	3D Print Software S528.exe
+SEAM_PLACEMENT	MatterLib.dll
+SPoly	3D Print Software S528.exe
+SUPPORT_TYPE	MatterLib.dll
+Save	ParaMeter.dll
+ScaleF	3D Print Software S528.exe
+Segment 	NestingLibPort.dll
+Sequence editing	3D Print Software S528.exe
+Single print	3D Print Software S528.exe
+SingleDY	3D Print Software S528.exe
+StartAngle != Range0ToTau(StartAngle)	MatterLib.dll
+Starting point editing	3D Print Software S528.exe
+String	MatterLib.dll
+SuperTabItem	3D Print Software S528.exe
+Sure	3D Print Software S528.exe
+TCBJ	3D Print Software S528.exe
+TCBJDB	3D Print Software S528.exe
+TCBJDis	3D Print Software S528.exe
+TCBJDis2	3D Print Software S528.exe
+TCBJDis2DB	3D Print Software S528.exe
+TCBJDis2MB	3D Print Software S528.exe
+TCBJDisDB	3D Print Software S528.exe
+TCBJDisMB	3D Print Software S528.exe
+TCBJMB	3D Print Software S528.exe
+TCJD	3D Print Software S528.exe
+TCJDDB	3D Print Software S528.exe
+TCJDMB	3D Print Software S528.exe
+Text	ParaMeter.dll
+TextBoxBorder	ParaMeter.dll
+The collar does not participate	3D Print Software S528.exe
+The deque is empty.	NestingLibPort.dll
+The panel does not participate	3D Print Software S528.exe
+UserControlPara	ParaMeter.dll
+UserName	ParaMeter.dll
+V: {0}, W: {1}	MatterLib.dll
+Value >= 0 && Value <= Tau	MatterLib.dll
+WIFI传输	3D Print Software S528.exe
+We can't output a description on a string as we need to write whatever the string says.	MatterLib.dll
+X graphic spacing	3D Print Software S528.exe
+XBJDist	3D Print Software S528.exe
+XDirPos	3D Print Software S528.exe
+XPara	ParaMeter.dll
+XScaleF	3D Print Software S528.exe
+XXDY	3D Print Software S528.exe
+X初始速度	ParaMeter.dll
+X图形间距	3D Print Software S528.exe
+Y graphic spacing	3D Print Software S528.exe
+YBJDist	3D Print Software S528.exe
+YDirPos	3D Print Software S528.exe
+YPara	ParaMeter.dll
+YScaleF	3D Print Software S528.exe
+Y图形间距	3D Print Software S528.exe
+Z" fill="#8498d1" stroke="#010101" stroke-width="1" /> 
+	NestingLibPort.dll
+ZCCAD	3D Print Software S528.exe
+ZPara	ParaMeter.dll
+ZhenCai	3D Print Software S528.exe
+[[{0},{1},{2}],[{3},{4},{5}],[{6},{7},{8}]]	MatterLib.dll
+[{0:0.####}, {1:0.####}, {2:0.####}]	MatterLib.dll
+[{0}, {1}, {2}]	MatterLib.dll
+[{0},{1},{2}]	MatterLib.dll
+\Languages\ChineL.txt	3D Print Software S528.exe
+\Languages\EnglishL.txt	3D Print Software S528.exe
+\Languages\YNYL.txt	3D Print Software S528.exe
+\Main.ico	3D Print Software S528.exe
+\Para.ini	ParaMeter.dll
+\ParaData.dat	3D Print Software S528.exe
+\ParaE.ini	ParaMeter.dll
+\Serial.ini	3D Print Software S528.exe
+\StartP.jpg	3D Print Software S528.exe
+\ZhenCai\ZhenCai.exe	3D Print Software S528.exe
+\logox1.jpg	3D Print Software S528.exe
+\n	MatterLib.dll
+_3dsimu	3D Print Software S528.exe
+additionalArgsToProcess	MatterLib.dll
+arc	3D Print Software S528.exe
+arrange	3D Print Software S528.exe
+array	NestingLibPort.dll
+aspect	MatterLib.dll
+btnAdd	3D Print Software S528.exe
+btnCancel	3D Print Software S528.exe
+btnDelete	3D Print Software S528.exe
+btnModify	3D Print Software S528.exe
+btnOK	3D Print Software S528.exe
+button1	3D Print Software S528.exe,ParaMeter.dll
+button10	3D Print Software S528.exe,ParaMeter.dll
+button10.Image	3D Print Software S528.exe
+button11	3D Print Software S528.exe,ParaMeter.dll
+button114	3D Print Software S528.exe
+button114.Image	3D Print Software S528.exe
+button12	3D Print Software S528.exe,ParaMeter.dll
+button12.Image	3D Print Software S528.exe
+button13	3D Print Software S528.exe,ParaMeter.dll
+button14	3D Print Software S528.exe
+button15	3D Print Software S528.exe,ParaMeter.dll
+button2	3D Print Software S528.exe,ParaMeter.dll
+button2.Image	3D Print Software S528.exe
+button3	3D Print Software S528.exe,ParaMeter.dll
+button3.Image	3D Print Software S528.exe
+button38	3D Print Software S528.exe
+button38.Image	3D Print Software S528.exe
+button4	3D Print Software S528.exe,ParaMeter.dll
+button4.Image	3D Print Software S528.exe
+button49	3D Print Software S528.exe
+button5	3D Print Software S528.exe,ParaMeter.dll
+button5.Image	3D Print Software S528.exe
+button50	3D Print Software S528.exe
+button51	3D Print Software S528.exe
+button52	3D Print Software S528.exe
+button53	3D Print Software S528.exe
+button57	3D Print Software S528.exe
+button57.Image	3D Print Software S528.exe
+button58	3D Print Software S528.exe
+button58.Image	3D Print Software S528.exe
+button59	3D Print Software S528.exe
+button59.Image	3D Print Software S528.exe
+button6	3D Print Software S528.exe,ParaMeter.dll
+button6.Image	3D Print Software S528.exe
+button60	3D Print Software S528.exe
+button61	3D Print Software S528.exe
+button61.Image	3D Print Software S528.exe
+button62	3D Print Software S528.exe
+button62.Image	3D Print Software S528.exe
+button7	3D Print Software S528.exe,ParaMeter.dll
+button7.Image	3D Print Software S528.exe
+button8	3D Print Software S528.exe,ParaMeter.dll
+button9	3D Print Software S528.exe,ParaMeter.dll
+buttonX1	ParaMeter.dll
+buttonX2	ParaMeter.dll
+buttonX3	ParaMeter.dll
+buttonX4	ParaMeter.dll
+buttonX5	ParaMeter.dll
+can only create a convex hull of 3 or more unique points	MatterLib.dll
+cancel	3D Print Software S528.exe
+cannot create a convex hull from collinear points	MatterLib.dll
+capacity	NestingLibPort.dll
+characters	3D Print Software S528.exe
+checkBox1	3D Print Software S528.exe
+checkBox2	3D Print Software S528.exe
+checkBox3	3D Print Software S528.exe
+checkBox4	3D Print Software S528.exe
+checkBox5	3D Print Software S528.exe
+checkBox6	3D Print Software S528.exe
+children 	NestingLibPort.dll
+circle	3D Print Software S528.exe
+combine	3D Print Software S528.exe
+comboColor	3D Print Software S528.exe
+common_plus	3D Print Software S528.exe
+common_subtract	3D Print Software S528.exe
+copy	3D Print Software S528.exe
+count	NestingLibPort.dll
+czmirror	3D Print Software S528.exe
+default	3D Print Software S528.exe
+delete	3D Print Software S528.exe
+dispKJ	3D Print Software S528.exe
+documentform	3D Print Software S528.exe
+draw_arc	3D Print Software S528.exe
+draw_arc_3pnts	3D Print Software S528.exe
+draw_arc_cse	3D Print Software S528.exe
+draw_circle	3D Print Software S528.exe
+draw_circle_cr	3D Print Software S528.exe
+draw_ds	3D Print Software S528.exe
+draw_jh	3D Print Software S528.exe
+draw_line	3D Print Software S528.exe
+draw_lines	3D Print Software S528.exe
+draw_move	3D Print Software S528.exe
+draw_polygon	3D Print Software S528.exe
+draw_polyline	3D Print Software S528.exe
+draw_qdbj	3D Print Software S528.exe
+draw_ray	3D Print Software S528.exe
+draw_rectangle	3D Print Software S528.exe
+draw_spmirror	3D Print Software S528.exe
+draw_sxbj	3D Print Software S528.exe
+draw_xline	3D Print Software S528.exe
+dxf文件(*.dxf)|*.dxf	3D Print Software S528.exe
+dyDir	3D Print Software S528.exe
+edit_redo	3D Print Software S528.exe
+edit_undo	3D Print Software S528.exe
+file_new	3D Print Software S528.exe
+file_open	3D Print Software S528.exe
+file_save	3D Print Software S528.exe
+file_saveas	3D Print Software S528.exe
+format	MatterLib.dll
+format_layer	3D Print Software S528.exe
+fovy	MatterLib.dll
+groupBox1	3D Print Software S528.exe
+groupBox16	3D Print Software S528.exe
+groupBox17	3D Print Software S528.exe
+groupBox18	3D Print Software S528.exe
+groupBox2	3D Print Software S528.exe
+groupBox3	3D Print Software S528.exe
+groupBox4	3D Print Software S528.exe
+groupBox5	3D Print Software S528.exe
+height	NestingLibPort.dll
+id = 	NestingLibPort.dll
+inFill	3D Print Software S528.exe
+index	NestingLibPort.dll
+infillAngle	3D Print Software S528.exe
+infillBJJL	3D Print Software S528.exe
+infillPercent must be greater than 0.	MatterLib.dll
+infillTCJL	3D Print Software S528.exe
+infillTCJL2	3D Print Software S528.exe
+invalid layer id	3D Print Software S528.exe
+label1	3D Print Software S528.exe
+label10	3D Print Software S528.exe
+label2	3D Print Software S528.exe
+label3	3D Print Software S528.exe
+label4	3D Print Software S528.exe
+labelX1	ParaMeter.dll
+labelX10	ParaMeter.dll
+labelX100	ParaMeter.dll
+labelX101	ParaMeter.dll
+labelX102	ParaMeter.dll
+labelX103	ParaMeter.dll
+labelX104	ParaMeter.dll
+labelX105	ParaMeter.dll
+labelX106	ParaMeter.dll
+labelX107	ParaMeter.dll
+labelX108	ParaMeter.dll
+labelX109	ParaMeter.dll
+labelX11	ParaMeter.dll
+labelX110	ParaMeter.dll
+labelX111	ParaMeter.dll
+labelX112	ParaMeter.dll
+labelX113	ParaMeter.dll
+labelX12	ParaMeter.dll
+labelX13	ParaMeter.dll
+labelX14	ParaMeter.dll
+labelX15	ParaMeter.dll
+labelX16	ParaMeter.dll
+labelX17	ParaMeter.dll
+labelX18	ParaMeter.dll
+labelX19	ParaMeter.dll
+labelX2	ParaMeter.dll
+labelX20	ParaMeter.dll
+labelX200	ParaMeter.dll
+labelX201	ParaMeter.dll
+labelX202	ParaMeter.dll
+labelX203	ParaMeter.dll
+labelX204	ParaMeter.dll
+labelX205	ParaMeter.dll
+labelX206	ParaMeter.dll
+labelX207	ParaMeter.dll
+labelX208	ParaMeter.dll
+labelX209	ParaMeter.dll
+labelX21	ParaMeter.dll
+labelX210	ParaMeter.dll
+labelX211	ParaMeter.dll
+labelX212	ParaMeter.dll
+labelX213	ParaMeter.dll
+labelX22	ParaMeter.dll
+labelX23	ParaMeter.dll
+labelX24	ParaMeter.dll
+labelX25	ParaMeter.dll
+labelX26	ParaMeter.dll
+labelX27	ParaMeter.dll
+labelX28	ParaMeter.dll
+labelX29	ParaMeter.dll
+labelX3	ParaMeter.dll
+labelX30	ParaMeter.dll
+labelX300	ParaMeter.dll
+labelX301	ParaMeter.dll
+labelX302	ParaMeter.dll
+labelX303	ParaMeter.dll
+labelX304	ParaMeter.dll
+labelX305	ParaMeter.dll
+labelX306	ParaMeter.dll
+labelX307	ParaMeter.dll
+labelX308	ParaMeter.dll
+labelX309	ParaMeter.dll
+labelX31	ParaMeter.dll
+labelX310	ParaMeter.dll
+labelX311	ParaMeter.dll
+labelX312	ParaMeter.dll
+labelX313	ParaMeter.dll
+labelX32	ParaMeter.dll
+labelX33	ParaMeter.dll
+labelX34	ParaMeter.dll
+labelX35	ParaMeter.dll
+labelX36	ParaMeter.dll
+labelX37	ParaMeter.dll
+labelX38	ParaMeter.dll
+labelX39	ParaMeter.dll
+labelX4	ParaMeter.dll
+labelX40	ParaMeter.dll
+labelX400	ParaMeter.dll
+labelX401	ParaMeter.dll
+labelX402	ParaMeter.dll
+labelX403	ParaMeter.dll
+labelX404	ParaMeter.dll
+labelX405	ParaMeter.dll
+labelX406	ParaMeter.dll
+labelX407	ParaMeter.dll
+labelX408	ParaMeter.dll
+labelX409	ParaMeter.dll
+labelX41	ParaMeter.dll
+labelX410	ParaMeter.dll
+labelX411	ParaMeter.dll
+labelX412	ParaMeter.dll
+labelX413	ParaMeter.dll
+labelX42	ParaMeter.dll
+labelX43	ParaMeter.dll
+labelX44	ParaMeter.dll
+labelX45	ParaMeter.dll
+labelX46	ParaMeter.dll
+labelX47	ParaMeter.dll
+labelX48	ParaMeter.dll
+labelX5	ParaMeter.dll
+labelX500	ParaMeter.dll
+labelX501	ParaMeter.dll
+labelX502	ParaMeter.dll
+labelX503	ParaMeter.dll
+labelX504	ParaMeter.dll
+labelX505	ParaMeter.dll
+labelX506	ParaMeter.dll
+labelX507	ParaMeter.dll
+labelX508	ParaMeter.dll
+labelX509	ParaMeter.dll
+labelX51	ParaMeter.dll
+labelX510	ParaMeter.dll
+labelX511	ParaMeter.dll
+labelX512	ParaMeter.dll
+labelX513	ParaMeter.dll
+labelX52	ParaMeter.dll
+labelX53	ParaMeter.dll
+labelX54	ParaMeter.dll
+labelX55	ParaMeter.dll
+labelX56	ParaMeter.dll
+labelX57	ParaMeter.dll
+labelX58	ParaMeter.dll
+labelX59	ParaMeter.dll
+labelX6	ParaMeter.dll
+labelX60	ParaMeter.dll
+labelX600	ParaMeter.dll
+labelX601	ParaMeter.dll
+labelX602	ParaMeter.dll
+labelX603	ParaMeter.dll
+labelX604	ParaMeter.dll
+labelX605	ParaMeter.dll
+labelX606	ParaMeter.dll
+labelX607	ParaMeter.dll
+labelX608	ParaMeter.dll
+labelX609	ParaMeter.dll
+labelX61	ParaMeter.dll
+labelX610	ParaMeter.dll
+labelX611	ParaMeter.dll
+labelX612	ParaMeter.dll
+labelX613	ParaMeter.dll
+labelX62	ParaMeter.dll
+labelX63	ParaMeter.dll
+labelX64	ParaMeter.dll
+labelX65	ParaMeter.dll
+labelX66	ParaMeter.dll
+labelX67	ParaMeter.dll
+labelX68	ParaMeter.dll
+labelX69	ParaMeter.dll
+labelX7	ParaMeter.dll
+labelX70	ParaMeter.dll
+labelX71	ParaMeter.dll
+labelX8	ParaMeter.dll
+labelX9	ParaMeter.dll
+labelX900	ParaMeter.dll
+labelX901	ParaMeter.dll
+labelX902	ParaMeter.dll
+labelX903	ParaMeter.dll
+layer 1	3D Print Software S528.exe
+layer 2	3D Print Software S528.exe
+layer 3	3D Print Software S528.exe
+layerListView	3D Print Software S528.exe
+line	3D Print Software S528.exe
+log	3D Print Software S528.exe
+mFlag[i]	3D Print Software S528.exe
+mGPSourcePF3	3D Print Software S528.exe
+mGPSourcePF3_end	3D Print Software S528.exe
+mGPSourcePF4	3D Print Software S528.exe
+mGPSourcePF4_end	3D Print Software S528.exe
+mLanguage	3D Print Software S528.exe
+min {0} - max {1}	MatterLib.dll
+mirror	3D Print Software S528.exe
+mirror vertically	3D Print Software S528.exe
+mm	3D Print Software S528.exe,ParaMeter.dll
+mm/s	ParaMeter.dll
+mm/s*s	ParaMeter.dll
+modify_array	3D Print Software S528.exe
+modify_copy	3D Print Software S528.exe
+modify_erase	3D Print Software S528.exe
+modify_extemd	3D Print Software S528.exe
+modify_mirror	3D Print Software S528.exe
+modify_move	3D Print Software S528.exe
+modify_offset	3D Print Software S528.exe
+modify_rotate	3D Print Software S528.exe
+modify_scale	3D Print Software S528.exe
+modify_trim	3D Print Software S528.exe
+moutpSP	3D Print Software S528.exe
+moutpSP_end	3D Print Software S528.exe
+move	3D Print Software S528.exe
+new	3D Print Software S528.exe
+offset	3D Print Software S528.exe,NestingLibPort.dll
+openFileDialog1	3D Print Software S528.exe
+output	3D Print Software S528.exe
+output hid	3D Print Software S528.exe
+output open	3D Print Software S528.exe
+panel3d	3D Print Software S528.exe
+password	ParaMeter.dll
+pictureBox1	3D Print Software S528.exe
+points	NestingLibPort.dll
+polygon	3D Print Software S528.exe,NestingLibPort.dll
+polyline	3D Print Software S528.exe
+ray	3D Print Software S528.exe
+rect	NestingLibPort.dll
+rectangle	3D Print Software S528.exe
+redo	3D Print Software S528.exe
+scatter	3D Print Software S528.exe
+set_	MatterLib.dll
+solution	3D Print Software S528.exe
+solution2	3D Print Software S528.exe
+solutionFSe	3D Print Software S528.exe
+solutionJHSe	3D Print Software S528.exe
+spacing	3D Print Software S528.exe
+sure	3D Print Software S528.exe
+tabControl1	3D Print Software S528.exe,ParaMeter.dll
+tabControlPanel1	ParaMeter.dll
+tabControlPanel2	ParaMeter.dll
+tabControlPanel3	ParaMeter.dll
+tabItem1	ParaMeter.dll
+tabItem2	ParaMeter.dll
+tabItem3	ParaMeter.dll
+tabPage1	3D Print Software S528.exe
+textBox1	3D Print Software S528.exe
+textBoxX100	ParaMeter.dll
+textBoxX101	ParaMeter.dll
+textBoxX102	ParaMeter.dll
+textBoxX103	ParaMeter.dll
+textBoxX104	ParaMeter.dll
+textBoxX105	ParaMeter.dll
+textBoxX106	ParaMeter.dll
+textBoxX107	ParaMeter.dll
+textBoxX108	ParaMeter.dll
+textBoxX109	ParaMeter.dll
+textBoxX110	ParaMeter.dll
+textBoxX111	ParaMeter.dll
+textBoxX112	ParaMeter.dll
+textBoxX113	ParaMeter.dll
+textBoxX200	ParaMeter.dll
+textBoxX201	ParaMeter.dll
+textBoxX202	ParaMeter.dll
+textBoxX203	ParaMeter.dll
+textBoxX204	ParaMeter.dll
+textBoxX205	ParaMeter.dll
+textBoxX206	ParaMeter.dll
+textBoxX207	ParaMeter.dll
+textBoxX208	ParaMeter.dll
+textBoxX209	ParaMeter.dll
+textBoxX210	ParaMeter.dll
+textBoxX211	ParaMeter.dll
+textBoxX212	ParaMeter.dll
+textBoxX213	ParaMeter.dll
+textBoxX300	ParaMeter.dll
+textBoxX301	ParaMeter.dll
+textBoxX302	ParaMeter.dll
+textBoxX303	ParaMeter.dll
+textBoxX304	ParaMeter.dll
+textBoxX305	ParaMeter.dll
+textBoxX306	ParaMeter.dll
+textBoxX307	ParaMeter.dll
+textBoxX308	ParaMeter.dll
+textBoxX309	ParaMeter.dll
+textBoxX310	ParaMeter.dll
+textBoxX311	ParaMeter.dll
+textBoxX312	ParaMeter.dll
+textBoxX313	ParaMeter.dll
+textBoxX400	ParaMeter.dll
+textBoxX401	ParaMeter.dll
+textBoxX402	ParaMeter.dll
+textBoxX403	ParaMeter.dll
+textBoxX404	ParaMeter.dll
+textBoxX405	ParaMeter.dll
+textBoxX406	ParaMeter.dll
+textBoxX407	ParaMeter.dll
+textBoxX408	ParaMeter.dll
+textBoxX409	ParaMeter.dll
+textBoxX410	ParaMeter.dll
+textBoxX411	ParaMeter.dll
+textBoxX412	ParaMeter.dll
+textBoxX413	ParaMeter.dll
+textBoxX500	ParaMeter.dll
+textBoxX501	ParaMeter.dll
+textBoxX502	ParaMeter.dll
+textBoxX503	ParaMeter.dll
+textBoxX504	ParaMeter.dll
+textBoxX505	ParaMeter.dll
+textBoxX506	ParaMeter.dll
+textBoxX507	ParaMeter.dll
+textBoxX508	ParaMeter.dll
+textBoxX509	ParaMeter.dll
+textBoxX510	ParaMeter.dll
+textBoxX511	ParaMeter.dll
+textBoxX512	ParaMeter.dll
+textBoxX513	ParaMeter.dll
+textBoxX600	ParaMeter.dll
+textBoxX601	ParaMeter.dll
+textBoxX602	ParaMeter.dll
+textBoxX603	ParaMeter.dll
+textBoxX604	ParaMeter.dll
+textBoxX605	ParaMeter.dll
+textBoxX606	ParaMeter.dll
+textBoxX607	ParaMeter.dll
+textBoxX608	ParaMeter.dll
+textBoxX609	ParaMeter.dll
+textBoxX610	ParaMeter.dll
+textBoxX611	ParaMeter.dll
+textBoxX612	ParaMeter.dll
+textBoxX613	ParaMeter.dll
+textBoxX900	ParaMeter.dll
+textBoxX901	ParaMeter.dll
+textBoxX902	ParaMeter.dll
+textBoxX903	ParaMeter.dll
+textboxName	3D Print Software S528.exe
+toolStrip1	3D Print Software S528.exe
+toolStripButton1	3D Print Software S528.exe
+undo	3D Print Software S528.exe
+unknown type	MatterLib.dll
+unknown type '{0}'	MatterLib.dll
+value	NestingLibPort.dll
+width	NestingLibPort.dll
+x = 	NestingLibPort.dll
+x Scale	3D Print Software S528.exe
+xBJJL	3D Print Software S528.exe
+xTXJJ	3D Print Software S528.exe
+xline	3D Print Software S528.exe
+xmin = 	NestingLibPort.dll
+x比例	3D Print Software S528.exe
+y Scale	3D Print Software S528.exe
+yBJJL	3D Print Software S528.exe
+yTXJJ	3D Print Software S528.exe
+y比例	3D Print Software S528.exe
+zFar	MatterLib.dll
+zNear	MatterLib.dll
+{0},  
+{1},  
+{2},  
+{3}	MatterLib.dll
+{0}, {1}, {2}, {3}	MatterLib.dll
+{0},{1} 	MatterLib.dll
+{0}=[{1},{2}]{3}	MatterLib.dll
+{0}={1}	MatterLib.dll
+{0}={1} # {2}{3}	MatterLib.dll
+{0}={1}]{2}	MatterLib.dll
+{0}={1}{2}	MatterLib.dll
+{0}{1}	3D Print Software S528.exe
+{{ DistanceFromOrigin = {0}, X = {1}, Y = {2}, Z = {3} }}	MatterLib.dll
+{{ Row0 = {0}, Row1 = {1}, Row2 = {2}, Row3 = {3} }}	MatterLib.dll
+{{ X = {0}, Y = {1} }}	MatterLib.dll
+{{ X = {0}, Y = {1}, Z = {2} }}	MatterLib.dll
+{{ X = {0}, Y = {1}, Z = {2}, W = {3} }}	MatterLib.dll
+三维预览	3D Print Software S528.exe
+中文	3D Print Software S528.exe
+保存	3D Print Software S528.exe,ParaMeter.dll
+修改	3D Print Software S528.exe
+偏移	3D Print Software S528.exe
+内缩	3D Print Software S528.exe
+删除	3D Print Software S528.exe
+到页面	3D Print Software S528.exe
+单个打印	3D Print Software S528.exe
+取消	3D Print Software S528.exe
+另存为...	3D Print Software S528.exe
+名称	3D Print Software S528.exe
+图层	3D Print Software S528.exe
+图层名: {0} 已经存在	3D Print Software S528.exe
+图层名不能为空	3D Print Software S528.exe
+图层名称	3D Print Software S528.exe
+图层特性管理器	3D Print Software S528.exe
+圆弧	3D Print Software S528.exe
+垂直镜像	3D Print Software S528.exe
+填充	3D Print Software S528.exe
+填充间距	3D Print Software S528.exe
+填充间距2	3D Print Software S528.exe
+复制	3D Print Software S528.exe
+外扩	3D Print Software S528.exe
+多段线	3D Print Software S528.exe
+宋体	ParaMeter.dll
+导入	3D Print Software S528.exe
+导出	3D Print Software S528.exe
+射线	3D Print Software S528.exe
+序列编辑	3D Print Software S528.exe
+底孔	3D Print Software S528.exe
+底孔取消	3D Print Software S528.exe
+底孔选择	3D Print Software S528.exe
+底板	3D Print Software S528.exe
+底板填充	3D Print Software S528.exe
+底板选择	3D Print Software S528.exe
+打印顺序编辑	3D Print Software S528.exe
+打开	3D Print Software S528.exe
+打开...	3D Print Software S528.exe
+打散	3D Print Software S528.exe
+指定下一点: 	3D Print Software S528.exe
+指定偏移距离: 	3D Print Software S528.exe
+指定点: 	3D Print Software S528.exe
+指定第一个点: 	3D Print Software S528.exe
+指定通过点: 	3D Print Software S528.exe
+排列	3D Print Software S528.exe
+排版	3D Print Software S528.exe
+撤销	3D Print Software S528.exe
+操作员账户	ParaMeter.dll
+整版打印	3D Print Software S528.exe
+文件	3D Print Software S528.exe
+文字	3D Print Software S528.exe
+新增	3D Print Software S528.exe
+新建...	3D Print Software S528.exe
+旋转	3D Print Software S528.exe
+更改	ParaMeter.dll
+有 {0} 个选定图层无法删除 (共 {1} 个选定图层)	3D Print Software S528.exe
+机器版面尺寸	3D Print Software S528.exe
+机械参数1	ParaMeter.dll
+机械参数2	ParaMeter.dll
+机械参数3	ParaMeter.dll
+构造线	3D Print Software S528.exe
+格式	3D Print Software S528.exe
+正多边形	3D Print Software S528.exe
+水平镜像	3D Print Software S528.exe
+洋红	3D Print Software S528.exe
+玻璃X边界	3D Print Software S528.exe
+玻璃Y边界	3D Print Software S528.exe
+直线	3D Print Software S528.exe
+真材鼎巽INC	3D Print Software S528.exe
+真材鼎巽INC.exe	3D Print Software S528.exe
+矩形	3D Print Software S528.exe
+确定	3D Print Software S528.exe,ParaMeter.dll
+确认	3D Print Software S528.exe
+移动	3D Print Software S528.exe
+程序不能运行2次！	3D Print Software S528.exe
+管理员账户	ParaMeter.dll
+系统错误	3D Print Software S528.exe
+结合	3D Print Software S528.exe
+绘图	3D Print Software S528.exe
+绘图编辑	3D Print Software S528.exe
+维修员账户	ParaMeter.dll
+编辑	3D Print Software S528.exe
+缩放	3D Print Software S528.exe
+网格填充	3D Print Software S528.exe
+自动生成底板	3D Print Software S528.exe
+菜单隐藏	3D Print Software S528.exe
+角度	3D Print Software S528.exe
+语言	3D Print Software S528.exe
+请从正确位置删除！	ParaMeter.dll
+账户	ParaMeter.dll
+起始点编辑	3D Print Software S528.exe
+起点编辑	3D Print Software S528.exe
+输入边数: 	3D Print Software S528.exe
+输入选项[内接于圆(I)/外切于圆(C)]: 	3D Print Software S528.exe
+输出	3D Print Software S528.exe
+输出打开	3D Print Software S528.exe
+输出隐藏	3D Print Software S528.exe
+边界距离	3D Print Software S528.exe
+连襟不参与	3D Print Software S528.exe
+连襟取消	3D Print Software S528.exe
+连襟选择	3D Print Software S528.exe
+退出	3D Print Software S528.exe
+选择颜色	3D Print Software S528.exe
+选择颜色...	3D Print Software S528.exe
+重做	3D Print Software S528.exe
+锁定	ParaMeter.dll
+间距	3D Print Software S528.exe
+面板	3D Print Software S528.exe
+面板不参与	3D Print Software S528.exe
+面板取消	3D Print Software S528.exe
+面板填充	3D Print Software S528.exe
+面板选择	3D Print Software S528.exe
+页面中心	3D Print Software S528.exe
+颜色	3D Print Software S528.exe
+飙餫欭愯漡	DXFLib.dll
+飙霫笭礯礡洳	DXFLib.dll
+髙舫愭縯甡笳挵	DXFLib.dll
+髙鈫笭漯缡	DXFLib.dll
+釙霫氭漯渡	DXFLib.dll
+釙锫簭振猡瀳	DXFLib.dll
+闙鐫搭漯漡	DXFLib.dll

@@ -1,0 +1,19 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Large vendor binaries are intentionally NOT committed
+# (GitHub hard limit is 100 MB). See inventory/native-binaries.md
+*.exe
+*.dll
+*.ssp
+# keep the Virbox project config, which is small text/XML
+!config/*.ssp

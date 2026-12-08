@@ -1,0 +1,274 @@
+### FreeImage.dll
+
+SHA-256: 63a83694bd58411523586ccc0aa00bc492c1debac40d1b7c8d0d7d4599f23c31
+Size:    2888192 bytes
+Machine: 0x014c (IMAGE_FILE_MACHINE_I386)
+Timestamp: 2013-07-22T12:48:25 UTC
+Subsystem: 2
+ImageBase: 0x10000000
+EntryPoint: 0x16500e
+Characteristics: 0x2102
+
+Sections:
+  .text    VA=0x00001000 VSize=0x00186bc1 Raw=0x00000400 RawSize=0x00186c00 Flags=0x60000020
+  .rdata   VA=0x00188000 VSize=0x000db8b3 Raw=0x00187000 RawSize=0x000dba00 Flags=0x40000040
+  .data    VA=0x00264000 VSize=0x0004ec3c Raw=0x00262a00 RawSize=0x0004c800 Flags=0xc0000040
+  .rsrc    VA=0x002b3000 VSize=0x00000740 Raw=0x002af200 RawSize=0x00000800 Flags=0x40000040
+  .reloc   VA=0x002b4000 VSize=0x0001175e Raw=0x002afa00 RawSize=0x00011800 Flags=0x42000040
+
+Imports:
+  KERNEL32.dll: FreeLibrary, SetCurrentDirectoryA, GetProcAddress, LoadLibraryA, GetModuleFileNameA, GetCurrentDirectoryA, IsBadReadPtr, OutputDebugStringA, SetEndOfFile, SetEnvironmentVariableA, CompareStringW, WriteConsoleW, QueryPerformanceCounter, QueryPerformanceFrequency, ExitProcess, lstrlenA, CloseHandle, CreateFileW, InterlockedIncrement, InterlockedDecrement, WideCharToMultiByte, EncodePointer, DecodePointer, Sleep, InterlockedExchange, InitializeCriticalSection, DeleteCriticalSection, EnterCriticalSection, LeaveCriticalSection, MultiByteToWideChar, GetLastError, HeapFree, HeapAlloc, HeapReAlloc, FileTimeToSystemTime, FileTimeToLocalFileTime, FindFirstFileExA, FindNextFileA, FindClose, RtlUnwind
+  WS2_32.dll: htonl, ntohs, htons, ntohl
+
+Exports (237):
+   181 0x00005500 FreeImage_OutputMessageProc
+     1 0x00005ce0 _FreeImage_AcquireMemory@12
+     2 0x00064410 _FreeImage_AdjustBrightness@12
+     3 0x00064c30 _FreeImage_AdjustColors@32
+     4 0x000644e0 _FreeImage_AdjustContrast@12
+     5 0x00063f50 _FreeImage_AdjustCurve@12
+     6 0x00064310 _FreeImage_AdjustGamma@12
+     7 0x00001510 _FreeImage_Allocate@24
+     8 0x0005c3f0 _FreeImage_AllocateEx@36
+     9 0x0005bf70 _FreeImage_AllocateExT@40
+    10 0x000014e0 _FreeImage_AllocateHeader@28
+    11 0x00001260 _FreeImage_AllocateHeaderT@32
+    12 0x00001540 _FreeImage_AllocateT@28
+    13 0x0004e600 _FreeImage_AppendPage@8
+    14 0x00064cd0 _FreeImage_ApplyColorMapping@24
+    15 0x000652c0 _FreeImage_ApplyPaletteIndexMapping@20
+    16 0x00001740 _FreeImage_Clone@4
+    17 0x00002860 _FreeImage_CloneMetadata@8
+    18 0x00055b70 _FreeImage_CloneTag@4
+    19 0x00005bd0 _FreeImage_CloseMemory@4
+    20 0x0004e130 _FreeImage_CloseMultiBitmap@8
+    21 0x00034b80 _FreeImage_ColorQuantize@8
+    22 0x00034ba0 _FreeImage_ColorQuantizeEx@20
+    23 0x00066f70 _FreeImage_Composite@16
+    24 0x00034d00 _FreeImage_ConvertFromRawBits@36
+    25 0x00036940 _FreeImage_ConvertLine16To24_555@12
+    26 0x000369e0 _FreeImage_ConvertLine16To24_565@12
+    27 0x00037380 _FreeImage_ConvertLine16To32_555@12
+    28 0x00037430 _FreeImage_ConvertLine16To32_565@12
+    29 0x000380a0 _FreeImage_ConvertLine16To4_555@12
+    30 0x00038200 _FreeImage_ConvertLine16To4_565@12
+    31 0x00038b70 _FreeImage_ConvertLine16To8_555@12
+    32 0x00038c30 _FreeImage_ConvertLine16To8_565@12
+    33 0x00036250 _FreeImage_ConvertLine16_555_To16_565@12
+    34 0x00035b40 _FreeImage_ConvertLine16_565_To16_555@12
+    35 0x000359c0 _FreeImage_ConvertLine1To16_555@16
+    36 0x000360d0 _FreeImage_ConvertLine1To16_565@16
+    37 0x000367f0 _FreeImage_ConvertLine1To24@16
+    38 0x00037220 _FreeImage_ConvertLine1To32@16
+    39 0x00037f60 _FreeImage_ConvertLine1To4@12
+    40 0x00038af0 _FreeImage_ConvertLine1To8@12
+    41 0x00035bf0 _FreeImage_ConvertLine24To16_555@12
+    42 0x00036310 _FreeImage_ConvertLine24To16_565@12
+    43 0x000374e0 _FreeImage_ConvertLine24To32@12
+    44 0x00038360 _FreeImage_ConvertLine24To4@12
+    45 0x00038cf0 _FreeImage_ConvertLine24To8@12
+    46 0x00035c60 _FreeImage_ConvertLine32To16_555@12
+    47 0x00036380 _FreeImage_ConvertLine32To16_565@12
+    48 0x00036a80 _FreeImage_ConvertLine32To24@12
+    49 0x00038470 _FreeImage_ConvertLine32To4@12
+    50 0x00038d80 _FreeImage_ConvertLine32To8@12
+    51 0x00035a50 _FreeImage_ConvertLine4To16_555@16
+    52 0x00036160 _FreeImage_ConvertLine4To16_565@16
+    53 0x00036860 _FreeImage_ConvertLine4To24@16
+    54 0x00037290 _FreeImage_ConvertLine4To32@16
+    55 0x00038b30 _FreeImage_ConvertLine4To8@12
+    56 0x00035ad0 _FreeImage_ConvertLine8To16_555@16
+    57 0x000361e0 _FreeImage_ConvertLine8To16_565@16
+    58 0x000368f0 _FreeImage_ConvertLine8To24@16
+    59 0x00037320 _FreeImage_ConvertLine8To32@16
+    60 0x00037fe0 _FreeImage_ConvertLine8To4@16
+    61 0x00035cd0 _FreeImage_ConvertTo16Bits555@4
+    62 0x000363f0 _FreeImage_ConvertTo16Bits565@4
+    63 0x00036ac0 _FreeImage_ConvertTo24Bits@4
+    64 0x000376c0 _FreeImage_ConvertTo32Bits@4
+    65 0x00038580 _FreeImage_ConvertTo4Bits@4
+    66 0x00038e10 _FreeImage_ConvertTo8Bits@4
+    67 0x00039690 _FreeImage_ConvertToFloat@4
+    68 0x000392a0 _FreeImage_ConvertToGreyscale@4
+    69 0x00039f80 _FreeImage_ConvertToRGB16@4
+    70 0x0003a300 _FreeImage_ConvertToRGBF@4
+    71 0x00034e00 _FreeImage_ConvertToRawBits@32
+    72 0x0003ad80 _FreeImage_ConvertToStandardType@8
+    73 0x0003ae90 _FreeImage_ConvertToType@12
+    74 0x00040740 _FreeImage_ConvertToUINT16@4
+    75 0x000668c0 _FreeImage_Copy@20
+    76 0x00002290 _FreeImage_CreateICCProfile@12
+    77 0x00055ad0 _FreeImage_CreateTag@0
+    78 0x0000aa90 _FreeImage_DeInitialise@0
+    79 0x0004e6e0 _FreeImage_DeletePage@8
+    80 0x00055b20 _FreeImage_DeleteTag@4
+    81 0x00002310 _FreeImage_DestroyICCProfile@4
+    82 0x000427f0 _FreeImage_Dither@8
+    83 0x0005c430 _FreeImage_EnlargeCanvas@28
+    84 0x0000b2c0 _FreeImage_FIFSupportsExportBPP@8
+    85 0x0000b320 _FreeImage_FIFSupportsExportType@8
+    86 0x0000b380 _FreeImage_FIFSupportsICCProfiles@4
+    87 0x0000b3d0 _FreeImage_FIFSupportsNoPixels@4
+    88 0x0000b220 _FreeImage_FIFSupportsReading@4
+    89 0x0000b270 _FreeImage_FIFSupportsWriting@4
+    90 0x0005be90 _FreeImage_FillBackground@12
+    91 0x00002830 _FreeImage_FindCloseMetadata@4
+    92 0x00002720 _FreeImage_FindFirstMetadata@12
+    93 0x000027c0 _FreeImage_FindNextMetadata@8
+    94 0x000675d0 _FreeImage_FlipHorizontal@4
+    95 0x000678d0 _FreeImage_FlipVertical@4
+    96 0x00064880 _FreeImage_GetAdjustColorsLookupTable@32
+    97 0x000023d0 _FreeImage_GetBPP@4
+    98 0x00001f40 _FreeImage_GetBackgroundColor@8
+    99 0x00005e00 _FreeImage_GetBits@4
+   100 0x00001ec0 _FreeImage_GetBlueMask@4
+   101 0x0005dd90 _FreeImage_GetChannel@8
+   102 0x00001b70 _FreeImage_GetColorType@4
+   103 0x00002490 _FreeImage_GetColorsUsed@4
+   104 0x0005e9a0 _FreeImage_GetComplexChannel@8
+   105 0x000054c0 _FreeImage_GetCopyrightMessage@0
+   106 0x000024d0 _FreeImage_GetDIBSize@4
+   107 0x000025a0 _FreeImage_GetDotsPerMeterX@4
+   108 0x000025e0 _FreeImage_GetDotsPerMeterY@4
+   109 0x0000afd0 _FreeImage_GetFIFCount@0
+   110 0x0000b160 _FreeImage_GetFIFDescription@4
+   111 0x0000b100 _FreeImage_GetFIFExtensionList@4
+   112 0x0000b420 _FreeImage_GetFIFFromFilename@4
+   113 0x0000b620 _FreeImage_GetFIFFromFilenameU@4
+   114 0x0000afe0 _FreeImage_GetFIFFromFormat@4
+   115 0x0000b010 _FreeImage_GetFIFFromMime@4
+   116 0x0000b0a0 _FreeImage_GetFIFMimeType@4
+   117 0x0000b1c0 _FreeImage_GetFIFRegExpr@4
+   118 0x00005a70 _FreeImage_GetFileType@8
+   119 0x00005a00 _FreeImage_GetFileTypeFromHandle@12
+   120 0x00005d10 _FreeImage_GetFileTypeFromMemory@8
+   121 0x00005ae0 _FreeImage_GetFileTypeU@8
+   122 0x0000b040 _FreeImage_GetFormatFromFIF@4
+   123 0x00001e60 _FreeImage_GetGreenMask@4
+   124 0x00002390 _FreeImage_GetHeight@4
+   125 0x000645c0 _FreeImage_GetHistogram@12
+   126 0x00002270 _FreeImage_GetICCProfile@4
+   127 0x00001d80 _FreeImage_GetImageType@4
+   128 0x000026e0 _FreeImage_GetInfo@4
+   129 0x000026a0 _FreeImage_GetInfoHeader@4
+   130 0x00002410 _FreeImage_GetLine@4
+   131 0x0004ea80 _FreeImage_GetLockedPageNumbers@12
+   132 0x00002dc0 _FreeImage_GetMetadata@16
+   133 0x00002e70 _FreeImage_GetMetadataCount@8
+   134 0x0004e4d0 _FreeImage_GetPageCount@4
+   135 0x00002540 _FreeImage_GetPalette@4
+   136 0x00002470 _FreeImage_GetPitch@4
+   137 0x00005fe0 _FreeImage_GetPixelColor@16
+   138 0x00005ee0 _FreeImage_GetPixelIndex@16
+   139 0x00001e00 _FreeImage_GetRedMask@4
+   140 0x00005ea0 _FreeImage_GetScanLine@8
+   141 0x00055da0 _FreeImage_GetTagCount@4
+   142 0x00055d40 _FreeImage_GetTagDescription@4
+   143 0x00055d60 _FreeImage_GetTagID@4
+   144 0x00055d20 _FreeImage_GetTagKey@4
+   145 0x00055dc0 _FreeImage_GetTagLength@4
+   146 0x00055d80 _FreeImage_GetTagType@4
+   147 0x00055de0 _FreeImage_GetTagValue@4
+   148 0x00001ae0 _FreeImage_GetThumbnail@4
+   149 0x00002110 _FreeImage_GetTransparencyCount@4
+   150 0x00002080 _FreeImage_GetTransparencyTable@4
+   151 0x00002230 _FreeImage_GetTransparentIndex@4
+   152 0x000054a0 _FreeImage_GetVersion@0
+   153 0x00002350 _FreeImage_GetWidth@4
+   154 0x00001f20 _FreeImage_HasBackgroundColor@4
+   155 0x00001da0 _FreeImage_HasPixels@4
+   156 0x00001dc0 _FreeImage_HasRGBMasks@4
+   157 0x0000a5d0 _FreeImage_Initialise@4
+   158 0x0004e650 _FreeImage_InsertPage@12
+   159 0x00063cb0 _FreeImage_Invert@4
+   160 0x000054d0 _FreeImage_IsLittleEndian@0
+   161 0x0000af80 _FreeImage_IsPluginEnabled@4
+   162 0x00002020 _FreeImage_IsTransparent@4
+   163 0x00067f10 _FreeImage_JPEGCrop@24
+   164 0x000680c0 _FreeImage_JPEGCropU@24
+   165 0x00067e50 _FreeImage_JPEGTransform@16
+   166 0x00068000 _FreeImage_JPEGTransformU@16
+   167 0x0000ab90 _FreeImage_Load@12
+   168 0x0000aae0 _FreeImage_LoadFromHandle@16
+   169 0x00005c10 _FreeImage_LoadFromMemory@12
+   170 0x0004eb00 _FreeImage_LoadMultiBitmapFromMemory@12
+   171 0x0000ac20 _FreeImage_LoadU@12
+   172 0x0004e770 _FreeImage_LockPage@8
+   173 0x00005350 _FreeImage_LookupSVGColor@16
+   174 0x00005250 _FreeImage_LookupX11Color@16
+   175 0x0006a600 _FreeImage_MakeThumbnail@12
+   176 0x0004e9e0 _FreeImage_MovePage@12
+   177 0x00069de0 _FreeImage_MultigridPoissonSolver@8
+   178 0x00005b50 _FreeImage_OpenMemory@8
+   179 0x0004d800 _FreeImage_OpenMultiBitmap@24
+   180 0x0004dd10 _FreeImage_OpenMultiBitmapFromHandle@16
+   182 0x00066c60 _FreeImage_Paste@20
+   183 0x00067470 _FreeImage_PreMultiplyWithAlpha@4
+   184 0x00005db0 _FreeImage_ReadMemory@16
+   185 0x0000aed0 _FreeImage_RegisterExternalPlugin@20
+   186 0x0000aea0 _FreeImage_RegisterLocalPlugin@20
+   187 0x0006a430 _FreeImage_Rescale@16
+   188 0x000607c0 _FreeImage_Rotate@16
+   189 0x0004a180 _FreeImage_RotateClassic@12
+   190 0x0005d8d0 _FreeImage_RotateEx@48
+   191 0x0000ad80 _FreeImage_Save@16
+   192 0x0004df00 _FreeImage_SaveMultiBitmapToHandle@20
+   193 0x0004eca0 _FreeImage_SaveMultiBitmapToMemory@16
+   194 0x0000acb0 _FreeImage_SaveToHandle@20
+   195 0x00005c70 _FreeImage_SaveToMemory@16
+   196 0x0000ae10 _FreeImage_SaveU@16
+   197 0x00005d60 _FreeImage_SeekMemory@12
+   198 0x00001fe0 _FreeImage_SetBackgroundColor@8
+   199 0x0005e570 _FreeImage_SetChannel@12
+   200 0x0005ee00 _FreeImage_SetComplexChannel@12
+   201 0x00002620 _FreeImage_SetDotsPerMeterX@8
+   202 0x00002660 _FreeImage_SetDotsPerMeterY@8
+   203 0x00002ac0 _FreeImage_SetMetadata@16
+   204 0x000054e0 _FreeImage_SetOutputMessage@4
+   205 0x000054f0 _FreeImage_SetOutputMessageStdCall@4
+   206 0x00006320 _FreeImage_SetPixelColor@16
+   207 0x00006200 _FreeImage_SetPixelIndex@16
+   208 0x0000af30 _FreeImage_SetPluginEnabled@8
+   209 0x00055f10 _FreeImage_SetTagCount@8
+   210 0x00055e60 _FreeImage_SetTagDescription@8
+   211 0x00055ed0 _FreeImage_SetTagID@8
+   212 0x00055e00 _FreeImage_SetTagKey@8
+   213 0x00055f30 _FreeImage_SetTagLength@8
+   214 0x00055ef0 _FreeImage_SetTagType@8
+   215 0x00055f50 _FreeImage_SetTagValue@8
+   216 0x00001b00 _FreeImage_SetThumbnail@8
+   217 0x00002130 _FreeImage_SetTransparencyTable@12
+   218 0x000020a0 _FreeImage_SetTransparent@8
+   219 0x000021c0 _FreeImage_SetTransparentIndex@8
+   220 0x000652a0 _FreeImage_SwapColors@16
+   221 0x00065580 _FreeImage_SwapPaletteIndices@12
+   222 0x00058b80 _FreeImage_TagToString@12
+   223 0x00005d90 _FreeImage_TellMemory@4
+   224 0x00042990 _FreeImage_Threshold@8
+   225 0x00044c50 _FreeImage_TmoDrago03@20
+   226 0x000469c0 _FreeImage_TmoFattal02@20
+   227 0x00047570 _FreeImage_TmoReinhard05@20
+   228 0x000474b0 _FreeImage_TmoReinhard05Ex@36
+   229 0x000475b0 _FreeImage_ToneMapping@24
+   230 0x00001570 _FreeImage_Unload@4
+   231 0x0004e880 _FreeImage_UnlockPage@12
+   232 0x00005dd0 _FreeImage_WriteMemory@16
+   233 0x00050050 _FreeImage_ZLibCRC32@12
+   234 0x0004fc60 _FreeImage_ZLibCompress@16
+   235 0x0004ff80 _FreeImage_ZLibGUnzip@16
+   236 0x0004fd20 _FreeImage_ZLibGZip@16
+   237 0x0004fcc0 _FreeImage_ZLibUncompress@16
+
+VersionInfo:
+  Comments: FreeImage is an Open Source library project for developers who would like to support popular graphics image formats like PNG, BMP, JPEG, TIFF and others as needed by today's multimedia applications.
+  CompanyName: FreeImage
+  FileDescription: FreeImage library
+  FileVersion: 3, 15, 4, 0
+  InternalName: FreeImage
+  LegalCopyright: Copyright © 2003-2012 by FreeImage
+  LegalTrademarks: See http://freeimage.sourceforge.net
+  OriginalFilename: FreeImage.dll
+  PrivateBuild: 
+  ProductName: FreeImage
+  ProductVersion: 3, 15, 4, 0
+  SpecialBuild: 

@@ -1,0 +1,31 @@
+### clipper_library.dll
+
+SHA-256: f9aff8739bc38135037ca8c06bfebf27cd1890b3df241e29a590c7ceb61a97a9
+Size:    72704 bytes
+Machine: 0x014c (IMAGE_FILE_MACHINE_I386)
+Timestamp: 2024-05-07T09:44:45 UTC
+Subsystem: 3
+ImageBase: 0x10000000
+EntryPoint: 0x1332a
+Characteristics: 0x2022
+
+Sections:
+  .text    VA=0x00002000 VSize=0x00011330 Raw=0x00000200 RawSize=0x00011400 Flags=0x60000020
+  .rsrc    VA=0x00014000 VSize=0x000003cc Raw=0x00011600 RawSize=0x00000400 Flags=0x40000040
+  .reloc   VA=0x00016000 VSize=0x0000000c Raw=0x00011a00 RawSize=0x00000200 Flags=0x42000040
+
+Imports:
+  mscoree.dll: _CorDllMain
+
+VersionInfo:
+  Assembly Version: 1.0.0.0
+  Comments: 
+  CompanyName: Microsoft
+  FileDescription: clipper_library
+  FileVersion: 1.0.0.0
+  InternalName: clipper_library.dll
+  LegalCopyright: Copyright © Microsoft 2011
+  LegalTrademarks: 
+  OriginalFilename: clipper_library.dll
+  ProductName: clipper_library
+  ProductVersion: 1.0.0.0

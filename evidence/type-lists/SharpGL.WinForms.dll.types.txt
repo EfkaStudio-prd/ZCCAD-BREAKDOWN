@@ -1,8 +1,0 @@
-Class <Module>
-Class SharpGL.OpenGLControl
-Class SharpGL.RenderEventArgs
-Class SharpGL.SceneControl
-Class SharpGL.WinForms.IdleTimeManager
-Class SharpGL.Controls.GLColourPicker
-Class SharpGL.Controls.MaterialListViewItem
-Class SharpGL.Controls.VertexControl

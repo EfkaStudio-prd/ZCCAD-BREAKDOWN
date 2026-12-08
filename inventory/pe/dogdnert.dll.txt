@@ -1,0 +1,36 @@
+### dogdnert.dll
+
+SHA-256: 5e2396da0f1152208e97a887c4c0e628d805c076383313ccff1f7cd3c2567fbf
+Size:    276764 bytes
+Machine: 0x014c (IMAGE_FILE_MACHINE_I386)
+Timestamp: 2020-08-10T07:12:13 UTC
+Subsystem: 2
+ImageBase: 0x10000000
+EntryPoint: 0x1127e
+Characteristics: 0x2102
+
+Sections:
+  .text    VA=0x00001000 VSize=0x00032970 Raw=0x00000400 RawSize=0x00032a00 Flags=0x60000020
+  .rdata   VA=0x00034000 VSize=0x0000cbaa Raw=0x00032e00 RawSize=0x0000cc00 Flags=0x40000040
+  .data    VA=0x00041000 VSize=0x00004614 Raw=0x0003fa00 RawSize=0x00001c00 Flags=0xc0000040
+  .rsrc    VA=0x00046000 VSize=0x000003d0 Raw=0x00041600 RawSize=0x00000400 Flags=0xc0000040
+  .reloc   VA=0x00047000 VSize=0x00001ca4 Raw=0x00041a00 RawSize=0x00001e00 Flags=0x42000040
+
+Imports:
+  USER32.dll: GetWindowThreadProcessId, EnumWindows, SetWindowLongA, GetWindowLongA, DefWindowProcA
+  KERNEL32.dll: RtlUnwind, InitializeCriticalSection, IsBadReadPtr, WriteConsoleW, CloseHandle, DuplicateHandle, WaitForSingleObject, CreateMutexA, GetCurrentProcess, GetCurrentProcessId, ExitProcess, CreateThread, GetCurrentThreadId, OpenThread, SuspendThread, ResumeThread, VirtualQueryEx, GetModuleHandleA, GetProcAddress, LoadLibraryA, CreateToolhelp32Snapshot, Thread32First, Thread32Next, Module32First, Module32Next, FindClose, FindFirstFileW, FindNextFileW, GetSystemDirectoryW, GetWindowsDirectoryW, GetModuleFileNameW, MultiByteToWideChar, HeapAlloc, GetProcessHeap, HeapFree, HeapReAlloc, GetFileInformationByHandle, GetCurrentDirectoryW, GetSystemDirectoryA, LoadLibraryExA
+
+Exports (2):
+     1 0x000014d0 haspdnert_dispatch
+     2 0x00001530 haspdnert_dispatch_ctx
+
+VersionInfo:
+  CompanyName: Thales Group
+  FileDescription: SuperDog Envelope Runtime for Microsoft .NET
+  FileVersion: 4.10
+  InternalName: dogdnert.dll
+  LegalCopyright: (c) 2020 Thales Group.
+  OriginalFilename: dogdnert.dll
+  Originator:   
+  ProductName: SuperDog Envelope Runtime for Microsoft .NET
+  ProductVersion: 4.10

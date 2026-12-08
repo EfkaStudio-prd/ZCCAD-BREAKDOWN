@@ -1,0 +1,145 @@
+{
+    "version": 2,
+    "name": "真材科技 Z120",
+    "inherits": "fdmprinter",
+    "metadata": {
+        "author": "ZhenCai",
+        "manufacturer": "ZhenCai",
+        "visible": true,
+        "file_formats": "text/x-gcode",
+        "variants_name": "Print core",
+        "platform": "120.stl",
+        "machine_extruder_trains":
+        {
+            "0": "m3_extruder_left",
+            "1": "m3_extruder_right"
+        },
+        "supports_usb_connection": true
+    },
+
+
+
+    "overrides": {
+    
+        "machine_name": { "default_value": "真材科技" },
+"machine_width": { "default_value": 1200 },
+"machine_depth": { "default_value": 1200 },
+"machine_height": { "default_value": 65 },
+"machine_heated_bed": {"default_value": false},
+
+"machine_head_with_fans_polygon":
+{
+	"default_value":
+	[
+		[ -20, 20 ],
+		[ -20, -20 ],
+		[ 20, 20 ],
+		[ 20, -20 ]
+	]
+},
+"machine_gcode_flavor": { "default_value": "Marlin" },
+"gantry_height": { "default_value": 65 },
+"default_material_print_temperature": { "default_value": 230 },
+"material_bed_temperature": { "default_value": 60 },
+"material_bed_temperature_layer_0": { "default_value": 60 },
+
+
+"layer_height": { "value": "0.3" },
+"layer_height_0": { "value": "0.3" },
+"line_width": { "value": "1.2" },
+"infill_line_width": { "value": "1.2" },
+"skin_line_width": { "value": "1.2" },
+"skirt_brim_line_width": { "value": "1.2" },
+"initial_layer_line_width_factor": { "value": "120" },
+
+"wall_thickness": { "value": "1.2" },
+"top_bottom_thickness": { "value": "0" },
+"bottom_thickness": { "value": "0" },
+"bottom_layers": { "value": "0" },
+"top_bottom_pattern": { "default_value": "lines" },
+"outer_inset_first": { "value": "0" },
+
+"wall_0_inset": { "value": "-0.4" },
+"z_seam_type": { "default_value": "sharpest_corner" },
+"z_seam_corner": { "default_value": "z_seam_corner_inner" },
+"z_seam_relative": { "default_value": "shortest" },
+
+"infill_sparse_density": { "value": "10" },
+"infill_line_distance": { "value": "1.2" },
+"infill_pattern": { "default_value": "concentric_4d" },
+
+    "material_print_temperature": { "value": "230" },
+    "material_diameter": { "default_value": 1.75 },
+    "material_flow": { "value": "100" },
+    "retraction_enable": { "value": true },
+    "retraction_amount": { "value": "3" },
+    "retraction_speed": { "value": "150" },
+    "retraction_retract_speed": { "value": "150" },
+    "retraction_prime_speed": { "value": "150" },
+    "retraction_extra_prime_amount": { "value": "0.8" },
+    "retraction_min_travel": { "value": "0.1" },
+    "switch_extruder_retraction_amount": { "value": "60" },
+    "switch_extruder_retraction_speed": { "value": "60" },
+    "switch_extruder_retraction_speeds": { "value": "60" },
+    "switch_extruder_prime_speed": { "value": "60" },
+
+
+
+    "speed_print": { "value": "60" },
+    "speed_infill": { "value": "40" },
+    "speed_travel": { "value": "300" },
+    "speed_layer_0": { "value": "30" },
+    "speed_print_layer_0": { "value": "40" },
+    "speed_travel_layer_0": { "value": "300" },
+    "acceleration_enabled": { "value": false },
+
+
+    "jerk_enabled": { "value": true },
+    "jerk_print": { "value": "10" },
+    "jerk_infill": { "value": "10" },
+    "jerk_wall": { "value": "10" },
+    "jerk_wall_0": { "value": "10" },
+    "jerk_wall_x": { "value": "10" },
+    "jerk_travel": { "value": "50" },
+    "jerk_travel_layer_0": { "value": "50" },
+
+
+    "speed_equalize_flow_enabled": { "value": false },
+
+
+    "retraction_hop_enabled": { "value": true },
+    "retraction_hop": { "value": "0.1" },
+    "retraction_hop_after_extruder_switch": { "value": false },
+    "retraction_combing": { "default_value": "off" },
+
+
+
+    "adhesion_type": { "default_value": "skirt" },
+    "skirt_line_count": { "value": "1" },
+    "skirt_gap": { "value": "10" },
+    "skirt_brim_minimal_length": { "value": "300" },
+    "brim_width": { "value": "1" },
+    "brim_outside_only": { "value": false },
+    "meshfix_union_all": { "value": false },
+
+
+    "print_sequence": { "default_value": "one_at_a_time" },
+    "magic_mesh_surface_mode": { "default_value": "normal" },
+    "magic_spiralize": { "value": false },        
+
+
+"machine_start_gcode":
+{
+    "default_value": "M104 S{material_print_temperature} T0\nM109 S{material_print_temperature} T0\nG28\nG1 Z15 F100\nG90\nM82\nG92 E0\nT0\nG1 F3000 E-80.00000\nG92 E0\nT1\nG1 F600 E80.00000\nG92 E0\nG1 F3000 E-80.00000\nG92 E0\nT0\nG1 F3000 E80.00000\nG92 E0\nM106 S255\nG92 E0 \n"
+},
+"machine_end_gcode":
+{
+    "default_value": "G1 Z65;End of Gcode\nG1 X20 Y1190\nM107\n"
+}
+
+
+
+
+
+    }
+}

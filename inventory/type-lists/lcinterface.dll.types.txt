@@ -1,0 +1,11 @@
+<Module>
+DotfuscatorAttribute
+LitCAD.boundF
+LitCAD.ICanvas
+LitCAD.ICommand
+LitCAD.IDocument
+LitCAD.IGraphicsContext
+LitCAD.TextAlignment
+LitCAD.CombinateData
+LitCAD.IGraphicsDraw
+LitCAD.IPresenter

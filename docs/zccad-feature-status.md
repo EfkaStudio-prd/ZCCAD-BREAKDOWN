@@ -1,5 +1,10 @@
 # ZCCAD feature inventory and evidence status
 
+> **Superseded (2026-12-08).** Current feature status is in
+> `02-feature-model.md`; field-level data is in
+> `../inventory/ini-all-keys.csv` and `../inventory/ini-schema.csv`.
+> This file is kept for history; its status vocabulary differs.
+
 Date: 2026-11-18. Companion field-level inventory: `zccad-parameter-map.csv` (230 INI key rows from live `S528/GcodePara.ini`). **Values in that CSV are observed runtime settings only, not defaults or recommended template values.** Existing dirty INI changes may be the user's current experiment. Original field spellings, including vendor typos, are preserved.
 
 ## Status meanings

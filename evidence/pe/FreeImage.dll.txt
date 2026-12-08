@@ -1,9 +1,0 @@
-### FreeImage.dll
-FreeImage.dll:     file format pei-i386
-Magic			010b	(PE32)
-ImageBase		10000000
-MajorSubsystemVersion	5
-MinorSubsystemVersion	1
-Subsystem		00000002	(Windows GUI)
-	DLL Name: KERNEL32.dll
-	DLL Name: WS2_32.dll

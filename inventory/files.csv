@@ -1,0 +1,157 @@
+path,size,sha256,kind,machine,pe_timestamp,assembly,assembly_version,company,product,file_version
+3D Preview Software.exe,272327453,41797cea381073b85ddaa3708d1f14e494e799d9a99c77224c3f77be051eb57e,native-pe,0x8664,2024-06-17T06:19:26,,,"Beijing ThumbPrintTechnology Co., Ltd",3D Word Slicer,3.6.0.22
+3D Print Software S528.exe,4749568,c5e71d26e50d55ee10d8c8b483b98e293d930899f69140f1c090fa4bdacc7490,managed-pe,0x014c,1970-01-01T00:00:00,LitCAD,1.0.0.0,,LitCAD,1.0.0.0
+DXFLib.dll,540672,0f8f5538795b7e3df2613be0ea1b262c2c1cd9028e7c85e17c148ec957e6f564,managed-pe,0x014c,2023-11-27T07:49:40,DXFLib,1.0.0.0,Microsoft,DXFLib,1.0.0.0
+DXFLibrary.dll,17920,10e8fd7d4259a5f1f7762e3a9626b04b1e1fe4de22cb006d27c64888848dfd9a,managed-pe,0x014c,2024-05-22T03:26:05,DXFLibrary,1.0.0.0,,DXFLibrary,1.0.0.0
+FreeImage.dll,2888192,63a83694bd58411523586ccc0aa00bc492c1debac40d1b7c8d0d7d4599f23c31,native-pe,0x014c,2013-07-22T12:48:25,,,FreeImage,FreeImage,"3, 15, 4, 0"
+GcodePara.ini,4177,54b6862a06da7c3d32dcc0c4287976cddb2b40a84e7decafd62e109d03bd306b,text,,,,,,,
+IM3TEST.gcode,4422118,c24e920c98c52aa3dbf353698dacf1b805c49e4040f311bcc12f5d73f5edd40f,text,,,,,,,
+INDALLB.dll,38400,bc0bd8b043ef897de6aa782502caa38eea3cced36b44d78904cf2708cab27e2f,managed-pe,0x014c,2021-11-02T02:00:20,INDALLB,0.0.0.2,Microsoft,INDALLB,0.0.0.2
+KKFXTEST.gcode,3326422,49ceb2a7d7c0f86a873b5fb3b3aadc957d707c0515708c368607e50e6569668b,text,,,,,,,
+Languages/ChineL.txt,2091,cc8d00b2caa4725ecc735faaba5f8379c045b31a9337fe1e98f43e0e110c762b,text,,,,,,,
+Languages/EnglishL.txt,2167,4fe143f604966261cbd97422f752a37933b90a60df0f48e7cdfa44f4277002de,text,,,,,,,
+LitCAD.exe.config,144,daf370d9beb1f111c91f0a735bc8db79f0575d0c27c168e77cd1177d32214ea8,text,,,,,,,
+LitCAD.exe.ssp,3847,4f600719859a3d9e15bf98c48b6f902450216473156b173a7fa7a18bd9719b48,text,,,,,,,
+LitCAD.pdb,765440,710427e7d0160dbc8161ea38fd5259297413ae020bac354b252093345ac42f74,data,,,,,,,
+LitCAD.vshost.exe.config,141,49f0226c179b7f7a5d1f4b7a2d01bcc6752e80944fd96927b60d773bd77075dd,text,,,,,,,
+LitCAD.vshost.exe.manifest,490,c0085eb467d2fc9c9f395047e057183b3cd1503a4087d0db565161c13527a76f,data,,,,,,,
+LitMath.dll,25600,fd3f4c4d0ce9c6370879c4b961da96685dd202407606e322495420e5abce3b35,managed-pe,0x014c,2017-08-19T01:57:28,LitMath,0.0.1.0,,LitMath,0.0.1.0
+Main.ico,1566,8431cd9cbc22607db1d519918ff60526d55d62366292c1e86bcf48ab604a9617,data,,,,,,,
+Map.0.xml,929652,ae24afa7e837ad8d7efb742f3e0abdcb37b7d8cf08bd8437d1177c730aaed955,text,,,,,,,
+Map.1.xml,1313230,2733b49ee809fceccef3b01090ad06c57b87d73ed4b50ec9c06629b4f43fea20,text,,,,,,,
+Map.xml,929462,40f6e770824a505bf636d210426ce9facfffce77380947c98cb03779efed525b,text,,,,,,,
+MatterLib.deps.json,1145,929ca77597c02066523c1ce0f1815401e362d2615d53a836e5a5b148579bc032,text,,,,,,,
+MatterLib.dll,219136,785019a5d9495d34897f14809159bee13b4532b5196a6cd90365d05057b64c3b,managed-pe,0x014c,2024-05-26T01:35:02,MatterLib,1.0.0.0,,MatterLib,1.0.0.0
+MatterLib.pdb,511488,afe7dbbcf8046dbfeb0d7a700532550c3214d56ef4e11c5aa3c17d1e434d7235,data,,,,,,,
+NestingLibPort.dll,112640,23d12782847e8327f22a5c9bba4534120332d55e61304c2d1099cf2510fd430a,managed-pe,0x014c,2024-05-26T01:35:02,NestingLibPort,1.0.0.0,HP Inc.,NestingLibPort,1.0.0.0
+NestingLibPort.pdb,202240,546cd5b41cb67f0b71e459af765f84afcdd44dd027e7b9b222944c7a77165942,data,,,,,,,
+Newtonsoft.Json.dll,711952,d134937ec381729074694490e81983b08ec7991b31550eabafb9202e5b404f89,managed-pe,0x014c,2067-06-03T23:17:04,Newtonsoft.Json,13.0.0.0,Newtonsoft,Json.NET,13.0.3.27908
+OutPutG.dll,381952,b0bf0bb1941223bd90806ac3f75d7600165457f21fcc02c4a19118d63a3d05d6,managed-pe,0x014c,2024-05-29T03:51:44,OutPutG,1.0.0.0,,OutPutG,1.0.0.0
+OutPutG.pdb,361984,82c46b173538e4045f5ebb525175ee85adc0301bd3cf3c5a4480efba028ba976,data,,,,,,,
+ParaData.dat,655,450273b8f05d8e4a2108e7364901447681013971e68bc59fcdedcd065f46ca38,data,,,,,,,
+ParaMeter.dll,103424,42599fd4ce51e112b16cc5093ece4b7e95763f0e8238d08fa9d59b1e24a89d9c,managed-pe,0x014c,2023-05-07T13:10:04,ParaMeter,1.0.0.0,Microsoft,ParaMeter,1.0.0.0
+PocoFoundation.dll,1392640,5cef3513de343164623e834d5c762361008c7ebda4a07d2ed137e084f2c4d1e7,native-pe,0x014c,2012-11-24T13:53:55,,,Applied Informatics Software Engineering GmbH,POCO C++ Libraries - http://pocoproject.org,1.5.0
+PocoZip.dll,216064,84a15e8bfbb81f4ae78e5bfa226fa580b1a1110af22ea444f6cc0291c505cb80,native-pe,0x014c,2012-11-24T14:01:23,,,Applied Informatics Software Engineering GmbH,POCO C++ Libraries - http://pocoproject.org,1.5.0
+Robin.jpg,2818,426b8a372f8cd23edb2ce099542f3005e9921192035acf235284b174ea3e186a,data,,,,,,,
+SamGeomApp.dll,4269568,7558c2a1b60da8ddf98d1f5b818dc87257edaa83de65234eb9bc57e5f9310a81,native-pe,0x014c,2014-01-09T07:32:50,,,,SamGeom,7.3.0
+SamGeomCore.dll,20468224,5bd4944a08f96cf3ba93a3c328be8f646ba5874712e5e318a4bb703d0c823487,native-pe,0x014c,2014-01-09T07:32:05,,,,SamGeom,7.3.0
+SamGeomExchange.dll,8394240,555c7fb5129e37aa015655f94ab599bbd4d244d5b10583d85b27d6d0ff513222,native-pe,0x014c,2014-01-09T07:33:37,,,,SamGeom,7.3.0
+SamGeomViz.dll,2758656,551eb37b37ecdbcc746b530bf79822039d42ea5977b0d07333b93d2484b83dce,native-pe,0x014c,2014-01-09T07:32:22,,,,SamGeom,7.3.0
+Serial.ini,402,c848e012cd2bd3db29084fdb661eb89bd880fa72aea5762cdbed2d35083c229b,text,,,,,,,
+SharpGL.SceneGraph.dll,165888,60e7f4017940e501b6dfc3e2dd1fd3f0c8585a0c84b90adf5228e8aecf978d62,managed-pe,0x014c,2023-09-18T03:22:59,SharpGL.SceneGraph,2.4.0.0,Dave Kerr,SharpGL,2.4.0.0
+SharpGL.Serialization.dll,22528,74a55270f4f70ec3b8db72ce17dad21fd84f6ad037e5fa321c9a4e5a485ff2dd,managed-pe,0x014c,2023-09-18T03:22:59,SharpGL.Serialization,2.4.0.0,Dave Kerr,SharpGL,2.4.0.0
+SharpGL.WinForms.dll,22528,60ff7ad0cc73324e3955d83b0ce7ba3f82e2f40e1d5370c814dd2abbee9d8662,managed-pe,0x014c,2023-09-18T03:23:00,SharpGL.WinForms,2.4.0.0,Dave Kerr,SharpGL,2.4.0.0
+SharpGL.dll,365568,0f1e30f5c7c988c085c1ba8c619467b7ea75a364dcf2ce276e00132748c9f88e,managed-pe,0x014c,2023-09-18T03:22:59,SharpGL,2.4.0.0,Dave Kerr,SharpGL,2.4.0.0
+StartP.jpg,727560,c8ad52a11d137c349b394ef616d2da6499427e712ae48fe0e6a9ce0c4056eb2c,data,,,,,,,
+clipper_library.dll,72704,f9aff8739bc38135037ca8c06bfebf27cd1890b3df241e29a590c7ceb61a97a9,managed-pe,0x014c,2024-05-07T09:44:45,clipper_library,1.0.0.0,Microsoft,clipper_library,1.0.0.0
+clipper_library.pdb,179712,99a5668becace798b27a6ddbf1ea5c4e9a79b778b2156e3e877c3e5924dba6cb,data,,,,,,,
+dog_windows_3155242.dll,4669440,916d6a34bf7d2b0be0f1ff67eb64b112e97bc9ca9e5182b29f698ab0e3469218,native-pe,0x014c,2022-06-14T02:14:40,,,Thales Group,SuperDog,2.52.1.128338
+dog_windows_x64_3155242.dll,5728768,85371011c28f3bc9370f7db7bfaefd702c8c9cebd2a6687fb9c216e0216068bd,native-pe,0x8664,2022-06-14T02:14:41,,,Thales Group,SuperDog,2.52.1.128338
+dogdnert.dll,276764,5e2396da0f1152208e97a887c4c0e628d805c076383313ccff1f7cd3c2567fbf,native-pe,0x014c,2020-08-10T07:12:13,,,Thales Group,SuperDog Envelope Runtime for Microsoft .NET,4.10
+dogdnert_x64.dll,402716,deff3c095623bf36431ecd2b51890faad09be0f004a434b58d27d1a33d2a7855,native-pe,0x8664,2020-08-10T07:13:40,,,Thales Group,SuperDog Envelope Runtime for Microsoft .NET,4.10
+exe1.ico,1566,8431cd9cbc22607db1d519918ff60526d55d62366292c1e86bcf48ab604a9617,data,,,,,,,
+lcdb.dll,61952,439ed70cd376c4b83d59f5b748c47bdb6318ca0fe38289ac7cc308afa4b10cb0,managed-pe,0x014c,2024-05-26T00:17:37,lcdb,1.0.0.0,,lcdb,1.0.0.0
+lcdb.pdb,237056,bda21400187964cde037da11649b12c248c47e13d76d622007aa3ecf14f71024,data,,,,,,,
+lcinterface.dll,6656,f2958ee83a4f8724f08a2237d093b050bb905459dcdbdb53c6c0a3ce541ffbf4,managed-pe,0x014c,2024-05-26T01:35:01,lcinterface,1.0.0.0,,lcinterface,1.0.0.0
+lcinterface.pdb,17920,1b30e0961a7559ac4244f93c9d5f72c9080fb68881216498891ed9138f049a0a,data,,,,,,,
+log,2966443,93da866ad5afa9bd2ae5a7a7c3bda82898c0d0d035df0d44366645a9f0818728,data,,,,,,,
+log.txt,242,a932d57cb167b3cd74d66d2d98de1ab2e3bbc9c702303acfb6fcedf4eb946897,text,,,,,,,
+logox1.jpg,38715,463bbccba8f704c949b8eb5cb5bcec5624954c5a2a5310e0c7efe1e773307c05,data,,,,,,,
+netDxf.dll,604672,a44c2e124780b2ed3bc089749dafa75dd61f156809ba1dfd89a3e1eabef30173,managed-pe,0x014c,2016-11-08T10:38:29,netDxf,2.0.1.0,,netDxf,2.0.1.0
+netstandard2.1/MatterLib.deps.json,1145,929ca77597c02066523c1ce0f1815401e362d2615d53a836e5a5b148579bc032,text,,,,,,,
+netstandard2.1/MatterLib.dll,164864,497ae2459f04740715c655b5a84e4af8c3af403c4ced78f02d6e5b855db8b0af,managed-pe,0x014c,2055-05-23T13:17:51,MatterLib,1.0.0.0,MatterLib,MatterLib,1.0.0.0
+netstandard2.1/MatterLib.pdb,81340,b38ca5ad482ccdec93c0b6651421209a65b0f839e1e68a5615da31521705f0d1,data,,,,,,,
+netstandard2.1/Newtonsoft.Json.dll,580880,9cc3e3b5f018963554674be86b2a77fac12ec62f97a9fdf7ba818fb5408e6ff6,managed-pe,0x014c,2073-01-12T11:36:42,Newtonsoft.Json,13.0.0.0,Newtonsoft,Json.NET,13.0.3.27908
+netstandard2.1/clipper_library.dll,72704,5ff2965ae81ad2a02a7c6deb8b298d1ac2861aa57cf80b7151a04d1a543d2d2d,managed-pe,0x014c,2023-07-19T11:28:56,clipper_library,1.0.0.0,Microsoft,clipper_library,1.0.0.0
+netstandard2.1/clipper_library.pdb,179712,05d8750579f87966dd3b8038d7b73682bc021495f7979d68226e2cca496f1d90,data,,,,,,,
+special_shape/ÒìÐÍ±ß1.dxf,32830,025090cde90b17063d8d133a57fca5c08a2a4891a259d7aac37dfb90ad30bdfe,data,,,,,,,
+special_shape/ÒìÐÍ±ß1.jpg,5506,8f15c1fae91ad0f626b6ff3b69cbc56e08f2d5753a5560dec862e4549d3262fd,data,,,,,,,
+special_shape/ÒìÐÍ±ß10.dxf,31868,67281a0247bb87f123c60dce93f6fa69a883aff26ed52662e5086a8558a54d0a,data,,,,,,,
+special_shape/ÒìÐÍ±ß10.jpg,5595,936b8b0b925ad7b1a76ffd6fec5f77e2be7b10a0fc1738b26df86b6e935eafb3,data,,,,,,,
+special_shape/ÒìÐÍ±ß11.dxf,31866,ed9fd12547029207cd7cba774a411edb9e6f8768531f0128d8412caf25dfb7b5,data,,,,,,,
+special_shape/ÒìÐÍ±ß11.jpg,5769,82ef565a852fda62dab6bc76adea372adeee3d215d0f8f124ab344f6784198d0,data,,,,,,,
+special_shape/ÒìÐÍ±ß12.dxf,31869,72a4e8608b97b62b6b9c06bd7ea1fbf1c0ac1327a7a6826dbad7bb635523f7c0,data,,,,,,,
+special_shape/ÒìÐÍ±ß12.jpg,4222,2a4008bdadc5ca449bb5a1ba894feda23af6996cec7c336473e4afd7a6788eaf,data,,,,,,,
+special_shape/ÒìÐÍ±ß13.dxf,32225,7d09e179e3160d8fae023c551abdd1903f035688aede183df8175dcc6b41b8c8,data,,,,,,,
+special_shape/ÒìÐÍ±ß13.jpg,4216,6c087af45a7a84fd5c436f7fb251b7398962dcc3602b49f25fc0a85b356a4620,data,,,,,,,
+special_shape/ÒìÐÍ±ß14.dxf,32934,a59ac0eb68cc0a54803de2b738a79140a013b67057ea26fb9f06171634fceb89,data,,,,,,,
+special_shape/ÒìÐÍ±ß14.jpg,5183,3869fa488447dadddabb074df578e925367aae12d7931a4c0c1b246a83125f77,data,,,,,,,
+special_shape/ÒìÐÍ±ß15.dxf,33477,b39611e36779e5112c5fcbc9f52dc10c91a3e5be565aa300168c50f4e87a272b,data,,,,,,,
+special_shape/ÒìÐÍ±ß15.jpg,6045,9f24cb5062488488e97ae80b1078cd427586814cbd1722a571ec88db755ed9d0,data,,,,,,,
+special_shape/ÒìÐÍ±ß2.dxf,32226,2a1d7e07eae8262cc1053aa61b242be47bc99604bd9ce5d038b77b73eb593f25,data,,,,,,,
+special_shape/ÒìÐÍ±ß2.jpg,6413,e8362ac10260e671b13bea625bf0e9683652bce2c09420098adc157f9677cce3,data,,,,,,,
+special_shape/ÒìÐÍ±ß3.dxf,32926,e0b6fe47eb939462d3c2a755770699b068cc1981fe9c95307e963405873cd311,data,,,,,,,
+special_shape/ÒìÐÍ±ß3.jpg,5878,e6958a3da0bb7f89d51a6a5cac5c8b577ea8bc5bbdd00039eeb9d6a0dce378f8,data,,,,,,,
+special_shape/ÒìÐÍ±ß4.dxf,32934,a16c55b3018bf9404e6791fa7f308b5362508e947fa018e80f09ffb81386b175,data,,,,,,,
+special_shape/ÒìÐÍ±ß4.jpg,5136,09c4e5bc046d0bffbf872f19dedfde25a23798613b6ac1de68631f16bc5f449e,data,,,,,,,
+special_shape/ÒìÐÍ±ß5.dxf,32824,45e259b85d11c90ae89e4e205340c587c8420f2bf61d5f5f975e8fb05d39553d,data,,,,,,,
+special_shape/ÒìÐÍ±ß5.jpg,5506,8f15c1fae91ad0f626b6ff3b69cbc56e08f2d5753a5560dec862e4549d3262fd,data,,,,,,,
+special_shape/ÒìÐÍ±ß6.dxf,32225,4d90545383a0a82f30c32bee45c56254265797f51fc9d536b181786a411cb4af,data,,,,,,,
+special_shape/ÒìÐÍ±ß6.jpg,6413,e8362ac10260e671b13bea625bf0e9683652bce2c09420098adc157f9677cce3,data,,,,,,,
+special_shape/ÒìÐÍ±ß7.dxf,32224,2be56d15ed887dff00c01fa3fe737fd57393c00ad21ef9a0db8c6ff21d3bd77e,data,,,,,,,
+special_shape/ÒìÐÍ±ß7.jpg,5496,0647165cbac32e631e6efa1f4961f1f3aad0b1800c06a6e8ce4914a00df4cf71,data,,,,,,,
+special_shape/ÒìÐÍ±ß8.dxf,31868,cf9d495cf3fa5b43f3fbde5ef8fd491fc6527291ce6b8d0946a2352de014d46a,data,,,,,,,
+special_shape/ÒìÐÍ±ß8.jpg,4811,81fc5ed4695a79be75472c3dc3c15c86119a4603041a64ff2bfe419dfeca6a2a,data,,,,,,,
+special_shape/ÒìÐÍ±ß9.dxf,31869,f6559a1c7c77d184b05d21a9094e528294e1c4def394f43f7bdf713dbc14deb7,data,,,,,,,
+special_shape/ÒìÐÍ±ß9.jpg,5338,1b4b5c3a648b0c76a30caa784dca11392e9c6e28b278a39886db201107b95606,data,,,,,,,
+special_shape/σ╝éσ₧ïΦ╛╣1.dxf,32830,025090cde90b17063d8d133a57fca5c08a2a4891a259d7aac37dfb90ad30bdfe,data,,,,,,,
+special_shape/σ╝éσ₧ïΦ╛╣1.jpg,5506,8f15c1fae91ad0f626b6ff3b69cbc56e08f2d5753a5560dec862e4549d3262fd,data,,,,,,,
+special_shape/σ╝éσ₧ïΦ╛╣10.dxf,31868,67281a0247bb87f123c60dce93f6fa69a883aff26ed52662e5086a8558a54d0a,data,,,,,,,
+special_shape/σ╝éσ₧ïΦ╛╣10.jpg,5595,936b8b0b925ad7b1a76ffd6fec5f77e2be7b10a0fc1738b26df86b6e935eafb3,data,,,,,,,
+special_shape/σ╝éσ₧ïΦ╛╣11.dxf,31866,ed9fd12547029207cd7cba774a411edb9e6f8768531f0128d8412caf25dfb7b5,data,,,,,,,
+special_shape/σ╝éσ₧ïΦ╛╣11.jpg,5769,82ef565a852fda62dab6bc76adea372adeee3d215d0f8f124ab344f6784198d0,data,,,,,,,
+special_shape/σ╝éσ₧ïΦ╛╣12.dxf,31869,72a4e8608b97b62b6b9c06bd7ea1fbf1c0ac1327a7a6826dbad7bb635523f7c0,data,,,,,,,
+special_shape/σ╝éσ₧ïΦ╛╣12.jpg,4222,2a4008bdadc5ca449bb5a1ba894feda23af6996cec7c336473e4afd7a6788eaf,data,,,,,,,
+special_shape/σ╝éσ₧ïΦ╛╣13.dxf,32225,7d09e179e3160d8fae023c551abdd1903f035688aede183df8175dcc6b41b8c8,data,,,,,,,
+special_shape/σ╝éσ₧ïΦ╛╣13.jpg,4216,6c087af45a7a84fd5c436f7fb251b7398962dcc3602b49f25fc0a85b356a4620,data,,,,,,,
+special_shape/σ╝éσ₧ïΦ╛╣14.dxf,32934,a59ac0eb68cc0a54803de2b738a79140a013b67057ea26fb9f06171634fceb89,data,,,,,,,
+special_shape/σ╝éσ₧ïΦ╛╣14.jpg,5183,3869fa488447dadddabb074df578e925367aae12d7931a4c0c1b246a83125f77,data,,,,,,,
+special_shape/σ╝éσ₧ïΦ╛╣15.dxf,33477,b39611e36779e5112c5fcbc9f52dc10c91a3e5be565aa300168c50f4e87a272b,data,,,,,,,
+special_shape/σ╝éσ₧ïΦ╛╣15.jpg,6045,9f24cb5062488488e97ae80b1078cd427586814cbd1722a571ec88db755ed9d0,data,,,,,,,
+special_shape/σ╝éσ₧ïΦ╛╣2.dxf,32226,2a1d7e07eae8262cc1053aa61b242be47bc99604bd9ce5d038b77b73eb593f25,data,,,,,,,
+special_shape/σ╝éσ₧ïΦ╛╣2.jpg,6413,e8362ac10260e671b13bea625bf0e9683652bce2c09420098adc157f9677cce3,data,,,,,,,
+special_shape/σ╝éσ₧ïΦ╛╣3.dxf,32926,e0b6fe47eb939462d3c2a755770699b068cc1981fe9c95307e963405873cd311,data,,,,,,,
+special_shape/σ╝éσ₧ïΦ╛╣3.jpg,5878,e6958a3da0bb7f89d51a6a5cac5c8b577ea8bc5bbdd00039eeb9d6a0dce378f8,data,,,,,,,
+special_shape/σ╝éσ₧ïΦ╛╣4.dxf,32934,a16c55b3018bf9404e6791fa7f308b5362508e947fa018e80f09ffb81386b175,data,,,,,,,
+special_shape/σ╝éσ₧ïΦ╛╣4.jpg,5136,09c4e5bc046d0bffbf872f19dedfde25a23798613b6ac1de68631f16bc5f449e,data,,,,,,,
+special_shape/σ╝éσ₧ïΦ╛╣5.dxf,32824,45e259b85d11c90ae89e4e205340c587c8420f2bf61d5f5f975e8fb05d39553d,data,,,,,,,
+special_shape/σ╝éσ₧ïΦ╛╣5.jpg,5506,8f15c1fae91ad0f626b6ff3b69cbc56e08f2d5753a5560dec862e4549d3262fd,data,,,,,,,
+special_shape/σ╝éσ₧ïΦ╛╣6.dxf,32225,4d90545383a0a82f30c32bee45c56254265797f51fc9d536b181786a411cb4af,data,,,,,,,
+special_shape/σ╝éσ₧ïΦ╛╣6.jpg,6413,e8362ac10260e671b13bea625bf0e9683652bce2c09420098adc157f9677cce3,data,,,,,,,
+special_shape/σ╝éσ₧ïΦ╛╣7.dxf,32224,2be56d15ed887dff00c01fa3fe737fd57393c00ad21ef9a0db8c6ff21d3bd77e,data,,,,,,,
+special_shape/σ╝éσ₧ïΦ╛╣7.jpg,5496,0647165cbac32e631e6efa1f4961f1f3aad0b1800c06a6e8ce4914a00df4cf71,data,,,,,,,
+special_shape/σ╝éσ₧ïΦ╛╣8.dxf,31868,cf9d495cf3fa5b43f3fbde5ef8fd491fc6527291ce6b8d0946a2352de014d46a,data,,,,,,,
+special_shape/σ╝éσ₧ïΦ╛╣8.jpg,4811,81fc5ed4695a79be75472c3dc3c15c86119a4603041a64ff2bfe419dfeca6a2a,data,,,,,,,
+special_shape/σ╝éσ₧ïΦ╛╣9.dxf,31869,f6559a1c7c77d184b05d21a9094e528294e1c4def394f43f7bdf713dbc14deb7,data,,,,,,,
+special_shape/σ╝éσ₧ïΦ╛╣9.jpg,5338,1b4b5c3a648b0c76a30caa784dca11392e9c6e28b278a39886db201107b95606,data,,,,,,,
+special_shape/异型边1.dxf,32830,025090cde90b17063d8d133a57fca5c08a2a4891a259d7aac37dfb90ad30bdfe,data,,,,,,,
+special_shape/异型边1.jpg,5506,8f15c1fae91ad0f626b6ff3b69cbc56e08f2d5753a5560dec862e4549d3262fd,data,,,,,,,
+special_shape/异型边10.dxf,31868,67281a0247bb87f123c60dce93f6fa69a883aff26ed52662e5086a8558a54d0a,data,,,,,,,
+special_shape/异型边10.jpg,5595,936b8b0b925ad7b1a76ffd6fec5f77e2be7b10a0fc1738b26df86b6e935eafb3,data,,,,,,,
+special_shape/异型边11.dxf,31866,ed9fd12547029207cd7cba774a411edb9e6f8768531f0128d8412caf25dfb7b5,data,,,,,,,
+special_shape/异型边11.jpg,5769,82ef565a852fda62dab6bc76adea372adeee3d215d0f8f124ab344f6784198d0,data,,,,,,,
+special_shape/异型边12.dxf,31869,72a4e8608b97b62b6b9c06bd7ea1fbf1c0ac1327a7a6826dbad7bb635523f7c0,data,,,,,,,
+special_shape/异型边12.jpg,4222,2a4008bdadc5ca449bb5a1ba894feda23af6996cec7c336473e4afd7a6788eaf,data,,,,,,,
+special_shape/异型边13.dxf,32225,7d09e179e3160d8fae023c551abdd1903f035688aede183df8175dcc6b41b8c8,data,,,,,,,
+special_shape/异型边13.jpg,4216,6c087af45a7a84fd5c436f7fb251b7398962dcc3602b49f25fc0a85b356a4620,data,,,,,,,
+special_shape/异型边14.dxf,32934,a59ac0eb68cc0a54803de2b738a79140a013b67057ea26fb9f06171634fceb89,data,,,,,,,
+special_shape/异型边14.jpg,5183,3869fa488447dadddabb074df578e925367aae12d7931a4c0c1b246a83125f77,data,,,,,,,
+special_shape/异型边15.dxf,33477,b39611e36779e5112c5fcbc9f52dc10c91a3e5be565aa300168c50f4e87a272b,data,,,,,,,
+special_shape/异型边15.jpg,6045,9f24cb5062488488e97ae80b1078cd427586814cbd1722a571ec88db755ed9d0,data,,,,,,,
+special_shape/异型边2.dxf,32226,2a1d7e07eae8262cc1053aa61b242be47bc99604bd9ce5d038b77b73eb593f25,data,,,,,,,
+special_shape/异型边2.jpg,6413,e8362ac10260e671b13bea625bf0e9683652bce2c09420098adc157f9677cce3,data,,,,,,,
+special_shape/异型边3.dxf,32926,e0b6fe47eb939462d3c2a755770699b068cc1981fe9c95307e963405873cd311,data,,,,,,,
+special_shape/异型边3.jpg,5878,e6958a3da0bb7f89d51a6a5cac5c8b577ea8bc5bbdd00039eeb9d6a0dce378f8,data,,,,,,,
+special_shape/异型边4.dxf,32934,a16c55b3018bf9404e6791fa7f308b5362508e947fa018e80f09ffb81386b175,data,,,,,,,
+special_shape/异型边4.jpg,5136,09c4e5bc046d0bffbf872f19dedfde25a23798613b6ac1de68631f16bc5f449e,data,,,,,,,
+special_shape/异型边5.dxf,32824,45e259b85d11c90ae89e4e205340c587c8420f2bf61d5f5f975e8fb05d39553d,data,,,,,,,
+special_shape/异型边5.jpg,5506,8f15c1fae91ad0f626b6ff3b69cbc56e08f2d5753a5560dec862e4549d3262fd,data,,,,,,,
+special_shape/异型边6.dxf,32225,4d90545383a0a82f30c32bee45c56254265797f51fc9d536b181786a411cb4af,data,,,,,,,
+special_shape/异型边6.jpg,6413,e8362ac10260e671b13bea625bf0e9683652bce2c09420098adc157f9677cce3,data,,,,,,,
+special_shape/异型边7.dxf,32224,2be56d15ed887dff00c01fa3fe737fd57393c00ad21ef9a0db8c6ff21d3bd77e,data,,,,,,,
+special_shape/异型边7.jpg,5496,0647165cbac32e631e6efa1f4961f1f3aad0b1800c06a6e8ce4914a00df4cf71,data,,,,,,,
+special_shape/异型边8.dxf,31868,cf9d495cf3fa5b43f3fbde5ef8fd491fc6527291ce6b8d0946a2352de014d46a,data,,,,,,,
+special_shape/异型边8.jpg,4811,81fc5ed4695a79be75472c3dc3c15c86119a4603041a64ff2bfe419dfeca6a2a,data,,,,,,,
+special_shape/异型边9.dxf,31869,f6559a1c7c77d184b05d21a9094e528294e1c4def394f43f7bdf713dbc14deb7,data,,,,,,,
+special_shape/异型边9.jpg,5338,1b4b5c3a648b0c76a30caa784dca11392e9c6e28b278a39886db201107b95606,data,,,,,,,
+temp.gcode,572957,2822dcdc422fa2cdd6468d61e96e780e8b0db4d639ad8a6c653d04a9a3319ad1,text,,,,,,,
