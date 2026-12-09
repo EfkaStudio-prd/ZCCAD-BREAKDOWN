@@ -57,6 +57,15 @@
         { p: "bottomFill.distance", label: "Jarak grid", ini: "dbDistance", unit: "mm", min: 3, max: 24, step: 1, fmt: 0 },
         { p: "bottomFill.height", label: "Tinggi alas", ini: "dbHeight", unit: "mm", min: 0.3, max: 3, step: 0.3, fmt: 1 }
       ] },
+    { id: "styleadv", title: "Style Lanjutan", sub: "Sesuai style terpilih di atas",
+      params: [
+        { p: "style.topLip", label: "Bib bibir muka (face rebate)", ini: "style.topLip", unit: "mm", min: 0, max: 6, step: 0.3, fmt: 1 },
+        { p: "style.ribs", label: "Jumlah rib support", ini: "style.ribs", unit: "rib", min: 0, max: 2, step: 1, fmt: 0 },
+        { p: "style.ledDepth", label: "Kedalaman kanal LED", ini: "style.ledDepth", unit: "mm", min: 1, max: 12, step: 0.5, fmt: 1 },
+        { p: "style.curve", label: "Radius lengkung (0 = lurus)", ini: "style.curve", unit: "mm", min: 0, max: 2000, step: 20, fmt: 0 },
+        { p: "style.incline", label: "Miring puncak (incline)", ini: "style.incline", unit: "mm", min: 0, max: 30, step: 0.5, fmt: 1 },
+        { p: "style.wedge", label: "Kemiringan dasar (wedge)", ini: "style.wedge", unit: "mm/m", min: 0, max: 0.4, step: 0.01, fmt: 2 }
+      ] },
     { id: "machine", title: "Mesin & Kecepatan", sub: "printf3D_base + gluePara",
       params: [
         { p: "temp", label: "Suhu nozzle", ini: "iT0/iT1", unit: "°C", min: 180, max: 260, step: 1, fmt: 0 },
@@ -243,10 +252,14 @@
   var rawCache = { key: "", polys: null };
   function rawPolys() {
     var key, polys;
+    if (state.P.style && state.P.style.lightbox) {
+      return G.circlePoly(0, 0, 500, 128);
+    }
     if (state.source.kind === "dxf") {
       polys = state.source.dxfPolys || [];
       return polys;
     }
+    if (state.source.kind === "stl") return [];
     var fontName = state.source.customFont ? ("file:" + state.source.customName) : LITCAD_FONTS[state.source.fontIdx].name;
     key = fontName + "|" + state.source.text;
     if (rawCache.key === key && rawCache.polys) return rawCache.polys;
@@ -258,9 +271,11 @@
   function invalidatePlaced() { state.placedCache.key = ""; }
 
   function placedPolys() {
-    var key = state.source.kind + "|" + Math.round(state.layoutWidth);
+    var st = state.P.style || {};
+    var key = state.source.kind + "|" + Math.round(state.layoutWidth) +
+      "|style:" + (st.id || "") + "|" + (st.curve || 0) + "|" + (st.organic || 0) + "|" + (st.lightbox ? 1 : 0);
     if (state.source.kind === "text") key += "|" + state.source.text + "|" + (state.source.customFont ? state.source.customName : state.source.fontIdx);
-    else key += "|" + (state.source.dxfName || "") + "|" + (state.source.dxfPolys ? state.source.dxfPolys.length : 0);
+    else if (state.source.kind === "dxf") key += "|" + (state.source.dxfName || "") + "|" + (state.source.dxfPolys ? state.source.dxfPolys.length : 0);
     if (state.placedCache.key === key && state.placedCache.polys) return state.placedCache.polys;
     var raw = rawPolys();
     if (!raw.length) { state.placedCache = { key: key, polys: [] }; return []; }
@@ -271,13 +286,15 @@
     var bb2 = G.bboxOfPolys(polys);
     var cx = (bb2.minX + bb2.maxX) / 2, cy = (bb2.minY + bb2.maxY) / 2;
     polys = G.translatePolys(polys, BED / 2 - cx, BED / 2 - cy);
+    if (st.organic > 0) polys = G.smoothPolys(polys, Math.round(st.organic));
+    if (st.curve > 0) polys = G.bendPolys(polys, st.curve, BED / 2, BED / 2);
     polys = G.simplifyPolys(polys, 0.2);
     state.placedCache = { key: key, polys: polys };
     return polys;
   }
 
   /* ---------- three.js preview ---------- */
-  var renderer, scene, camera, controls, letterGroup = null;
+  var renderer, scene, camera, controls, letterGroup = null, stlGroup = null;
   var clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 1e9);
   var letterMats = [];
 
@@ -331,6 +348,9 @@
       new THREE.BufferGeometry().setFromPoints(borderPts),
       new THREE.LineBasicMaterial({ color: 0x25b3a0 }));
     scene.add(border);
+    stlGroup = new THREE.Group();
+    stlGroup.visible = false;
+    scene.add(stlGroup);
 
     onResize();
   }
@@ -387,7 +407,11 @@
     }
     letterGroup = new THREE.Group();
     var P = state.P;
-    if (!polys.length) { scene.add(letterGroup); return; }
+    if (!polys.length) {
+      letterGroup.visible = state.source.kind !== "stl";
+      scene.add(letterGroup);
+      return;
+    }
 
     // slab boundaries (footstep ranges, 0, H)
     var bounds = [0, P.height];
@@ -409,6 +433,7 @@
     }
 
     var span = (P.passes - 1) * P.passOffset;
+    var st = P.style || {};
     var matBody = new THREE.MeshStandardMaterial({ color: 0xff8c42, roughness: 0.55, metalness: 0.05, clippingPlanes: [clipPlane] });
     var matLip = new THREE.MeshStandardMaterial({ color: 0xff6b35, roughness: 0.55, metalness: 0.05, clippingPlanes: [clipPlane] });
     letterMats.push(matBody, matLip);
@@ -431,16 +456,30 @@
         outerOff = lean + span + P.bead / 2;
         innerOff = lean - P.bead / 2 - (isLip ? P.footstep.extension : 0);
       }
+      if (st.topLip > 0 && zm > P.height - st.topLipThick) innerOff -= st.topLip;
+      if (st.frameLip && zm > P.height - 0.6) outerOff += P.bead;
+      if (st.retro && zm <= st.flangeH) outerOff += st.flange;
       var outerSet = G.offsetPolys(polys, outerOff);
       var innerSet = G.offsetPolys(polys, innerOff);
       var band = G.differencePolys(outerSet, innerSet);
+      var xShift = st.incline ? st.incline * zm / P.height : 0;
       band.forEach(function (poly) {
         var shape = shapeFromPoly(poly);
         var geo = new THREE.ExtrudeGeometry(shape, { depth: zb - za, bevelEnabled: false });
-        geo.translate(0, 0, za);
+        geo.translate(xShift, 0, za);
         var mesh = new THREE.Mesh(geo, isLip ? matLip : matBody);
         letterGroup.add(mesh);
       });
+      if (st.ribs) {
+        GC.ribRects(polys, P, zm).forEach(function (rc) {
+          var rshape = new THREE.Shape();
+          rshape.moveTo(rc[0], rc[1]); rshape.lineTo(rc[2], rc[1]);
+          rshape.lineTo(rc[2], rc[3]); rshape.lineTo(rc[0], rc[3]); rshape.closePath();
+          var rgeo = new THREE.ExtrudeGeometry(rshape, { depth: zb - za, bevelEnabled: false });
+          rgeo.translate(xShift, 0, za);
+          letterGroup.add(new THREE.Mesh(rgeo, matBody));
+        });
+      }
       if (showLines) {
         // layer lines on the outer surface within this slab
         G.outerRings(outerSet).forEach(function (ring) {
@@ -449,13 +488,116 @@
             if (idx < 0 || idx >= zs.length || (idx % lineStep) !== 0) continue;
             var z = zs[idx];
             if (z < za - 1e-9 || z > zb + 1e-9) continue;
-            var pts = ring.concat([ring[0]]).map(function (p) { return new THREE.Vector3(p[0], p[1], z); });
+            var pts = ring.concat([ring[0]]).map(function (p) { return new THREE.Vector3(p[0] + xShift, p[1], z); });
             var lg = new THREE.BufferGeometry().setFromPoints(pts);
             letterGroup.add(new THREE.Line(lg, lineMat));
           }
         });
       }
     });
+
+    // --- style parts: printed floor/cap, acrylic face, LED, halo, lightbox ---
+    function xShiftAt(z) { return st.incline ? st.incline * z / P.height : 0; }
+    function solidSlab(polysIn, z0, z1, mat, holesList) {
+      polysIn.forEach(function (poly) {
+        var shape = shapeFromPoly(poly);
+        if (holesList) holesList.forEach(function (h) {
+          if (G.pointInRing([h.x, h.y], poly.outer)) {
+            var hp = new THREE.Path();
+            hp.absarc(h.x, h.y, h.r, 0, Math.PI * 2, true);
+            shape.holes.push(hp);
+          }
+        });
+        var geo = new THREE.ExtrudeGeometry(shape, { depth: Math.max(0.01, z1 - z0), bevelEnabled: false });
+        geo.translate(xShiftAt(z0), 0, z0);
+        letterGroup.add(new THREE.Mesh(geo, mat));
+      });
+    }
+    var matFloor = new THREE.MeshStandardMaterial({ color: 0xd96c27, roughness: 0.7, clippingPlanes: [clipPlane] });
+    var matCap = new THREE.MeshStandardMaterial({ color: 0xffa25e, roughness: 0.6, clippingPlanes: [clipPlane] });
+    letterMats.push(matFloor, matCap);
+    if (st.back === "printed") solidSlab(GC.cavityPolys(polys, P, P.layerH), 0, st.floorH, matFloor, null);
+    if (st.face === "printed" && !st.lightbox) {
+      solidSlab(GC.cavityPolys(polys, P, Math.max(P.layerH, P.height - P.layerH)), P.height - st.capH, P.height, matCap,
+        st.cutout && st.cutout.on ? GC.cutoutHoles(polys, P) : null);
+    }
+    if (st.face === "acrylic") {
+      var leanTop = (P.compensate || 0) - (P.slope || 0);
+      var faceOff = leanTop + (P.reverse ? span + P.bead / 2 : P.bead / 2);
+      if (st.frameLip) faceOff -= P.bead * 0.6;
+      var matFace = new THREE.MeshStandardMaterial({ color: 0x3a7bff, roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.55, depthWrite: false, clippingPlanes: [clipPlane] });
+      letterMats.push(matFace);
+      var fz = st.facePos === "back" ? 0 : P.height - (st.topLip > 0 ? st.topLipThick : 0);
+      solidSlab(G.offsetPolys(polys, faceOff), fz, fz + 2, matFace, null);
+    }
+    var ledDepthsP = GC.ledDepths(P);
+    if (ledDepthsP.length) {
+      var matLed = new THREE.MeshStandardMaterial({ color: 0x06333d, emissive: 0x00e5ff, emissiveIntensity: 1.4, roughness: 0.4, clippingPlanes: [clipPlane] });
+      letterMats.push(matLed);
+      var zc = st.led === "neon" ? P.height - 2 : P.height * 0.55;
+      ledDepthsP.forEach(function (depth) {
+        var baseL = (P.compensate || 0) - (P.slope || 0) * (zc / P.height);
+        var innerEdgeL = baseL + (P.reverse ? -P.bead / 2 : -(span + P.bead / 2));
+        var ribOut = G.offsetPolys(polys, innerEdgeL);
+        var ribIn = G.offsetPolys(polys, innerEdgeL - depth - P.bead);
+        G.differencePolys(ribOut, ribIn).forEach(function (poly) {
+          var geo = new THREE.ExtrudeGeometry(shapeFromPoly(poly), { depth: 2.5, bevelEnabled: false });
+          geo.translate(xShiftAt(zc), 0, zc);
+          letterGroup.add(new THREE.Mesh(geo, matLed));
+        });
+      });
+    }
+    if (st.retro) {
+      var bbAll = G.bboxOfPolys(polys);
+      var haloR = Math.max(bbAll.maxX - bbAll.minX, bbAll.maxY - bbAll.minY) * 0.62;
+      var matHalo = new THREE.MeshBasicMaterial({ color: 0x36e2ff, transparent: true, opacity: 0.28, side: THREE.DoubleSide, clippingPlanes: [clipPlane] });
+      letterMats.push(matHalo);
+      var halo = new THREE.Mesh(new THREE.CircleGeometry(haloR, 48), matHalo);
+      halo.position.set((bbAll.minX + bbAll.maxX) / 2, (bbAll.minY + bbAll.maxY) / 2, 0.4);
+      letterGroup.add(halo);
+    }
+    if (st.lightbox) {
+      var rDisc = state.layoutWidth / 2 - P.bead;
+      var discGeo = new THREE.CylinderGeometry(rDisc, rDisc, st.capH, 72);
+      discGeo.rotateX(Math.PI / 2);
+      var posA = discGeo.attributes.position;
+      var colors = new Float32Array(posA.count * 3);
+      var palette = [[0.23, 0.49, 1], [0.94, 0.32, 0.72], [1, 0.55, 0.15], [0.2, 0.9, 0.6]];
+      for (var vi = 0; vi < posA.count; vi++) {
+        var vx = posA.getX(vi), vy = posA.getY(vi);
+        var secIdx = Math.abs(Math.floor((Math.atan2(vy, vx) + Math.PI) / (Math.PI / 2))) % 4;
+        var cc = palette[secIdx];
+        colors[vi * 3] = cc[0]; colors[vi * 3 + 1] = cc[1]; colors[vi * 3 + 2] = cc[2];
+      }
+      discGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+      var matDisc = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.35, clippingPlanes: [clipPlane] });
+      letterMats.push(matDisc);
+      var disc = new THREE.Mesh(discGeo, matDisc);
+      disc.position.set(BED / 2, BED / 2, P.height - st.capH / 2);
+      letterGroup.add(disc);
+      if (st.id === "luminoso-avanco") {
+        var matRing = new THREE.MeshStandardMaterial({ color: 0x2266ff, emissive: 0x1144aa, emissiveIntensity: 0.7, roughness: 0.3, clippingPlanes: [clipPlane] });
+        letterMats.push(matRing);
+        var ringM = new THREE.Mesh(new THREE.TorusGeometry(rDisc * 0.55, 2, 10, 64), matRing);
+        ringM.position.set(BED / 2, BED / 2, P.height + 1);
+        letterGroup.add(ringM);
+      }
+    }
+    if (st.wedge) {
+      var bbW2 = G.bboxOfPolys(polys);
+      var sMin2 = Math.min(st.wedge * (bbW2.minX - 400), st.wedge * (bbW2.maxX - 400));
+      var lift2 = -Math.min(0, sMin2);
+      letterGroup.traverse(function (o) {
+        if (o.isMesh && o.geometry && o.geometry.attributes.position) {
+          var pa = o.geometry.attributes.position;
+          for (var i3 = 0; i3 < pa.count; i3++) {
+            pa.setZ(i3, pa.getZ(i3) + st.wedge * (pa.getX(i3) - 400) + lift2);
+          }
+          pa.needsUpdate = true;
+          o.geometry.computeVertexNormals();
+        }
+      });
+    }
 
     // preside + curl loops on first layer
     function flatRings(polysIn) {
@@ -489,8 +631,90 @@
         });
       });
     }
+    letterGroup.visible = state.source.kind !== "stl";
     scene.add(letterGroup);
     if (!keepCamera) frameCamera(polys);
+  }
+
+  /* ---------- letter styles gallery ---------- */
+  function applyStyleUI(id, refit) {
+    state.P = GC.applyStyle(state.P, id);
+    invalidatePlaced();
+    document.querySelectorAll(".style-card").forEach(function (c) {
+      c.classList.toggle("active", c.dataset.style === id);
+    });
+    var st = GC.styleById(id);
+    var d = document.getElementById("style-desc");
+    if (d && st) d.textContent = st.name + " — " + st.desc;
+    refreshControls();
+    rebuild(!refit);
+  }
+  function buildStyleGallery() {
+    var grid = document.getElementById("style-grid");
+    GC.STYLES.forEach(function (st) {
+      var b = document.createElement("button");
+      b.className = "style-card" + (state.P.style && state.P.style.id === st.id ? " active" : "");
+      b.dataset.style = st.id;
+      b.innerHTML = "<span class=\"nm\"></span><span class=\"ds\"></span>";
+      b.querySelector(".nm").textContent = st.name;
+      b.querySelector(".ds").textContent = st.desc;
+      b.addEventListener("click", function () { applyStyleUI(st.id, true); });
+      grid.appendChild(b);
+    });
+    var cur = GC.styleById(state.P.style && state.P.style.id);
+    var d = document.getElementById("style-desc");
+    if (d && cur) d.textContent = cur.name + " — " + cur.desc;
+  }
+
+  /* ---------- STL template preview ---------- */
+  function loadSTLFile(file) {
+    var url = URL.createObjectURL(file);
+    new THREE.STLLoader().load(url, function (geo) {
+      URL.revokeObjectURL(url);
+      while (stlGroup.children.length) {
+        var old = stlGroup.children.pop();
+        if (old.geometry) old.geometry.dispose();
+        stlGroup.remove(old);
+      }
+      var mat = new THREE.MeshStandardMaterial({ color: 0x9fb4c7, roughness: 0.6, metalness: 0.1 });
+      var mesh = new THREE.Mesh(geo, mat);
+      stlGroup.add(mesh);
+      stlGroup.visible = state.source.kind === "stl";
+      if (letterGroup) letterGroup.visible = false;
+      geo.computeBoundingBox();
+      var bb = geo.boundingBox;
+      var size = new THREE.Vector3(); bb.getSize(size);
+      var center = new THREE.Vector3(); bb.getCenter(center);
+      document.getElementById("stl-info").textContent =
+        file.name + " · " + size.x.toFixed(1) + " × " + size.y.toFixed(1) + " × " + size.z.toFixed(1) + " mm — slice di OrcaSlicer (profil Channel Letter).";
+      controls.target.copy(center);
+      var d = Math.max(size.x, size.y, size.z) * 1.4;
+      camera.position.set(center.x - d * 0.6, center.y - d * 0.9, center.z + d * 0.7);
+      camera.up.set(0, 0, 1);
+    }, undefined, function (err) {
+      document.getElementById("stl-info").textContent = "STL gagal dibaca: " + err;
+    });
+  }
+
+  /* ---------- face SVG export (laser cutting outline) ---------- */
+  function faceSVG() {
+    var polys = placedPolys();
+    if (!polys.length) { alert("Tidak ada kontur huruf."); return; }
+    var P = state.P, st = P.style || {};
+    var span = (P.passes - 1) * P.passOffset;
+    var leanTop = (P.compensate || 0) - (P.slope || 0);
+    var faceOff = leanTop + (P.reverse ? span + P.bead / 2 : P.bead / 2);
+    if (st.frameLip) faceOff -= P.bead * 0.6;
+    var facePolys = G.offsetPolys(polys, faceOff);
+    var paths = "";
+    facePolys.forEach(function (poly) {
+      [poly.outer].concat(poly.holes).forEach(function (ring) {
+        paths += "M" + ring.map(function (p) { return p[0].toFixed(2) + " " + (800 - p[1]).toFixed(2); }).join("L") + "Z";
+      });
+    });
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="800mm" height="800mm" viewBox="0 0 800 800">' +
+      '<path d="' + paths + '" fill="none" stroke="black" stroke-width="0.3"/></svg>';
+    download("face-" + sourceLabel() + ".svg", svg, "image/svg+xml");
   }
 
   /* ---------- stats & warnings ---------- */
@@ -640,6 +864,7 @@
   function init() {
     initThree();
     buildControls();
+    buildStyleGallery();
     // font select
     var sel = document.getElementById("in-font");
     LITCAD_FONTS.forEach(function (f, i) {
@@ -678,6 +903,7 @@
         state.source.kind = tab.dataset.source;
         document.getElementById("src-text").hidden = state.source.kind !== "text";
         document.getElementById("src-dxf").hidden = state.source.kind !== "dxf";
+        document.getElementById("src-stl").hidden = state.source.kind !== "stl";
         invalidatePlaced();
         rebuild(false);
       });
@@ -687,14 +913,20 @@
       if (ev.target.files[0]) loadDXFFile(ev.target.files[0]);
     });
     var dz = document.getElementById("dropzone");
+    var dzStl = document.getElementById("dropzone-stl");
     var vp = document.getElementById("viewport");
-    [dz, vp].forEach(function (el) {
-      el.addEventListener("dragover", function (e) { e.preventDefault(); dz.classList.add("drag"); });
-      el.addEventListener("dragleave", function () { dz.classList.remove("drag"); });
+    document.getElementById("in-stlfile").addEventListener("change", function (ev) {
+      if (ev.target.files[0]) loadSTLFile(ev.target.files[0]);
+    });
+    [dz, dzStl, vp].forEach(function (el) {
+      el.addEventListener("dragover", function (e) { e.preventDefault(); dz.classList.add("drag"); dzStl.classList.add("drag"); });
+      el.addEventListener("dragleave", function () { dz.classList.remove("drag"); dzStl.classList.remove("drag"); });
       el.addEventListener("drop", function (e) {
-        e.preventDefault(); dz.classList.remove("drag");
+        e.preventDefault(); dz.classList.remove("drag"); dzStl.classList.remove("drag");
         var f = e.dataTransfer.files && e.dataTransfer.files[0];
-        if (f) loadDXFFile(f);
+        if (!f) return;
+        if (/\.stl$/i.test(f.name)) loadSTLFile(f);
+        else loadDXFFile(f);
       });
     });
     document.getElementById("chk-layerlines").addEventListener("change", function () { scheduleRebuild(); });
@@ -708,13 +940,15 @@
       chip.addEventListener("click", function () {
         document.querySelectorAll("#preset-chips .chip").forEach(function (c) { c.classList.remove("active"); });
         chip.classList.add("active");
-        state.P = GC.cloneParams(GC.PRESETS[chip.dataset.preset]);
+        state.P = GC.applyPreset(state.P, chip.dataset.preset); // preset baru + style aktif tetap dipakai
         refreshControls();
         scheduleRebuild();
       });
     });
     // exports
+    document.getElementById("btn-face").addEventListener("click", function () { faceSVG(); });
     document.getElementById("btn-gcode").addEventListener("click", function () {
+      if (state.source.kind === "stl") { alert("Mode Template STL hanya preview. Slice part ini di OrcaSlicer dengan profil Channel Letter (docs/12)."); return; }
       var polys = placedPolys();
       var out = GC.emitGcode(polys, state.P);
       download("litcad-" + sourceLabel() + "-" + state.P.height + "mm.gcode", out.gcode);
@@ -729,8 +963,22 @@
       a.download = "litcad-studio-preview.png";
       a.click();
     });
+    var qp = new URLSearchParams(window.location.search);
+    if (qp.get("preset") && GC.PRESETS[qp.get("preset")]) {
+      state.P = GC.applyPreset(state.P, qp.get("preset"));
+      document.querySelectorAll("#preset-chips .chip").forEach(function (c) {
+        c.classList.toggle("active", c.dataset.preset === qp.get("preset"));
+      });
+      refreshControls();
+    }
+    if (qp.get("text")) {
+      state.source.text = qp.get("text").toUpperCase();
+      document.getElementById("in-text").value = state.source.text;
+      invalidatePlaced();
+    }
+    if (qp.get("style") && GC.styleById(qp.get("style"))) applyStyleUI(qp.get("style"), false);
     rebuild(false);
-    if (new URLSearchParams(window.location.search).get("sync") === "1") setSyncOn(true);
+    if (qp.get("sync") === "1") setSyncOn(true);
     (function animate() {
       requestAnimationFrame(animate);
       controls.update();

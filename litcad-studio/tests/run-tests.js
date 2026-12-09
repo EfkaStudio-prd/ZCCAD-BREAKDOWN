@@ -148,5 +148,70 @@ console.log("== INI round-trip & paramsFromINI (bridge sync) ==");
   ok(P3.height === 15 && P3.passes === 1 && P3.travel === 18000, "partial INI keeps defaults elsewhere");
 }
 
+console.log("== letter styles ==");
+{
+  ok(GC.STYLES.length === 18, "18 styles (got " + GC.STYLES.length + ")");
+  const box = G.rectPoly(340, 370, 460, 430);
+  const feat = (loops, f) => loops.filter(l => l.feature === f);
+  // printed-back: floor layers, no cap
+  let P = GC.applyStyle(GC.cloneParams(GC.PRESETS.frame25), "printed-back");
+  let loops = GC.buildLoops(box, P);
+  ok(feat(loops, "floor").length > 0 && feat(loops, "cap").length === 0, "printed-back: floor yes, cap no");
+  ok(feat(loops, "toplip").length > 0, "printed-back: fit rebate toplip passes");
+  // printed-face-fit: cap yes
+  P = GC.applyStyle(GC.cloneParams(GC.PRESETS.frame25), "printed-face-fit");
+  loops = GC.buildLoops(box, P);
+  ok(feat(loops, "cap").length > 0, "printed-face-fit: printed cap");
+  // ribs
+  P = GC.applyStyle(GC.cloneParams(GC.PRESETS.frame25), "dual-support");
+  ok(GC.ribRects(box, P, P.layerH).length >= 2, "dual-support ribs: " + GC.ribRects(box, P, P.layerH).length);
+  loops = GC.buildLoops(box, P);
+  ok(feat(loops, "rib").length > GC.layerZs(P).length, "rib loops per layer: " + feat(loops, "rib").length);
+  // neon + double led
+  P = GC.applyStyle(GC.cloneParams(GC.PRESETS.frame25), "neon");
+  ok(feat(GC.buildLoops(box, P), "led").length > 0, "neon led loops");
+  P = GC.applyStyle(GC.cloneParams(GC.PRESETS.frame25), "double-led");
+  ok(GC.ledDepths(P).length === 2, "double-led depths " + GC.ledDepths(P).join(","));
+  // retro flange
+  P = GC.applyStyle(GC.cloneParams(GC.PRESETS.frame25), "retro");
+  ok(feat(GC.buildLoops(box, P), "flange").length > 0, "retro flange loops");
+  // curva bend
+  const flat = G.bboxOfPolys(box);
+  const bent = G.bboxOfPolys(G.bendPolys(box, 300, 400, 400));
+  ok(bent.maxY - bent.minY < flat.maxY - flat.minY, "bend lifts edges (height " + (bent.maxY - bent.minY).toFixed(1) + " < " + (flat.maxY - flat.minY).toFixed(1) + ")");
+  // incline shift
+  P = GC.applyStyle(GC.cloneParams(GC.PRESETS.frame25), "inclinada");
+  loops = GC.buildLoops(box, P);
+  const wallBottom = loops.find(l => l.feature === "wall" && l.z === P.layerH);
+  const wallTop = loops.filter(l => l.feature === "wall").pop();
+  ok(Math.min(...wallTop.pts.map(p => p[0])) > Math.min(...wallBottom.pts.map(p => p[0])) + 5, "incline shifts top by ~" + P.style.incline + "mm");
+  // wedge z in emitted gcode
+  P = GC.applyStyle(GC.cloneParams(GC.PRESETS.frame25), "fundo-inclinado");
+  const wg = GC.emitGcode(box, P).gcode;
+  const zmax = Math.max(...[...wg.matchAll(/Z([\d.]+)/g)].map(m => +m[1]));
+  ok(zmax > P.height + 1, "wedge emits Z above height (max " + zmax.toFixed(1) + ")");
+  // cutout reduces cap length
+  const Pcut = GC.applyStyle(GC.cloneParams(GC.PRESETS.frame25), "parametric-cutout");
+  const Pcap = GC.applyStyle(GC.cloneParams(GC.PRESETS.frame25), "printed-face-fit");
+  const lenOf = (PP, f) => GC.buildLoops(box, PP).filter(l => l.feature === f)
+    .reduce((a, l) => a + l.pts.reduce((s, p, i, arr) => s + (i ? Math.hypot(p[0] - arr[i-1][0], p[1] - arr[i-1][1]) : 0), 0), 0);
+  ok(lenOf(Pcut, "cap") < lenOf(Pcap, "cap"), "cutout holes shorten cap path");
+  // organic smoothing changes perimeter
+  const sm = G.smoothPolys(G.rectPoly(340, 370, 460, 430), 2);
+  ok(G.polysPerimeter(sm) !== G.polysPerimeter(box), "organic smoothing alters contour");
+  // lightbox circle (height comes from the base preset, not the style)
+  P = GC.applyStyle(GC.cloneParams(GC.PRESETS.frame25), "lightbox-multicolor");
+  const circ = G.circlePoly(400, 400, 300, 96);
+  loops = GC.buildLoops(circ, P);
+  ok(P.height === 25 && feat(loops, "cap").length > 0 && feat(loops, "floor").length > 0, "lightbox: preset height kept + cap + floor");
+  // preset <-> style compose in either order (owner rule)
+  const Pneon25 = GC.applyStyle(GC.cloneParams(GC.PRESETS.frame25), "neon");
+  const Pneon15 = GC.applyPreset(Pneon25, "fix15");
+  ok(Pneon15.height === 15 && Pneon15.passes === 1 && Pneon15.style.led === "neon",
+    "preset15 + neon preserved: h=" + Pneon15.height + " passes=" + Pneon15.passes + " led=" + Pneon15.style.led);
+  const Pback = GC.applyPreset(GC.applyStyle(GC.cloneParams(GC.PRESETS.fix15), "dual-support"), "frame25");
+  ok(Pback.height === 25 && Pback.passes === 3 && Pback.style.ribs === 2, "preset25 + dual-support preserved");
+}
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

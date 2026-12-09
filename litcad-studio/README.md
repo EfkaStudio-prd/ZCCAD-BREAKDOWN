@@ -67,6 +67,29 @@ langsung sync. Tanpa bridge, tombol Sync hanya menampilkan status
 “bridge mati” dan Studio tetap bisa dipakai normal (export G-code
 langsung dari slider).
 
+## Letter Style (preset ≠ style)
+
+Preset dasar tetap dua: **25 mm** (3 dinding) dan **15 mm**
+(1 dinding) — preset lain menyusul nanti. Urutannya bebas:
+pilih preset dulu atau style dulu, keduanya saling menempel
+(preset tidak menghapus style, style tidak mengubah tinggi/passes
+preset). Lalu semua slider tetap bisa diubah bebas (custom).
+
+Galeri **Letter Style** berisi 18 template gaya huruf
+(Acrylic Face Printed Back / Hollow Back / Fit / Back Fit /
+Frame-Fit, Single/Dual Support, Retroiluminado, Printed Face-Fit,
+Double LED, Neon LED, Curva, Inclinada, Parametric Cutout,
+Organic, Fundo Inclinado, Lightbox Multicolorido, Luminoso) —
+masing-masing mengubah konstruksi huruf di preview **dan**
+G-code-nya (alas cetak, muka cetak berlubang, rib dalam, kanal LED,
+huruf melengkung/miring, dasar wedge, box bundar). Muka akrilik
+bisa diunduh sebagai **Face SVG** untuk laser cutting.
+Detail: `../docs/14-letter-styles.md`. Index part template
+LetraMaker (`separate_parts*.zip` kamu): `templates/`.
+
+Tab **Template STL**: jatuhkan `box_*.stl`/`lid_*.stl` dari zip
+template untuk preview part aslinya (slice-nya di OrcaSlicer).
+
 ## Slider ↔ parameter LitCAD (ringkasan)
 
 | Slider UI | INI LitCAD | Preset 25 mm | Preset 15 mm |
@@ -109,7 +132,7 @@ persis format LitCAD.
 - `js/gcode.js` — mesin toolpath + emitter G-code + INI. Dipakai juga
   untuk statistik live (estimasi perimetrik).
 - `js/app.js` — UI + Three.js preview. `js/fonts.js` — font base64.
-- Test tanpa browser: `node tests/run-tests.js` (46 assertion:
+- Test tanpa browser: `node tests/run-tests.js` (63 assertion:
   geometri, font, DXF sign.dxf, G-code vs T.gcode, INI).
 
 Lisensi library pihak ketiga: `vendor/NOTICE-vendor.txt`.

@@ -134,6 +134,23 @@ footer {
   padding: 7px 16px; font-size: 11.5px; color: var(--muted);
   background: var(--panel); border-top: 1px solid var(--line);
 }
+#style-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px;
+}
+.style-card {
+  background: linear-gradient(180deg, #232f3d, #1a242f); color: var(--text);
+  border: 1.5px solid var(--line); border-radius: 10px; padding: 9px 10px;
+  cursor: pointer; text-align: left; font-size: 12px; line-height: 1.35;
+}
+.style-card:hover { border-color: var(--accent); }
+.style-card.active { border-color: #c6f16d; box-shadow: 0 0 0 1px #c6f16d inset; }
+.style-card .nm { font-weight: 700; font-size: 12.5px; display: block; }
+.style-card .ds { color: var(--muted); font-size: 11px; display: block; margin-top: 2px; }
+#dropzone-stl {
+  border: 1.5px dashed var(--line); border-radius: var(--radius); padding: 16px 12px;
+  text-align: center; color: var(--muted); font-size: 13px; line-height: 1.7;
+}
+#dropzone-stl.drag { border-color: var(--accent-2); color: var(--text); }
 @media (max-width: 900px) {
   main { flex-direction: column; }
   #panel { width: 100%; min-width: 0; order: 2; max-height: 52%; }

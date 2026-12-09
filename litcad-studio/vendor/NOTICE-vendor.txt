@@ -9,6 +9,8 @@ Vendored third-party libraries in this folder (no network needed at runtime):
   http://www.boost.org/LICENSE_1_0.txt
 - opentype.min.js — opentype.js 1.3.4, MIT License
   https://opentype.js.org/
+- STLLoader.js — three.js r128 examples/js loader, MIT License
+  https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js
 
 Fonts in ../fonts/ (also embedded base64 in ../js/fonts.js), SIL Open Font License 1.1:
 - ArchivoBlack-Regular.ttf — Archivo Black (Omnibus-Type)

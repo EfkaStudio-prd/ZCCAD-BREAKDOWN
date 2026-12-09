@@ -16,6 +16,7 @@
     </div>
   </div>
   <div class="actions">
+    <button id="btn-face" class="btn" title="Unduh outline muka (akrilik) sebagai SVG untuk laser cutting">Face SVG</button>
     <div class="chips" id="preset-chips">
       <button data-preset="frame25" class="chip active">Preset 25 mm · 3 dinding</button>
       <button data-preset="fix15" class="chip">Preset 15 mm · 1 dinding</button>
@@ -36,6 +37,7 @@
       <div class="tabs">
         <button class="tab active" data-source="text">Teks</button>
         <button class="tab" data-source="dxf">File DXF</button>
+        <button class="tab" data-source="stl">Template STL</button>
       </div>
       <div id="src-text">
         <label class="lbl">Teks huruf
@@ -54,7 +56,18 @@
         </div>
         <p class="note" id="dxf-info">Outline DXF (LINE / POLYLINE / ARC / SPLINE) dibaca sebagai kontur huruf.</p>
       </div>
+      <div id="src-stl" hidden>
+        <div id="dropzone-stl">Jatuhkan <b>box_*.stl / lid_*.stl</b> dari zip<br>template LetraMaker di sini<br>
+          <label class="filelbl">Pilih file STL<input id="in-stlfile" type="file" accept=".stl"></label>
+        </div>
+        <p class="note" id="stl-info">Preview part template (shell/lid). G-code tidak dibuat dari STL — slice di OrcaSlicer dengan profil Channel Letter.</p>
+      </div>
       <div class="ctl" id="ctl-layoutwidth"></div>
+    </section>
+    <section class="card">
+      <h2>Letter Style</h2>
+      <div id="style-grid"></div>
+      <p class="note" id="style-desc"></p>
     </section>
     <div id="groups"></div>
     <section class="card">
@@ -87,6 +100,7 @@
 <script src="vendor/OrbitControls.js"></script>
 <script src="vendor/clipper.js"></script>
 <script src="vendor/opentype.min.js"></script>
+<script src="vendor/STLLoader.js"></script>
 <script src="js/fonts.js"></script>
 <script src="js/geometry.js"></script>
 <script src="js/dxf.js"></script>

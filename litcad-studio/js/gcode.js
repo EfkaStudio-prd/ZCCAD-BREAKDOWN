@@ -34,8 +34,94 @@
       footstep: { on: true, posLow: 8, posHigh: 22, thickness: 0.9, extension: 2.4, feed: 1800 },
       bottomFill: { on: false, distance: 8, height: 1.2, feed: 1260 },
       temp: 220, work: 3000, first: 1260, travel: 18000,
-      retract: 85, filamentD: 1.75
+      retract: 85, filamentD: 1.75,
+      style: {
+        id: "hollow-back", face: "acrylic", facePos: "top", back: "hollow",
+        floorH: 1.2, capH: 1.2, topLip: 0, topLipThick: 0.6, frameLip: false,
+        ribs: 0, led: "none", ledDepth: 5, retro: false, flange: 2.4, flangeH: 1.2,
+        curve: 0, incline: 0, wedge: 0, organic: 0,
+        cutout: { on: false, spacing: 12, dia: 6 }, lightbox: false
+      }
     };
+  }
+
+  /* Letter-style templates (LetraMaker gallery names kept in EN;
+     desc in Indonesian).  applyStyle() merges a style definition onto
+     the current parameters — user sliders for speeds/temps survive,
+     construction features come from the style. */
+  var STYLES = [
+    { id: "printed-back", name: "Acrylic Face - Printed Back", desc: "Muka akrilik + alas cetak penuh",
+      style: { face: "acrylic", facePos: "top", back: "printed", topLip: 3 } },
+    { id: "hollow-back", name: "Acrylic Face - Hollow Back", desc: "Muka akrilik, belakang terbuka (preset teruji)",
+      style: { face: "acrylic", facePos: "top", back: "hollow", topLip: 1.5 } },
+    { id: "dual-support", name: "Acrylic Face - Dual Support", desc: "Dua rib penahan di dalam huruf",
+      style: { face: "acrylic", facePos: "top", back: "hollow", ribs: 2 } },
+    { id: "frame-fit", name: "Frame-Fit", desc: "Bibir frame luar memeluk tepi muka akrilik",
+      style: { face: "acrylic", facePos: "top", back: "hollow", frameLip: true } },
+    { id: "single-support", name: "Acrylic Face - Single Support", desc: "Satu rib penahan di tengah huruf",
+      style: { face: "acrylic", facePos: "top", back: "hollow", ribs: 1 } },
+    { id: "back-fit", name: "Acrylic Face - Back Fit", desc: "Panel akrilik dipasang dari belakang + alas cetak",
+      style: { face: "acrylic", facePos: "back", back: "printed", topLip: 0 } },
+    { id: "retro", name: "Retroiluminado (Halo Backlit)", desc: "Flange bawah + halo cahaya belakang",
+      style: { face: "printed", facePos: "top", back: "hollow", retro: true, led: "single", ledDepth: 2 } },
+    { id: "acrylic-fit", name: "Acrylic Face - Fit", desc: "Muka akrilik masuk ke rebatan bibir atas (dalam)",
+      style: { face: "acrylic", facePos: "top", back: "hollow", topLip: 4.5 } },
+    { id: "printed-face-fit", name: "Printed Face - Fit", desc: "Muka cetak penuh duduk di bibir dalam",
+      style: { face: "printed", facePos: "top", back: "hollow", topLip: 2.4 } },
+    { id: "double-led", name: "Double LED", desc: "Dua kanal LED di dalam huruf",
+      style: { face: "acrylic", facePos: "top", back: "hollow", led: "double" } },
+    { id: "curva", name: "Letra Curva", desc: "Huruf melengkung mengikuti busur",
+      style: { face: "acrylic", facePos: "top", back: "hollow", curve: 600 } },
+    { id: "inclinada", name: "Letra Inclinada", desc: "Huruf miring (geser puncak)",
+      style: { face: "acrylic", facePos: "top", back: "hollow", incline: 10 } },
+    { id: "parametric-cutout", name: "Parametric Cutout", desc: "Muka cetak dengan pola lubang parametrik",
+      style: { face: "printed", facePos: "top", back: "hollow", cutout: { on: true, spacing: 12, dia: 6 } } },
+    { id: "neon", name: "Neon LED 2a Geracao", desc: "Kanal neon di bibir dalam atas",
+      style: { face: "acrylic", facePos: "top", back: "hollow", led: "neon", ledDepth: 3 } },
+    { id: "organic", name: "Organic", desc: "Kontur halus membulat (haluskan sudut huruf)",
+      style: { face: "acrylic", facePos: "top", back: "hollow", organic: 2 } },
+    { id: "fundo-inclinado", name: "Fundo Inclinado", desc: "Dasar miring (wedge) + alas cetak",
+      style: { face: "acrylic", facePos: "top", back: "printed", wedge: 0.12 } },
+    { id: "lightbox-multicolor", name: "Lightbox Multicolorido", desc: "Box lampu bundar, muka bundar warna-warni",
+      style: { face: "printed", facePos: "top", back: "printed", lightbox: true } },
+    { id: "luminoso-avanco", name: "Luminoso de Avanco", desc: "Lightbox bundar dengan ring logo di muka",
+      style: { face: "printed", facePos: "top", back: "printed", lightbox: true } }
+  ];
+
+  function styleById(id) {
+    for (var i = 0; i < STYLES.length; i++) if (STYLES[i].id === id) return STYLES[i];
+    return null;
+  }
+
+  /* SEMANTICS (owner rule): the base preset (frame25 / fix15 — more may
+     come later) owns machine/shell parameters (height, passes, speeds,
+     footstep...).  A style only sets construction features (face/back,
+     ribs, LED, curve...).  Switching preset re-applies the current
+     style on top, so preset and style compose in either order. */
+  function applyStyle(P, id) {
+    var st = styleById(id);
+    var out = cloneParams(P);
+    if (!st) return out;
+    var base = defaultParams().style;
+    out.style = JSON.parse(JSON.stringify(base));
+    Object.keys(st.style || {}).forEach(function (k) {
+      var v = st.style[k];
+      if (v && typeof v === "object" && !Array.isArray(v) && out.style[k] && typeof out.style[k] === "object") {
+        Object.keys(v).forEach(function (kk) { out.style[k][kk] = v[kk]; });
+      } else {
+        out.style[k] = v;
+      }
+    });
+    out.style.id = id;
+    return out;
+  }
+
+  /* Switch base preset while preserving the currently chosen style. */
+  function applyPreset(P, presetId) {
+    var base = PRESETS[presetId] ? cloneParams(PRESETS[presetId]) : cloneParams(P);
+    var styleId = P && P.style && P.style.id;
+    if (styleId && styleById(styleId)) return applyStyle(base, styleId);
+    return base;
   }
 
   var PRESETS = {
@@ -76,8 +162,29 @@
     return false;
   }
 
+  /* Lip passes from the innermost body pass toward the cavity (-),
+     every 0.6 mm, until the lip band edge reaches
+     span + bead/2 + extension.  Used for footstep and top face-fit. */
+  function lipPasses(base, span, extension, bead, feed, feature) {
+    var out = [];
+    var limit = span + extension + bead / 2;
+    for (var j = 1; ; j++) {
+      var rel = span + LIP_SPACING * j;
+      if (rel > limit + 1e-9) break;
+      out.push({ offset: base - rel, feed: feed, feature: feature });
+    }
+    return out;
+  }
+
+  function isTopLipLayer(layerIndex, layerCount, P) {
+    var st = P.style;
+    if (!st || !st.topLip || st.topLip <= 0 || !layerCount) return false;
+    var n = Math.max(1, Math.round(st.topLipThick / P.layerH));
+    return layerIndex >= layerCount - n;
+  }
+
   /* Wall-pass centreline offsets (mm from contour; +outward, -inward). */
-  function passCenters(z, P, layerIndex) {
+  function passCenters(z, P, layerIndex, layerCount) {
     var base = (P.compensate || 0) - (P.slope || 0) * (P.height ? z / P.height : 0);
     var dir = P.reverse ? 1 : -1;
     var feed = layerIndex === 0 ? P.first : P.work;
@@ -88,15 +195,15 @@
       out.push({ offset: base + dir * k * P.passOffset, feed: feed, feature: "wall" });
     }
     if (isLipLayer(z, P)) {
-      // Lip passes continue from the innermost body pass toward the
-      // letter cavity (negative offset direction) every 0.6 mm, until
-      // the lip band edge reaches span + bead/2 + extension.
-      var limit = span + P.footstep.extension + P.bead / 2;
-      for (var j = 1; ; j++) {
-        var rel = span + LIP_SPACING * j;
-        if (rel > limit + 1e-9) break;
-        out.push({ offset: base - rel, feed: P.footstep.feed, feature: "lip" });
-      }
+      out = out.concat(lipPasses(base, span, P.footstep.extension, P.bead, P.footstep.feed, "lip"));
+    }
+    if (isTopLipLayer(layerIndex, layerCount, P)) {
+      out = out.concat(lipPasses(base, span, P.style.topLip, P.bead, feed, "toplip"));
+    }
+    if (P.style && P.style.frameLip && !P.reverse && layerCount &&
+        layerIndex >= layerCount - Math.max(1, Math.round(0.6 / P.layerH))) {
+      out.push({ offset: base + P.bead * 0.6, feed: feed, feature: "framelip" });
+      out.push({ offset: base + P.bead * 1.2, feed: feed, feature: "framelip" });
     }
     return out;
   }
@@ -110,11 +217,81 @@
     return rings;
   }
 
-  function fillGridLoops(polys, P, z, feed) {
-    // cavity = polys inset past the inner wall edge (toward interior)
+  function cavityPolys(polys, P, z) {
     var span = (P.passes - 1) * P.passOffset;
-    var inset = span + P.bead / 2;
-    var cavity = G.offsetPolys(polys, -inset + (P.compensate || 0) - (P.slope || 0) * (P.height ? z / P.height : 0));
+    var inset = (P.reverse ? P.bead / 2 : span + P.bead / 2);
+    return G.offsetPolys(polys, -inset + (P.compensate || 0) - (P.slope || 0) * (P.height ? z / P.height : 0));
+  }
+
+  /* Cutout hole centres on a grid over the placed bbox. */
+  function cutoutHoles(polys, P) {
+    var st = P.style;
+    if (!st || !st.cutout || !st.cutout.on) return [];
+    var bb = G.bboxOfPolys(polys);
+    if (!isFinite(bb.minX)) return [];
+    var holes = [];
+    var sp = Math.max(2, st.cutout.spacing);
+    for (var x = bb.minX + sp / 2; x < bb.maxX; x += sp) {
+      for (var y = bb.minY + sp / 2; y < bb.maxY; y += sp) {
+        holes.push({ x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, r: st.cutout.dia / 2 });
+      }
+    }
+    return holes;
+  }
+
+  /* Scanline spans of a vertical line x=const through cavity rings. */
+  function scanlineYs(cavity, x) {
+    var ys = [];
+    cavity.forEach(function (poly) {
+      [poly.outer].concat(poly.holes).forEach(function (ring) {
+        for (var i = 0; i < ring.length; i++) {
+          var p = ring[i], q = ring[(i + 1) % ring.length];
+          if ((p[0] <= x && q[0] > x) || (q[0] <= x && p[0] > x)) {
+            var t = (x - p[0]) / (q[0] - p[0]);
+            ys.push(p[1] + (q[1] - p[1]) * t);
+          }
+        }
+      });
+    });
+    ys.sort(function (a, b) { return a - b; });
+    var spans = [];
+    for (var s = 0; s + 1 < ys.length; s += 2) spans.push([ys[s], ys[s + 1]]);
+    return spans;
+  }
+
+  /* Internal support rib rectangles [[x0,y0,x1,y1],...] at height z. */
+  function ribRects(polys, P, z) {
+    var st = P.style;
+    if (!st || !st.ribs) return [];
+    var cavity = cavityPolys(polys, P, z);
+    var bb = G.bboxOfPolys(cavity);
+    if (!isFinite(bb.minX)) return [];
+    var fracs = st.ribs === 1 ? [0.5] : [1 / 3, 2 / 3];
+    var rects = [];
+    fracs.forEach(function (f) {
+      var x = bb.minX + (bb.maxX - bb.minX) * f;
+      scanlineYs(cavity, x).forEach(function (sp) {
+        var y1 = sp[0] + P.bead / 2, y2 = sp[1] - P.bead / 2;
+        if (y2 - y1 > P.bead) rects.push([x - P.bead / 2, y1, x + P.bead / 2, y2]);
+      });
+    });
+    return rects;
+  }
+
+  function ledDepths(P) {
+    var st = P.style;
+    if (!st || !st.led || st.led === "none") return [];
+    if (st.led === "double") return [4, 9];
+    if (st.led === "neon") return [3];
+    return [st.ledDepth || 5];
+  }
+
+  function fillGridLoops(polys, P, z, feed, opts) {
+    opts = opts || {};
+    var distance = opts.distance || P.bottomFill.distance;
+    var feature = opts.feature || "fill";
+    var holes = opts.holes || [];
+    var cavity = cavityPolys(polys, P, z);
     var loops = [];
     [0, 1].forEach(function (axis) {
       var bb = G.bboxOfPolys(cavity);
@@ -122,8 +299,8 @@
       var lo = axis === 0 ? bb.minY : bb.minX;
       var hi = axis === 0 ? bb.maxY : bb.maxX;
       var spans = [];
-      for (var c = Math.ceil(lo / P.bottomFill.distance) * P.bottomFill.distance; c <= hi + 1e-9; c += P.bottomFill.distance) {
-        // intersect scanline with cavity rings (even-odd)
+      for (var c = Math.ceil(lo / distance) * distance; c <= hi + 1e-9; c += distance) {
+        // intersect scanline with cavity rings (even-odd) -> x/y intervals
         var xs = [];
         cavity.forEach(function (poly) {
           [poly.outer].concat(poly.holes).forEach(function (ring) {
@@ -138,13 +315,31 @@
           });
         });
         xs.sort(function (a, b) { return a - b; });
-        for (var s = 0; s + 1 < xs.length; s += 2) {
-          var pt1 = axis === 0 ? [xs[s], c] : [c, xs[s]];
-          var pt2 = axis === 0 ? [xs[s + 1], c] : [c, xs[s + 1]];
-          if (Math.hypot(pt2[0] - pt1[0], pt2[1] - pt1[1]) > 0.01) spans.push([pt1, pt2]);
-        }
+        var intervals = [];
+        for (var s = 0; s + 1 < xs.length; s += 2) intervals.push([xs[s], xs[s + 1]]);
+        // subtract cutout circles intersecting this scanline
+        holes.forEach(function (h) {
+          var cc = axis === 0 ? h.y : h.x, along = axis === 0 ? h.x : h.y;
+          var dd = Math.abs(c - cc);
+          if (dd >= h.r) return;
+          var dx = Math.sqrt(h.r * h.r - dd * dd);
+          var cut = [along - dx, along + dx];
+          var next = [];
+          intervals.forEach(function (iv) {
+            if (cut[1] <= iv[0] || cut[0] >= iv[1]) { next.push(iv); return; }
+            if (cut[0] > iv[0]) next.push([iv[0], cut[0]]);
+            if (cut[1] < iv[1]) next.push([cut[1], iv[1]]);
+          });
+          intervals = next;
+        });
+        intervals.forEach(function (iv) {
+          if (iv[1] - iv[0] <= 0.01) return;
+          var pt1 = axis === 0 ? [iv[0], c] : [c, iv[0]];
+          var pt2 = axis === 0 ? [iv[1], c] : [c, iv[1]];
+          spans.push([pt1, pt2]);
+        });
       }
-      spans.forEach(function (sp) { loops.push({ feature: "fill", z: z, feed: feed, pts: sp }); });
+      spans.forEach(function (sp) { loops.push({ feature: feature, z: z, feed: feed, pts: sp }); });
     });
     return loops;
   }
@@ -171,17 +366,56 @@
       });
     }
 
+    var st = P.style || defaultParams().style;
+    var layerCount = zs.length;
+    var floorLayers = st.back === "printed" ? Math.max(1, Math.round(st.floorH / P.layerH)) : 0;
+    var capLayers = st.face === "printed" ? Math.max(1, Math.round(st.capH / P.layerH)) : 0;
+    var flangeLayers = st.retro ? Math.max(1, Math.round(st.flangeH / P.layerH)) : 0;
+    var holes = cutoutHoles(polys, P);
     zs.forEach(function (z, li) {
       var layerLoops = [];
+      var wfeed = li === 0 ? P.first : P.work;
+      var base = (P.compensate || 0) - (P.slope || 0) * (P.height ? z / P.height : 0);
+      if (li < floorLayers) {
+        layerLoops = layerLoops.concat(fillGridLoops(polys, P, z, wfeed, { distance: P.bead * 0.9, feature: "floor" }));
+      }
       if (P.bottomFill && P.bottomFill.on && z <= P.bottomFill.height + 1e-9) {
         layerLoops = layerLoops.concat(fillGridLoops(polys, P, z, P.bottomFill.feed));
       }
-      passCenters(z, P, li).forEach(function (pc) {
+      passCenters(z, P, li, layerCount).forEach(function (pc) {
         var offPolys = G.offsetPolys(polys, pc.offset);
         ringsOf(offPolys).forEach(function (ring) {
           layerLoops.push({ feature: pc.feature, z: z, feed: pc.feed, pts: ring, layerEnd: false });
         });
       });
+      if (st.retro && li < flangeLayers) {
+        [0.5, 1.5].forEach(function (k) {
+          var off = base + (P.reverse ? -1 : 1) * P.bead * k;
+          ringsOf(G.offsetPolys(polys, off)).forEach(function (ring) {
+            layerLoops.push({ feature: "flange", z: z, feed: wfeed, pts: ring, layerEnd: false });
+          });
+        });
+      }
+      ribRects(polys, P, z).forEach(function (rc) {
+        var ring = [[rc[0], rc[1]], [rc[2], rc[1]], [rc[2], rc[3]], [rc[0], rc[3]]];
+        layerLoops.push({ feature: "rib", z: z, feed: wfeed, pts: ring, layerEnd: false });
+      });
+      ledDepths(P).forEach(function (depth) {
+        var innerEdge = base + (P.reverse ? -P.bead / 2 : -(span + P.bead / 2));
+        ringsOf(G.offsetPolys(polys, innerEdge - depth)).forEach(function (ring) {
+          layerLoops.push({ feature: "led", z: z, feed: wfeed, pts: ring, layerEnd: false });
+        });
+      });
+      if (capLayers > 0 && li >= layerCount - capLayers) {
+        layerLoops = layerLoops.concat(fillGridLoops(polys, P, z, wfeed,
+          { distance: P.bead * 0.9, feature: "cap", holes: holes }));
+      }
+      if (st.incline) {
+        var sx = st.incline * (P.height ? z / P.height : 0);
+        layerLoops.forEach(function (lp) {
+          lp.pts = lp.pts.map(function (p) { return [p[0] + sx, p[1]]; });
+        });
+      }
       if (layerLoops.length) layerLoops[layerLoops.length - 1].layerEnd = true;
       loops = loops.concat(layerLoops);
     });
@@ -198,6 +432,17 @@
     var lines = [];
     var curE = 0, curZ = 0;
     var stats = { layers: layerZs(P).length, filamentMm: 0, estSeconds: 0, loops: loops.length };
+    // wedge (fundo inclinado): per-point Z shift, lifted so min Z = layer z
+    var wedge = (P.style && P.style.wedge) || 0;
+    var BEDC = 400, wLift = 0;
+    if (wedge) {
+      var bbW = G.bboxOfPolys(polys);
+      if (isFinite(bbW.minX)) {
+        var sMin = Math.min(wedge * (bbW.minX - BEDC), wedge * (bbW.maxX - BEDC));
+        wLift = -Math.min(0, sMin);
+      }
+    }
+    function zOut(x, z) { return wedge ? z + wedge * (x - BEDC) + wLift : z; }
     function L(s) { lines.push(s); }
 
     L(";This G_Code provided by DongGuan ZhenCai Lmt");
@@ -247,20 +492,20 @@
       L(";start printf");
       if (firstLoop) {
         L("G0 F" + fmtFeed(P.travel / 2) + " X" + fmtCoord(x0 - 3) + " Y" + fmtCoord(y0 - 3));
-        L("G0 F" + fmtFeed(P.travel) + " Z" + fmtCoord(loop.z + 0.1));
+        L("G0 F" + fmtFeed(P.travel) + " Z" + fmtCoord(zOut(x0 - 3, loop.z + 0.1)));
         L("G0 F" + fmtFeed(P.travel) + " X" + fmtCoord(x0 - 3) + " Y" + fmtCoord(y0 - 3));
-        L("G0 F" + fmtFeed(P.travel) + " X" + fmtCoord(x0 - 3) + " Y" + fmtCoord(y0 - 3) + " Z" + fmtCoord(loop.z + 0.6));
+        L("G0 F" + fmtFeed(P.travel) + " X" + fmtCoord(x0 - 3) + " Y" + fmtCoord(y0 - 3) + " Z" + fmtCoord(zOut(x0 - 3, loop.z + 0.6)));
         curE += 8; stats.filamentMm += 8;
         L("G1 F" + fmtFeed(loop.feed) + " E" + fmtE(curE));
-        L("G1 F" + fmtFeed(loop.feed) + " Z" + fmtCoord(loop.z));
-        curZ = loop.z;
+        L("G1 F" + fmtFeed(loop.feed) + " Z" + fmtCoord(zOut(x0, loop.z)));
+        curZ = zOut(x0, loop.z);
         L("G1 F" + fmtFeed(loop.feed) + " X" + fmtCoord(x0) + " Y" + fmtCoord(y0));
         firstLoop = false;
       } else {
-        L("G0 F" + fmtFeed(P.travel) + " Z" + fmtCoord(Math.max(curZ, loop.z) + 0.1));
+        L("G0 F" + fmtFeed(P.travel) + " Z" + fmtCoord(Math.max(curZ, zOut(x0, loop.z)) + 0.1));
         L("G0 F" + fmtFeed(P.travel) + " X" + fmtCoord(x0) + " Y" + fmtCoord(y0));
-        L("G0 F" + fmtFeed(P.travel) + " Z" + fmtCoord(loop.z));
-        curZ = loop.z;
+        L("G0 F" + fmtFeed(P.travel) + " Z" + fmtCoord(zOut(x0, loop.z)));
+        curZ = zOut(x0, loop.z);
       }
       var prev = [x0, y0];
       var seq = ring.slice(1).concat([ring[0]]);
@@ -271,7 +516,8 @@
         stats.filamentMm += d * epm;
         stats.estSeconds += d / loop.feed * 60;
         var fb = idx === 0 ? " F" + fmtFeed(loop.feed) : "";
-        L("G1" + fb + " X" + fmtCoord(pt[0]) + " Y" + fmtCoord(pt[1]) + " E" + fmtE(curE));
+        var zw = wedge ? " Z" + fmtCoord(zOut(pt[0], loop.z)) : "";
+        L("G1" + fb + zw + " X" + fmtCoord(pt[0]) + " Y" + fmtCoord(pt[1]) + " E" + fmtE(curE));
         prev = pt;
       });
       lastStart = [x0, y0];
@@ -332,11 +578,29 @@
     if (P.curl && P.curl.on) {
       add(G.polysPerimeter(G.offsetPolys(polys, P.curl.width + (P.compensate || 0))), P.first);
     }
+    var stE = P.style || defaultParams().style;
+    var floorLayersE = stE.back === "printed" ? Math.max(1, Math.round(stE.floorH / P.layerH)) : 0;
+    var capLayersE = stE.face === "printed" ? Math.max(1, Math.round(stE.capH / P.layerH)) : 0;
+    var flangeLayersE = stE.retro ? Math.max(1, Math.round(stE.flangeH / P.layerH)) : 0;
+    var ribPerim = 0;
+    ribRects(polys, P, P.layerH).forEach(function (rc) { ribPerim += 2 * ((rc[2] - rc[0]) + (rc[3] - rc[1])); });
     zs.forEach(function (z, li) {
-      passCenters(z, P, li).forEach(function (pc) { add(perAt(pc.offset), pc.feed); });
+      passCenters(z, P, li, zs.length).forEach(function (pc) { add(perAt(pc.offset), pc.feed); });
+      var wfeed = li === 0 ? P.first : P.work;
+      var baseE = (P.compensate || 0) - (P.slope || 0) * (P.height ? z / P.height : 0);
+      if (li < floorLayersE) add(fillApprox(polys, P, z, P.bead * 0.9), wfeed);
       if (P.bottomFill && P.bottomFill.on && z <= P.bottomFill.height + 1e-9) {
-        add(perAt(-(span + P.bead / 2)) * 0 + fillApprox(polys, P, z), P.bottomFill.feed);
+        add(fillApprox(polys, P, z, P.bottomFill.distance), P.bottomFill.feed);
       }
+      if (ribPerim) add(ribPerim, wfeed);
+      ledDepths(P).forEach(function (depth) {
+        var innerEdge = baseE + (P.reverse ? -P.bead / 2 : -(span + P.bead / 2));
+        add(perAt(innerEdge - depth), wfeed);
+      });
+      if (stE.retro && li < flangeLayersE) {
+        [0.5, 1.5].forEach(function (k) { add(perAt(baseE + (P.reverse ? -1 : 1) * P.bead * k), wfeed); });
+      }
+      if (capLayersE > 0 && li >= zs.length - capLayersE) add(fillApprox(polys, P, z, P.bead * 0.9), wfeed);
     });
     return {
       layers: zs.length,
@@ -347,15 +611,14 @@
     };
   }
 
-  function fillApprox(polys, P, z) {
-    var span = (P.passes - 1) * P.passOffset;
-    var cavity = G.offsetPolys(polys, -1 * (span + P.bead / 2));
+  function fillApprox(polys, P, z, dist) {
+    var cavity = cavityPolys(polys, P, z);
     var area = 0;
     cavity.forEach(function (poly) {
       area += Math.abs(G.signedArea(poly.outer));
       poly.holes.forEach(function (h) { area -= Math.abs(G.signedArea(h)); });
     });
-    return 2 * Math.max(0, area) / Math.max(0.1, P.bottomFill.distance);
+    return 2 * Math.max(0, area) / Math.max(0.1, dist);
   }
 
   /* Sections object for the LitCAD INI (single source for emitINI and
@@ -536,7 +799,10 @@
     ePerMm: ePerMm, layerZs: layerZs, isLipLayer: isLipLayer,
     passCenters: passCenters, buildLoops: buildLoops, fillGridLoops: fillGridLoops,
     emitGcode: emitGcode, estimate: estimate, emitINI: emitINI,
-    sectionsFromParams: sectionsFromParams, paramsFromINI: paramsFromINI
+    sectionsFromParams: sectionsFromParams, paramsFromINI: paramsFromINI,
+    STYLES: STYLES, styleById: styleById, applyStyle: applyStyle, applyPreset: applyPreset,
+    ribRects: ribRects, ledDepths: ledDepths, cavityPolys: cavityPolys,
+    cutoutHoles: cutoutHoles, isTopLipLayer: isTopLipLayer
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.LitGcode = api;

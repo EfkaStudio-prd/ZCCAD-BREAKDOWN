@@ -284,6 +284,53 @@
     return [{ outer: [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], holes: [] }];
   }
 
+  function circlePoly(cx, cy, r, seg) {
+    var pts = [];
+    var n = seg || 96;
+    for (var i = 0; i < n; i++) {
+      var a = 2 * Math.PI * i / n;
+      pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+    }
+    return [{ outer: pts, holes: [] }];
+  }
+
+  /* Chaikin corner-cutting smoothing (closed rings), iterations rounds. */
+  function chaikinRing(pts, iterations) {
+    var ring = cleanRing(pts);
+    for (var it = 0; it < (iterations || 0); it++) {
+      if (ring.length < 3) break;
+      var out = [];
+      for (var i = 0; i < ring.length; i++) {
+        var p = ring[i], q = ring[(i + 1) % ring.length];
+        out.push([0.75 * p[0] + 0.25 * q[0], 0.75 * p[1] + 0.25 * q[1]]);
+        out.push([0.25 * p[0] + 0.75 * q[0], 0.25 * p[1] + 0.75 * q[1]]);
+      }
+      ring = out;
+    }
+    return ring;
+  }
+
+  function smoothPolys(polys, iterations) {
+    return normalizePolys(polys.map(function (poly) {
+      return {
+        outer: chaikinRing(poly.outer, iterations),
+        holes: poly.holes.map(function (h) { return chaikinRing(h, iterations); })
+      };
+    }));
+  }
+
+  /* Bend flat layout around a horizontal arc axis through (cx, cy).
+     Baseline (dy=0) maps onto circle radius R; edges lift (smile). */
+  function bendPolys(polys, radius, cx, cy) {
+    if (!radius || radius <= 0) return normalizePolys(polys);
+    return mapPolys(polys, function (p) {
+      var dx = p[0] - cx, dy = p[1] - cy;
+      var th = dx / radius;
+      var rho = radius - dy;
+      return [cx + rho * Math.sin(th), cy + radius - rho * Math.cos(th)];
+    });
+  }
+
   var api = {
     SCALE: SCALE,
     signedArea: signedArea,
@@ -305,6 +352,10 @@
     simplifyRing: simplifyRing,
     simplifyPolys: simplifyPolys,
     rectPoly: rectPoly,
+    circlePoly: circlePoly,
+    chaikinRing: chaikinRing,
+    smoothPolys: smoothPolys,
+    bendPolys: bendPolys,
     pointInRing: pointInRing,
     ringInsideRing: ringInsideRing
   };

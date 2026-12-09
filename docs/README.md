@@ -17,6 +17,7 @@ Current analysis (2026-12-08):
 | [`11-gaps-and-open-questions.md`](11-gaps-and-open-questions.md) | What is not proven, decompiler limits, unexecuted branches. |
 | [`12-orca-litcad-profiles.md`](12-orca-litcad-profiles.md) | Proven LitCAD settings translated to stock OrcaSlicer profiles (installed + CLI-slice verified): parameter-by-parameter mapping, E/mm flow calibration, deviations (wall band, pangkon), usage. |
 | [`13-litcad-studio.md`](13-litcad-studio.md) | LitCAD Studio web app (`litcad-studio/`): slider/numeric UI replacing WinForms, live 3D preview, DXF/text sources, LitCAD-dialect G-code/INI generation, verification and deviations. |
+| [`14-letter-styles.md`](14-letter-styles.md) | Letter style templates in LitCAD Studio (18 styles), preset⇄style composition rule (presets stay 25 mm/15 mm), separate_parts template index and STL preview. |
 
 Earlier reconnaissance notes, kept for history:
 
