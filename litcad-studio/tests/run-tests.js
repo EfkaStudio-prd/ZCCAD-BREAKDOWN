@@ -348,5 +348,25 @@ console.log("== slope reverse mirror (updateCoor decompile) ==");
     "reverse slope mirrors: 0 at bottom, full at top band");
 }
 
+console.log("== curve profile offsets (E10_curve golden, preset1) ==");
+{
+  const ctrl = [[-672.2592,-342.6611],[-672.2592,-345.1671],[-672.2592,-347.6731],[-672.2592,-350.1792],[-672.2592,-350.1792],[-672.2592,-350.1792],[-671.2421,-352.6904],[-671.2421,-352.6904],[-671.2421,-352.6904],[-671.2421,-352.6904],[-672.2592,-355.1443],[-672.2592,-355.1443],[-672.2592,-355.1443],[-672.2592,-355.1443],[-671.1543,-357.5379],[-671.1543,-357.5379],[-671.1543,-357.5379],[-671.1543,-357.5379],[-672.2592,-360.1115],[-672.2592,-360.1115],[-672.2592,-360.1115],[-672.2592,-360.1115],[-671.1678,-362.5183],[-671.1678,-362.5183],[-671.1678,-362.5183],[-671.1678,-362.5183],[-672.2592,-365.0427],[-672.2592,-365.0427],[-672.2592,-365.0427],[-672.2592,-365.0427],[-672.2592,-372.6611],[-672.2592,-372.6611]];
+  const off = GC.curveOffsets(ctrl, 15, 0.3, false);
+  const gold = { 7: 0.218, 9: 0.654, 10: 0.873, 11: 1.091, 14: 0.436, 16: 0, 17: 0.220, 21: 1.104, 25: 0, 30: 1.016, 35: 0 };
+  let curveOk = off && off.length === 51;
+  for (const n of Object.keys(gold)) {
+    if (!near(off[n], gold[n], 0.01)) { curveOk = false; console.log("    n=" + n + " pred=" + off[n].toFixed(3) + " gold=" + gold[n]); }
+  }
+  ok(curveOk, "curveOffsets match golden E10_curve per-layer offsets");
+  const P = GC.cloneParams(GC.PRESETS.fix15);
+  P.sideType = 2; P.curveProfile = ctrl;
+  ok(near(GC.slopeOffset(P, 3.6), 1.091, 0.01) && near(GC.slopeOffset(P, 0.6), 0, 0.01),
+    "slopeOffset uses curve profile when sideType=2");
+  const prof = DXF.parseDXF(fs.readFileSync(
+    path.join(__dirname, "../../samples/golden-capture/probes/curve_profile_preset1.dxf"), "utf8"));
+  ok(prof.splines.length === 1 && prof.splines[0].ctrl.length === 32,
+    "DXF parser exposes SPLINE control points (" + (prof.splines[0] ? prof.splines[0].ctrl.length : 0) + ")");
+}
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

@@ -199,7 +199,115 @@
      (dbHeightLow).  Measured on CHEST: oblique=2 -> width +4.00mm at
      z=0.6 shrinking to +0.16mm at z=15.3; with panelH=3 the top band
      is exactly the unexpanded contour. */
+  function binom(nn, kk) {
+    var r = 1;
+    for (var i = 0; i < kk; i++) r = r * (nn - i) / (i + 1);
+    return r;
+  }
+
+  /* Curve side profile offsets per layer (golden E10_curve;
+     get_data_bezier_line + bezier_curve in OutKF.cs).  profile =
+     control points [[x,y],...] as returned by GetVectorDXF.
+     Segments split at duplicate joints; samples allocated per
+     segment by scaled Y span; Bernstein evaluation per segment.
+     Normal: offset[n] = X[M-1-n] - X[M-1]; reverse: X[n] - X[0]. */
+  function curveOffsets(profile, height, layerH, reverse) {
+    if (!profile || profile.length < 2 || height < 0.01 || layerH < 0.01) return null;
+    var M = Math.floor(height / layerH) + 1;
+    var spanY = Math.abs(profile[0][1] - profile[profile.length - 1][1]);
+    if (spanY < 1e-9) return null;
+    var scale = height / spanY;
+    // deleteSamePoint: drop consecutive duplicates (vs running anchor)
+    var wd = [profile[0]];
+    var ax = profile[0][0], ay = profile[0][1];
+    for (var di = 1; di < profile.length; di++) {
+      if (Math.hypot(profile[di][0] - ax, profile[di][1] - ay) < 0.001) continue;
+      wd.push(profile[di]); ax = profile[di][0]; ay = profile[di][1];
+    }
+    if (wd.length < 2) return null;
+    // nDYIndex: multiplicity of each deduped point in the original list
+    var cnt = wd.map(function (p) {
+      var c = 0;
+      profile.forEach(function (q) { if (q[0] === p[0] && q[1] === p[1]) c++; });
+      return c;
+    });
+    var nP = wd.length;
+    var segs = [[wd[0], wd[1]]];
+    for (var k = 1; k < nP - 1; k++) {
+      var seg = [wd[k]];
+      for (var l = k + 1; l < nP - 1; l++) {
+        seg.push(wd[l]);
+        if (cnt[l] === 4 || cnt[l] === 3 || cnt[l] === 2 ||
+            Math.abs(wd[0][0] - wd[l][0]) < 0.0001) {
+          segs.push(seg);
+          k = l - 1;
+          break;
+        }
+      }
+    }
+    segs.push([wd[nP - 2], wd[nP - 1]]);
+    var samples = [];
+    var used = 0;
+    segs.forEach(function (sg, idx) {
+      var num7;
+      if (idx === segs.length - 1) {
+        num7 = M - used;
+      } else {
+        var dY = Math.abs(sg[0][1] - sg[sg.length - 1][1]) * scale;
+        num7 = Math.floor(dY / layerH) + 1;
+        used += num7;
+      }
+      if (num7 <= 0) return;
+      if (sg.length < 3) {
+        var dx = (sg[1][0] - sg[0][0]) / num7;
+        var dy = (sg[1][1] - sg[0][1]) / num7;
+        for (var l2 = 0; l2 < num7; l2++) {
+          samples.push([sg[0][0] + dx * l2, sg[0][1] + dy * l2]);
+        }
+      } else {
+        var nn = sg.length - 1;
+        for (var l3 = 0; l3 < num7; l3++) {
+          var t = Math.min(1, l3 / num7);
+          var bx = 0, by = 0;
+          for (var i2 = 0; i2 <= nn; i2++) {
+            var b = binom(nn, i2) * Math.pow(t, i2) * Math.pow(1 - t, nn - i2);
+            bx += sg[i2][0] * b;
+            by += sg[i2][1] * b;
+          }
+          samples.push([bx, by]);
+        }
+      }
+    });
+    if (!samples.length) return null;
+    var out = new Array(samples.length);
+    if (!reverse) {
+      var xLast = samples[samples.length - 1][0];
+      for (var i3 = 0; i3 < samples.length; i3++) {
+        out[i3] = samples[samples.length - 1 - i3][0] - xLast;
+      }
+    } else {
+      var xFirst = samples[0][0];
+      for (var i4 = 0; i4 < samples.length; i4++) out[i4] = samples[i4][0] - xFirst;
+    }
+    return out;
+  }
+
   function slopeOffset(P, z) {
+    if (P.sideType === 2 && P.curveProfile && P.curveProfile.length >= 2) {
+      var key = [P.height, P.layerH, P.reverse ? 1 : 0, P.curveProfile.length,
+        P.curveProfile[0], P.curveProfile[P.curveProfile.length - 1]].join("|");
+      if (!P._curveCache || P._curveCacheKey !== key) {
+        P._curveCache = curveOffsets(P.curveProfile, P.height, P.layerH, !!P.reverse);
+        P._curveCacheKey = key;
+      }
+      var arr = P._curveCache;
+      if (arr && arr.length) {
+        var idx = Math.round(z / P.layerH) - 1;
+        if (idx < 0) idx = 0;
+        if (idx > arr.length - 1) idx = arr.length - 1;
+        return arr[idx];
+      }
+    }
     var s = P.slope || 0;
     if (!s) return 0;
     var H = P.height || 0;
@@ -1090,7 +1198,7 @@
     sectionsFromParams: sectionsFromParams, paramsFromINI: paramsFromINI,
     STYLES: STYLES, styleById: styleById, applyStyle: applyStyle, applyPreset: applyPreset,
     ribRects: ribRects, ledDepths: ledDepths, cavityPolys: cavityPolys, slopeOffset: slopeOffset,
-    fillHatchLoops: fillHatchLoops, surroundLoops: surroundLoops,
+    fillHatchLoops: fillHatchLoops, surroundLoops: surroundLoops, curveOffsets: curveOffsets,
     cutoutHoles: cutoutHoles, isTopLipLayer: isTopLipLayer
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

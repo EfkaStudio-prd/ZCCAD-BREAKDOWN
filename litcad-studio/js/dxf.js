@@ -432,6 +432,15 @@
       polys = LitGeom.unionPolys(classified);
       if (!polys.length) polys = classified;
     }
+    // Raw SPLINE control points (curve side-profile files use these,
+    // mirroring LitCAD GetVectorDXF which returns control points).
+    var splines = [];
+    modelEnts.forEach(function (ent) {
+      if (ent.type === "SPLINE") {
+        var ctrl = pointsOf(ent, "10", "20").map(function (p) { return [p[0] * scale, p[1] * scale]; });
+        if (ctrl.length >= 2) splines.push({ ctrl: ctrl });
+      }
+    });
     return {
       polys: polys,
       bbox: isFinite(bb.minX) ? bb : null,
@@ -439,7 +448,8 @@
       scaleToMm: scale,
       warnings: warnings,
       rawPieces: pieces.length,
-      loops: rings.length
+      loops: rings.length,
+      splines: splines
     };
   }
 

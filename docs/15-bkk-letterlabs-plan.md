@@ -317,3 +317,26 @@ Temuan alur wajib yang sebelumnya tidak diketahui:
   profil curve setara (fitur fase UI); untuk sekarang
   `slopeOffset` menangani reverse-mirror dari `updateCoor`
   (top/low ditukar) — dites.
+- **E10 curve tertangkap** (setelah profil preset-1 disalin ke
+  `special_shape\CHEST.dxf`): `E10_curve.gcode/.ini`. Offset
+  per lapis = 3 gundukan segitiga (puncak 1,091 @Z3.6,
+  1,104 @Z6.6, 1,016 @Z9.3) persis dari stasiun profil.
+  Engine kini mengimplementasikan resampling yang sama
+  (`curveOffsets`: dedupe `deleteSamePoint`, hitung duplikat
+  asli, segmen per sambungan, alokasi sampel per ΔY,
+  Bernstein per segmen, grup normal `[3]`/reverse `[2]`) —
+  cocok golden ≤0,001 mm pada semua lapis terukur (tes).
+  Parser DXF kini juga mengekspor titik kontrol SPLINE mentah
+  (`splines[].ctrl`) untuk input profil. Folder
+  `special_shape\` aplikasi dikembalikan bersih sesudahnya.
+- **E11 probe entitas**: kelima probe gagal di kanvas
+  presenter (kanvas kosong semua, termasuk sesudah Page
+  Center): `arc_c` (ARC+LINE), `spline_s` (ezdxf SPLINE),
+  `bulge_probe` (LWPOLYLINE), `circle_probe` (CIRCLE),
+  `insert_probe` (INSERT), `text_probe` (TEXT+LWPOLYLINE).
+  Screenshot bukti: `out/E11_*.png`. Kesimpulan konsisten
+  dengan temuan lama: import kanvas presenter hanya menerima
+  kontur tertutup gaya Corel (SPLINE+HATCH); jalur
+  `GetVectorDXF` OutKF adalah jalur terpisah (dipakai profil
+  curve). Engine BKK kita tetap menerima semua entitas itu
+  lewat parser sendiri — divergensi disengaja, dicatat.
