@@ -84,3 +84,15 @@ Masih kurang untuk M1 penuh:
 - Dump M503 asli (steps/mm, feedrate, accel, jerk) via Pronterface/USB.
 - Foto ulang layar 9 (Buttons config) + nilai Classic mode di layar 8.
 - M2: 5 angka diameter filamen aktual hasil caliper.
+
+RESOLUSI PEMILIK (2026-12-09): M1/M2 dinyatakan SELESAI lewat
+parameter G-code itu sendiri. Argumen pemilik: asalkan dialek
+output sama dengan bawaan vendor (GcodePara.ini + ritual/header
+LitCAD), G-code pasti berjalan dan mencetak di mesin — M503 dan
+caliper tidak diperlukan sebagai syarat. Analisis bedah file
+tes vendor pertama (TES IM / 5 / arr, diarsipkan di
+samples/golden-capture/bedah-20261106/) menguatkan: E/mm normal
+0,1343 dari besi formula dialek, suhu 220-230, speeds dan zona
+warna sesuai parameter. Catatan: steps/mm firmware tetap tidak
+diketahui, tetapi dialek tidak membutuhkannya (E absolut dari
+formula bead/diameter bawaan).

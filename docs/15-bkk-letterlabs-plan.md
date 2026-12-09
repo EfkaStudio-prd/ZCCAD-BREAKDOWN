@@ -354,3 +354,26 @@ Temuan alur wajib yang sebelumnya tidak diketahui:
   **Belum**: dump M503 asli (steps/feedrate/accel), foto ulang
   layar Buttons config (buram) + nilai Classic mode, dan M2
   (5 angka caliper filamen).
+- **Resolusi M1/M2 (keputusan pemilik, 2026-12-09)**: dinyatakan
+  selesai lewat parameter G-code — asal dialek output sama
+  dengan bawaan vendor, G-code berjalan dan mencetak; M503/
+  caliper bukan syarat. Bedah file tes pertama vendor
+  (TES IM, 5, arr, dst. — JSON + preview + PDF di
+  `samples/golden-capture/bedah-20261106/`) menguatkan
+  konsistensi: E/mm 0,1343 normal, pangkon +0,6/1,2/1,8 mm,
+  zona warna T2→T1→T2 dengan ritual 85+5. Dua temuan bedah
+  dicatat untuk BKK: (1) file “E rusak” (E/mm 1,3e-7) karena
+  salah isi diameter filamen 175 / lebar jalur 0,012 di
+  ZCCAD — formula engine kita mereproduksi perilaku yang
+  sama bila user salah isi; (2) cetak multi-objek
+  satu-per-satu di LitCAD **tanpa G92 E0 antar-objek**
+  membuat prime “E8” berubah jadi tarik-balik raksasa
+  168–697 mm — bug yang **tidak** kita tiru (engine kita
+  lapis-per-lapis dengan E absolut kontinu).
+- **`geos_c.dll`** (dari teknisi, untuk preview 3D): itu
+  library GEOS yang dibutuhkan build lama **3D Preview
+  Software** (repackaged Cura 4.10, lihat docs/03). Tanpa
+  berkas itu preview vendor tidak terbuka — bukan masalah
+  lisensi/dongle. BKK menggantinya dengan preview Three.js
+  web sendiri, jadi DLL ini tidak dibutuhkan dan tidak
+  disalin ke repo (biner pihak ketiga).
