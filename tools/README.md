@@ -10,6 +10,7 @@ on the checked-in `decompiled/` tree and config files; only
 | `parse_dotfuscator_map.py` | Flatten Dotfuscator rename maps. | `symbols/Map*.csv`, `symbols-merged.csv` |
 | `decrypt_strings.py` | Decode Dotfuscator string literals (5 seeds). | `symbols/decrypted-strings.csv/.txt`, `decryption-report.txt` |
 | `extract_code_map.py` | Map INI reads/writes + index `OutKF` methods. | `inventory/ini-*.csv`, `method-index.csv` |
+| `verify_orca_gcode.py` | Compare extrusion behaviour (layers, E/mm, feeds, temps) of LitCAD vs OrcaSlicer G-code. | stdout report (used for `docs/12-orca-litcad-profiles.md`) |
 
 ## Dependencies
 
@@ -27,6 +28,7 @@ python3 tools/inventory.py "/path/to/S528"
 python3 tools/parse_dotfuscator_map.py config/maps/Map.xml config/maps/Map.0.xml config/maps/Map.1.xml symbols
 python3 tools/decrypt_strings.py decompiled symbols
 python3 tools/extract_code_map.py decompiled inventory
+python3 tools/verify_orca_gcode.py path/to/orca.gcode path/to/litcad.gcode
 ```
 
 ## Notes

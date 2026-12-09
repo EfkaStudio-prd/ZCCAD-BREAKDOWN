@@ -15,6 +15,7 @@ Current analysis (2026-12-08):
 | [`09-native-binaries.md`](09-native-binaries.md) | SamGeom, SuperDog, POCO, FreeImage, preview EXE. |
 | [`10-reproduction.md`](10-reproduction.md) | Exact tool commands and expected outputs. |
 | [`11-gaps-and-open-questions.md`](11-gaps-and-open-questions.md) | What is not proven, decompiler limits, unexecuted branches. |
+| [`12-orca-litcad-profiles.md`](12-orca-litcad-profiles.md) | Proven LitCAD settings translated to stock OrcaSlicer profiles (installed + CLI-slice verified): parameter-by-parameter mapping, E/mm flow calibration, deviations (wall band, pangkon), usage. |
 
 Earlier reconnaissance notes, kept for history:
 

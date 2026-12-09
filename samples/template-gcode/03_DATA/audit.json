@@ -1,0 +1,84 @@
+{
+  "source_name": "Kitakitafix.gcode",
+  "source_sha256": "ed44c134bd73c2adc64187a493a5bafe687719db5f1cda1c230397db4beb91dd",
+  "source_bytes": 3424430,
+  "source_lines": 66859,
+  "input_copy_compared_byte_for_byte": true,
+  "nominal_bead_mm": 1.2,
+  "modelled_bed_mm": [
+    800,
+    800
+  ],
+  "wall_centerline_xy_mm": [
+    [
+      292.657,
+      314.534
+    ],
+    [
+      507.343,
+      490.222
+    ]
+  ],
+  "all_xy_extrusion_centerline_bounds_mm": [
+    [
+      277.6528,
+      299.5148
+    ],
+    [
+      522.3471,
+      505.2275
+    ]
+  ],
+  "z_layers": 51,
+  "z_step_mm": 0.3,
+  "z_final_deposition_mm": 15.3,
+  "z_final_travel_mm": 15.6,
+  "monotone_deposition_z": true,
+  "wall_loops_per_layer": 10,
+  "wall_loops_total": 510,
+  "lip_z_mm": [
+    2.4,
+    12.9
+  ],
+  "lip_layers": [
+    8,
+    43
+  ],
+  "lip_loops_per_level": 30,
+  "lip_offsets_mm": [
+    0.6,
+    1.2,
+    1.8
+  ],
+  "bed_layer_tab_loops": 10,
+  "around_loops": 2,
+  "ring_gap_modelled_mm": [
+    9.03476,
+    9.097537
+  ],
+  "all_xy_extrusion_tools": [
+    "T2"
+  ],
+  "startup_active_feeders": [
+    "T0",
+    "T1",
+    "T2"
+  ],
+  "xy_deposition_filament_mm_per_mm": 0.134286,
+  "filament_xy_m": 19.6451,
+  "filament_net_around_and_body_m": 19.8754,
+  "mass_estimate_g_at_PLA_1_24_filament_diam_1_75": 59.28,
+  "ideal_minutes_no_acceleration_heat_homing_wait": 58.751,
+  "ini_name": "KITAKITAFIX_RE.ini",
+  "ini_sha256": "7b2f4d8f36fac8a441141ccbe6378fdf898ea7c0f5c751357b9b1e557d6abf81",
+  "ini_template_sha256": "ee36bd75bc58df6891c9de0ce3522722286f72780d59758c8853c29814af3952",
+  "ini_structure": "11 sections; 171 keys; GBK, CRLF",
+  "uncertain_ui_inputs": {
+    "shell_and_color_height_mm": 15,
+    "footstep_pos_mm": [
+      2,
+      12.5
+    ]
+  },
+  "verification_status": "Static toolpath replay passed target checks on original. INI not native-roundtrip tested; no machine or physical fit test."
+}

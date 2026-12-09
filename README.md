@@ -61,6 +61,8 @@ See [`docs/05-protection-and-licensing.md`](docs/05-protection-and-licensing.md)
 ├── symbols/                   Dotfuscator maps + recovered strings + seeds
 ├── preview-cura/              Cura 4.10 decompiled Python + vendor resources
 ├── samples/gcode/             captured vendor G-code output
+├── samples/template-gcode/    proven user presets + G-code pairs (Orca source of truth)
+├── orca-profiles/             OrcaSlicer profiles translating proven LitCAD settings
 ├── assets/                    icons, UI screenshot, special-shape DXF/JPG sets
 ├── binaries/pdb/              vendor PDB files (symbol/source-name evidence)
 ├── evidence/                  PE dumps, type lists, PDB source list, plugin strings
