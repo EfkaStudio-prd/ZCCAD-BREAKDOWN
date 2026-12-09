@@ -71,6 +71,15 @@ console.log("== DXF sign.dxf ==");
   ok(near(bb.maxY - bb.minY, 199.01, 1.5), "height matches header EXTMAX (" + (bb.maxY - bb.minY).toFixed(2) + ")");
 }
 
+console.log("== DXF bulge probe ==");
+{
+  const p = path.join(__dirname, "../../samples/golden-capture/probes/bulge_probe.dxf");
+  const res = DXF.parseDXF(fs.readFileSync(p, "utf8"));
+  const bb = G.bboxOfPolys(res.polys);
+  ok(res.polys.length === 1 && near(bb.maxX - bb.minX, 100, 0.5) && near(bb.maxY - bb.minY, 60, 0.5),
+    "rounded rect bulge arcs inside bbox 100x60 (got " + (bb.maxX - bb.minX).toFixed(1) + "x" + (bb.maxY - bb.minY).toFixed(1) + ")");
+}
+
 console.log("== gcode engine: T frame (25mm/3-wall) vs T.gcode ==");
 {
   const T = [{ outer: [[365.7373, 274.0309], [434.2626, 274.0309], [434.2626, 463.6718], [487.5332, 463.6718], [487.5332, 525.9689], [312.4667, 525.9689], [312.4667, 463.6718], [365.7373, 463.6718]], holes: [] }];

@@ -93,7 +93,8 @@
     var h = r - Math.abs(sagitta);
     var ux = -dy / chord, uy = dx / chord; // left normal
     var sgn = bulge > 0 ? 1 : -1;
-    var cx = mx - sgn * ux * h, cy = my - sgn * uy * h;
+    // DXF: positive bulge = CCW arc, centre on the LEFT of travel direction
+    var cx = mx + sgn * ux * h, cy = my + sgn * uy * h;
     var a0 = Math.atan2(p1[1] - cy, p1[0] - cx);
     var sweep = theta;
     for (var i = 1; i <= steps; i++) {
@@ -189,20 +190,22 @@
     }
     if (t === "LWPOLYLINE") {
       var closedL = (groupNum(ent, "70", 0) & 1) === 1;
-      var verts = [], bulges = [];
+      var verts = []; // {p:[x,y], bulge} — bulge group 42 belongs to the
+      // preceding vertex and is often omitted when 0 by writers, so it
+      // must be attached per-vertex, not collected in a parallel array.
       var curX = null;
       ent.groups.forEach(function (g) {
         if (g.code === "10") { curX = num(g.value); }
-        else if (g.code === "20" && curX !== null) { verts.push([curX, num(g.value)]); curX = null; }
-        else if (g.code === "42") { bulges.push(num(g.value)); }
+        else if (g.code === "20" && curX !== null) { verts.push({ p: [curX, num(g.value)], bulge: 0 }); curX = null; }
+        else if (g.code === "42" && verts.length) { verts[verts.length - 1].bulge = num(g.value); }
       });
       var pts = [];
       var n = verts.length;
       var segCount = closedL ? n : n - 1;
       for (var i2 = 0; i2 < segCount; i2++) {
-        var p1 = verts[i2], p2 = verts[(i2 + 1) % n];
+        var p1 = verts[i2].p, p2 = verts[(i2 + 1) % n].p;
         if (!pts.length) pts.push(p1.slice());
-        var bg = bulges[i2] || 0;
+        var bg = verts[i2].bulge || 0;
         if (Math.abs(bg) > 1e-12) bulgeArcPoints(p1, p2, bg, pts);
         else pts.push(p2.slice());
       }

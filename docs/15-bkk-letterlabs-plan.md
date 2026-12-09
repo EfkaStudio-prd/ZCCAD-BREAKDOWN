@@ -145,12 +145,23 @@ sekarang ada di zip pemilik.
 - **Kompleksitas UI** → mode simple default ala Orca; parameter
   expert bertab, bukan dibuang.
 
-## 7. Keputusan yang perlu dari pemilik sebelum build
+## 7. Keputusan dari pemilik (2026-12-09) + kit sesi dongle
 
-1. **Cakupan lisensi produk**: internal bengkel saja, atau
-   mungkin dibuka/dijual? (Rekomendasi: tetap stack permisif
-   MIT/Apache/Boost apa pun jawabannya — bebas dari dua-duanya.)
-2. **Jadwal sesi dongle Fase 0**: satu sesi ±1 jam mengerjakan
-   E1–E13 + M1/M2 sesuai checklist di §4.
-3. **Chat AI**: cukup parser aturan offline, atau sekalian
-   siapkan API key LLM (OpenAI-compatible) untuk Fase 2?
+1. **Cakupan**: internal bengkel **dan** dijual (developer:
+   pemilik + Muse). → Stack permisif MIT/Apache/Boost saja
+   tetap berlaku (tidak ada komponen AGPL/GPL di bundle),
+   sesuai §2 apa adanya.
+2. **Dongle SuperDog sudah tercolok** dan LitCAD bisa dibuka
+   kapan saja — sesi Fase 0 bisa dimulai segera. Kit-nya sudah
+   disiapkan: `samples/golden-capture/probes/*.dxf` (10 file uji
+   digenerate `tools/make_golden_probes.py`) +
+   `samples/golden-capture/00_CHECKLIST.md` (klik-per-klik
+   E1–E13 + M1/M2, protokol trio file DXF+INI+G-code).
+   Catatan kontrol: lingkungan kerja Muse tidak punya
+   computer-use untuk mengendalikan PC/IDA pemilik dari jauh;
+   sesi dijalankan pemilik mengikuti checklist, hasil dianalisis
+   per eksperimen di sesi chat yang sama. IDA Free tidak
+   dibutuhkan: kode managed sudah terdecompile penuh (docs/01),
+   sisa native hanyalah loader Virbox yang tidak disentuh.
+3. **Chat AI**: parser aturan offline dulu (Fase 2), LLM
+   opsional menyusul bila pemilik menyiapkan API key.
