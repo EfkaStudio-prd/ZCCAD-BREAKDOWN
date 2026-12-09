@@ -205,3 +205,60 @@ Temuan alur wajib yang sebelumnya tidak diketahui:
   Corel SPLINE+HATCH terbukti) atau spline valid dari struktur
   CHEST; LWPOLYLINE/POLYLINE belum terbukti bisa dihitung
   (belum terisolasi dari seleksi — uji ulang dengan seleksi).
+
+### Lanjutan sesi (E8–E13, masih 2026-12-09)
+
+- **Delete kanvas tidak bisa diandalkan** (tombol Delete tidak
+  menghapus bentuk terpilih di sesi ini) — strategi per eksperimen:
+  **restart aplikasi** (`launch.ps1`, cwd folder S528) untuk kanvas
+  bersih. Parameter bertahan antar-restart lewat `GcodePara.ini`.
+- **E8 multi & print order** (`multi_spline.dxf`): default
+  urutan layer-1 = belah-ketupat → T → rect (urutan shapes
+  terbalik dari file). Mode **Print Order** (toolbar) menomori
+  bentuk 0/1/2 sesuai urutan klik per bentuk; setelah mode
+  dimatikan + seleksi ulang, urutan cetak mengikuti nomor itu
+  (rect → T → belah-ketupat pada E8b). Trio: `E8a_multi_default`,
+  `E8b_multi_order`.
+- **E9 connect letter**: tab Connect Letter punya checkbox
+  **effective**, type (lingkaran terpilih / segitiga / lingkaran
+  kosong / belah-ketupat), width 10, height 10, bottom width 5,
+  support offset 2.5, sort row 0 (INI `[connectWord] bUsed`).
+  Pada probe dua kotak gap 12 mm (`connect_spline`) **dan** gap
+  8 mm (`connect8_spline`), effective ON vs OFF menghasilkan
+  geometri ekstrusi **identik** (raster 0,5 mm sama persis,
+  total E sama), hanya segmentasi path menjadi jauh lebih rapat
+  (G1 ±2,18×) dan titik awal tiap lapis berpindah ke bentuk
+  kedua. Tidak ada pilar penghubung yang tercetak pada default
+  ini — semantik connect selain itu belum terisolasi.
+  Trio: `E9a_connect_off`/`E9_connect`, `E9c_connect8_off/on`.
+- **E10 letter type** (`t_letter_spline`): dropdown hanya tiga
+  opsi — **line** (`iSideLineSel=0`), **incline** (=1),
+  **curve** (=2). Memilih **incline** mengisi otomatis
+  oblique width 5, panel height 2, bottom height 10 (thumbnail
+  profil miring); memilih **line** me-reset ketiganya ke 0;
+  **curve** tidak mengisi apa pun (field tetap). E10_line
+  (7.780 m) dan E10_incline (8.010 m) berhasil; **curve dengan
+  oblique5/panel2/bottom10 membuat kalkulasi tidak selesai**
+  (>10 menit, temp.gcode 0 byte, retry get path juga mati;
+  dialog "calculate route is not finished." muncul bila
+  file output diklik saat kalkulasi berjalan) — bukti INI di
+  `E10_curve_attempt.ini` (`iSideLineSel=2`).
+- **E12 ekstrem** (`rect_spline`): `E12a_layer02` (layer 0.2),
+  `E12b_bead08` (wall 0.8 + line count 2 + line offset 0.7),
+  `E12c_layer05` (layer 0.5) — ketiganya valid.
+- **E13 glue compensation**: field-nya ada di panel
+  **mechanical parameter** dalam dialog file output (tombol
+  cyan “mathine parameter”): `E# near shortage`, `E# far
+  shortage`, `E# boundary` untuk E1/E2/E3 (default 0.1/0.1/30).
+  Tombol **save/read parameter** membuka dialog file `.ini`
+  parameter (judul Tionghoa), terpisah dari `GcodePara.ini` —
+  tetapi edit field bersifat live: pada get path berikutnya
+  INI `[gluePara]` tertulis `dbCompensateNear[i]`,
+  `dbCompensateFar[i]`, `dbCompensateDis[i]`.
+  Semantik (decompile `OutKF.cs:2802,3052,3190,3415` + diff
+  golden E13a/E13b): di awal tiap loop diekstrusi, E maju
+  sebesar `Near[tool] + Far[tool] × floor(jarakTravelKeStart /
+  Dis[tool])` — pada rect tunggal jarak antar-start ≈ 0
+  sehingga delta bersih = ΔNear (+0.2/loop saat 0.1→0.3),
+  XY dan panjang ekstrusi tidak berubah.
+  Trio: `E13a_base`, `E13_gluecomp`.
