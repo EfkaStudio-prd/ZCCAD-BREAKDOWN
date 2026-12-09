@@ -138,6 +138,14 @@
           show();
           scheduleRebuild();
         });
+        number.addEventListener("input", function () {
+          var v = parseFloat(number.value);
+          if (isNaN(v)) return;
+          v = Math.max(d.min, Math.min(d.max, v));
+          setPath(state.P, d.p, v * scale);
+          range.value = v;
+          scheduleRebuild();
+        });
         show();
         boundInputs.push({ p: d.p, range: range, number: number, def: d, scale: scale, show: show });
         sec.appendChild(row);
@@ -543,6 +551,72 @@
     updateStats(polys, est);
     applyClip();
     simpleBound.forEach(function (s) { s.show(); });
+    postToBridge();
+  }
+
+  /* ---------- ZCCAD bridge sync (live dari GcodePara.ini) ---------- */
+  var sync = { on: false, timer: null, lastMtime: 0, applying: false, writeTimer: null, write: false, connected: false };
+  var BRIDGE = "http://127.0.0.1:8766/api/params";
+  function setSyncStatus(kind, msg) {
+    var st = document.getElementById("sync-status");
+    var tx = document.getElementById("sync-text");
+    if (!st || !tx) return;
+    st.className = kind === "live" ? "live" : (kind === "error" ? "error" : "");
+    tx.textContent = msg;
+  }
+  function applyRemoteParams(sections) {
+    sync.applying = true;
+    state.P = GC.paramsFromINI(sections);
+    refreshControls();
+    rebuild(true);
+    sync.applying = false;
+  }
+  function postToBridge() {
+    if (!sync.on || !sync.write || sync.applying) return;
+    if (sync.writeTimer) clearTimeout(sync.writeTimer);
+    sync.writeTimer = setTimeout(function () {
+      fetch(BRIDGE, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sections: GC.sectionsFromParams(state.P, sourceLabel() + ".dxf") })
+      }).then(function (r) { return r.json(); }).then(function (data) {
+        if (data && data.mtime) sync.lastMtime = data.mtime; // jangan pantulkan tulisan sendiri
+      }).catch(function () { setSyncStatus("error", "bridge mati — jalankan bridge/start-bridge.bat"); });
+    }, 600);
+  }
+  function pollBridge() {
+    if (!sync.on) return;
+    fetch(BRIDGE, { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(function (data) {
+        sync.connected = true;
+        if (data.mtime && data.mtime !== sync.lastMtime) {
+          sync.lastMtime = data.mtime;
+          applyRemoteParams(data.sections);
+        }
+        var t = new Date(data.mtime * 1000);
+        var hh = ("0" + t.getHours()).slice(-2), mm = ("0" + t.getMinutes()).slice(-2), ss = ("0" + t.getSeconds()).slice(-2);
+        setSyncStatus("live", "LIVE ZCCAD · INI " + hh + ":" + mm + ":" + ss);
+      })
+      .catch(function () {
+        sync.connected = false;
+        setSyncStatus("error", "bridge mati — jalankan bridge/start-bridge.bat");
+      });
+  }
+  function setSyncOn(on) {
+    sync.on = on;
+    var btn = document.getElementById("btn-sync");
+    if (btn) btn.classList.toggle("active", on);
+    if (on) {
+      sync.lastMtime = 0; // paksa aplikasi pertama
+      pollBridge();
+      sync.timer = setInterval(pollBridge, 800);
+      setSyncStatus("error", "menghubungkan ke bridge…");
+    } else {
+      if (sync.timer) clearInterval(sync.timer);
+      sync.timer = null;
+      setSyncStatus("", "sync mati");
+    }
   }
 
   /* ---------- exports ---------- */
@@ -624,6 +698,11 @@
       });
     });
     document.getElementById("chk-layerlines").addEventListener("change", function () { scheduleRebuild(); });
+    document.getElementById("btn-sync").addEventListener("click", function () { setSyncOn(!sync.on); });
+    document.getElementById("chk-syncwrite").addEventListener("change", function (ev) {
+      sync.write = ev.target.checked;
+      if (sync.write) postToBridge();
+    });
     // presets
     document.querySelectorAll("#preset-chips .chip").forEach(function (chip) {
       chip.addEventListener("click", function () {
@@ -651,6 +730,7 @@
       a.click();
     });
     rebuild(false);
+    if (new URLSearchParams(window.location.search).get("sync") === "1") setSyncOn(true);
     (function animate() {
       requestAnimationFrame(animate);
       controls.update();

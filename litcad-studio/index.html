@@ -20,6 +20,9 @@
       <button data-preset="frame25" class="chip active">Preset 25 mm · 3 dinding</button>
       <button data-preset="fix15" class="chip">Preset 15 mm · 1 dinding</button>
     </div>
+    <button id="btn-sync" class="btn" title="Ikuti GcodePara.ini ZCCAD secara live (jalankan bridge/start-bridge.bat dulu)">Sync ZCCAD</button>
+    <span id="sync-status"><span class="dot"></span><span id="sync-text">sync mati</span></span>
+    <label class="tgl syncwrite" title="Slider Studio menulis balik ke GcodePara.ini ZCCAD"><input type="checkbox" id="chk-syncwrite"> Tulis balik ke INI</label>
     <button id="btn-gcode" class="btn primary">Export G-code</button>
     <button id="btn-ini" class="btn">Simpan INI LitCAD</button>
     <button id="btn-png" class="btn ghost">Screenshot 3D</button>

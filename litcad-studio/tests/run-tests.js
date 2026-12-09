@@ -128,5 +128,25 @@ console.log("== INI export ==");
   }
 }
 
+console.log("== INI round-trip & paramsFromINI (bridge sync) ==");
+{
+  const P0 = GC.cloneParams(GC.PRESETS.frame25);
+  const ini = GC.emitINI(P0, "SIGN.dxf");
+  const sections = {}; let cur = null;
+  ini.split("\r\n").forEach(l => {
+    const m = l.match(/^\[(.+)\]$/);
+    if (m) { cur = m[1]; sections[cur] = {}; }
+    else if (cur && l.includes("=")) { const i = l.indexOf("="); sections[cur][l.slice(0, i)] = l.slice(i + 1); }
+  });
+  const P2 = GC.paramsFromINI(sections);
+  ok(P2.height === 25 && P2.passes === 3 && P2.travel === 18000 && P2.temp === 220, "round-trip frame25 core values");
+  ok(P2.footstep.posLow === 8 && P2.footstep.posHigh === 22 && P2.footstep.extension === 2.4, "round-trip footstep");
+  ok(P2.curl.width === 3 && P2.preside.offset === 15 && P2.preside.count === 2, "round-trip preside/curl");
+  const sections2 = GC.sectionsFromParams(P2, "SIGN.dxf");
+  ok(sections2.letterShell.iThichnessCount === "3" && sections2.printf3D_base.iSpeedWork === "3000", "sectionsFromParams shape");
+  const P3 = GC.paramsFromINI({ letterShell: { dbHeightShell: "15", iThichnessCount: "1", dbThicknessOrigin: "1.2" } });
+  ok(P3.height === 15 && P3.passes === 1 && P3.travel === 18000, "partial INI keeps defaults elsewhere");
+}
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

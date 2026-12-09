@@ -43,6 +43,30 @@ Statistik di bawah viewport: jumlah lapis, panjang filamen (m & gram),
 estimasi waktu (tanpa percepatan), dan dimensi huruf. Peringatan
 kuning muncul bila frame preside/anti-curl keluar bed 800×800.
 
+## Sync langsung dari ZCCAD (live preview dari setting aslinya)
+
+ZCCAD asli tidak diubah sama sekali (binary-nya terproteksi
+Virbox + dongle). Sebagai gantinya ada **bridge** kecil yang membaca
+`GcodePara.ini` milik ZCCAD secara live:
+
+1. Double-click **`bridge/start-bridge.bat`** (jendela hitam tetap
+   terbuka selama bridge jalan; isinya `bridge/watch_ini.py`,
+   murni Python standard library).
+2. Buka Studio ini lalu klik **Sync ZCCAD** (badge hijau
+   “LIVE ZCCAD · INI hh:mm:ss” = tersambung).
+3. Ubah angka di **ZCCAD**, lalu klik **get path** atau **Save** di
+   ZCCAD — di situlah ZCCAD menyimpan parameternya ke
+   `GcodePara.ini` (folder `S528`). Dalam ±1 detik slider Studio
+   mengikuti dan **preview 3D berubah sendiri** (`preview-sync.png`).
+4. Opsional centang **Tulis balik ke INI**: slider Studio menulis
+   balik ke `GcodePara.ini` ZCCAD (backup `.bridge-backup` dibuat
+   otomatis; matikan centang ini bila hanya mau membaca).
+
+Shortcut: buka Studio dengan `?sync=1` di belakang URL untuk
+langsung sync. Tanpa bridge, tombol Sync hanya menampilkan status
+“bridge mati” dan Studio tetap bisa dipakai normal (export G-code
+langsung dari slider).
+
 ## Slider ↔ parameter LitCAD (ringkasan)
 
 | Slider UI | INI LitCAD | Preset 25 mm | Preset 15 mm |
@@ -85,7 +109,7 @@ persis format LitCAD.
 - `js/gcode.js` — mesin toolpath + emitter G-code + INI. Dipakai juga
   untuk statistik live (estimasi perimetrik).
 - `js/app.js` — UI + Three.js preview. `js/fonts.js` — font base64.
-- Test tanpa browser: `node tests/run-tests.js` (41 assertion:
+- Test tanpa browser: `node tests/run-tests.js` (46 assertion:
   geometri, font, DXF sign.dxf, G-code vs T.gcode, INI).
 
 Lisensi library pihak ketiga: `vendor/NOTICE-vendor.txt`.

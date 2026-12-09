@@ -30,7 +30,8 @@ goes directly to the machine in LitCAD dialect).
 | `js/gcode.js` | Clean-room engine: `layerZs`, `isLipLayer`, `passCenters`, `buildLoops`, LitCAD-dialect emitter, perimeter-based live `estimate()`, INI emitter. Dual browser/Node |
 | `js/fonts.js` | 4 OFL display fonts embedded base64 (sources in `fonts/`) so `file://` works |
 | `vendor/` | three r128 + OrbitControls, ClipperLib 6.4.2, opentype.js 1.3.4 (`NOTICE-vendor.txt`) |
-| `tests/run-tests.js` | 41 Node assertions (see §4) |
+| `tests/run-tests.js` | 46 Node assertions (see §4) |
+| `bridge/watch_ini.py` (+ `start-bridge.bat`) | ZCCAD INI live-sync bridge: serves `GcodePara.ini` as JSON on 127.0.0.1:8766 (GET), accepts partial section updates (POST, latin-1 byte-preserving, `.bridge-backup` before first write). Studio polls it when **Sync ZCCAD** is on (§7) |
 
 Preview geometry is slab-based: height is split at footstep
 boundaries (and subdivided when side slope > 0); each slab extrudes
@@ -67,7 +68,8 @@ Statistics come from `gcode.js` perimeters (pass offsets cached at
 
 ## 4. Verification
 
-`node tests/run-tests.js` — **41 passed, 0 failed**:
+`node tests/run-tests.js` — **46 passed, 0 failed** (incl. INI
+round-trip `emitINI → paramsFromINI` and partial-INI defaults):
 
 - Offset direction with holes (outer shrinks, hole grows).
 - All 4 bundled fonts: "Ag" → counters preserved (Archivo Black
@@ -122,3 +124,39 @@ with cavity, preside loops, stats 84 layers · 116.1 m · 346 g ·
 - Physical first-print validation of Studio-generated G-code
   (T-test equivalence is static; run one 15 mm job and compare
   against `Advertisingfix.gcode` behaviour on the machine).
+
+## 7. Live sync from the original ZCCAD (bridge)
+
+The owner asked for preview *inside* the original software
+("modifikasi langsung dari softwarenya"). The protected binary
+(Virbox Protector 3 + SuperDog dongle, `docs/05`) cannot be safely
+UI-patched — editing it risks breaking licence/protection checks.
+Instead Studio mirrors ZCCAD's own parameter file live:
+
+- Decompiled evidence: `OutKF.writeGcodePara()` writes
+  `Application.StartupPath + "\GcodePara.ini"` (the vendor `S528`
+  folder); it is called from the get-path thread
+  (`thread_pro_func`: `TextComponentGet()` → `writeGcodePara()` →
+  compute) and from Save/parameter-apply handlers. So a value
+  typed in ZCCAD reaches disk when the user clicks **get path**
+  or **Save** there.
+- `bridge/watch_ini.py` (stdlib only) serves that file:
+  `GET /api/params` → `{mtime, sections}` (CORS `*`),
+  `POST /api/params {sections}` merges partial updates
+  byte-preserving (latin-1; `.bridge-backup` once per file).
+- Studio **Sync ZCCAD** (or `?sync=1`) polls every 800 ms,
+  applies `paramsFromINI` (both compensate spellings handled,
+  clamped), refreshes all sliders and rebuilds the preview with
+  camera kept; header shows `LIVE ZCCAD · INI hh:mm:ss`.
+  Optional **Tulis balik ke INI** posts `sectionsFromParams`
+  (debounced) back; own-write echoes are suppressed via mtime.
+- Verified: bridge curl test on a *copy* of the vendor INI
+  (GET 25/3/18000 → POST `dbHeightShell=33` → file + GET updated,
+  vendor original untouched), and a headless-Chrome screenshot
+  (`litcad-studio/preview-sync.png`) with sync applied from an INI
+  edited to height 40 / 1 pass — badge LIVE, sliders at 40/1,
+  preview rebuilt (134 layers, 600×161×40 mm).
+
+Workflow that results: edit numbers in ZCCAD as before → click
+get path → watch the Studio preview change. Studio sliders can
+also drive ZCCAD's INI when write-back is enabled.

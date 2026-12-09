@@ -43,6 +43,20 @@ header {
 .btn:hover { border-color: var(--accent); }
 .btn.primary { background: var(--accent-2); border-color: var(--accent-2); color: #1c1005; font-weight: 700; }
 .btn.ghost { background: transparent; }
+#btn-sync.active { background: var(--accent); border-color: var(--accent); color: #08131a; font-weight: 700; }
+#sync-status {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted);
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px;
+  max-width: 340px;
+}
+#sync-status .dot {
+  width: 9px; height: 9px; border-radius: 50%; background: #5b6b7a; flex: none;
+}
+#sync-status.live .dot { background: #2ee6a8; animation: pulse 1.1s ease-in-out infinite; }
+#sync-status.live { color: #bff5df; border-color: #1f6b52; }
+#sync-status.error .dot { background: #ff8c42; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+.tgl.syncwrite { margin: 0; font-size: 12.5px; color: var(--muted); }
 main { flex: 1; display: flex; min-height: 0; }
 #panel {
   width: 372px; min-width: 372px; overflow-y: auto; padding: 12px;

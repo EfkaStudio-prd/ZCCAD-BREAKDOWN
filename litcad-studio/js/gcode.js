@@ -358,14 +358,18 @@
     return 2 * Math.max(0, area) / Math.max(0.1, P.bottomFill.distance);
   }
 
-  /* LitCAD-compatible INI (GcodePara.ini shape) with current parameters. */
-  function emitINI(P, srcName) {
+  /* Sections object for the LitCAD INI (single source for emitINI and
+     the ZCCAD bridge write-back).  Values are strings, insertion order
+     preserved. */
+  function sectionsFromParams(P, srcName) {
+    var S = {};
+    function sec(s) { S[s] = {}; }
+    function kv(k, v) { S[cur][k] = String(v); }
+    var cur = null;
+    function SEC(s) { sec(s); cur = s; }
     function b(v) { return v ? "True" : "False"; }
     function n(v) { return String(Math.round(v * 1000) / 1000); }
-    var L = [];
-    function sec(s) { L.push("[" + s + "]"); }
-    function kv(k, v) { L.push(k + "=" + v); }
-    sec("letterShell");
+    SEC("letterShell");
     kv("iSideLineSel", 0);
     kv("bPrintDir", b(P.reverse));
     kv("dbHeightShell", n(P.height));
@@ -384,14 +388,14 @@
     kv("dbThichnessHeight", 0);
     kv("dbThichnessOffset", n(P.passOffset));
     kv("sCurFileName", srcName || "");
-    sec("colorControl");
+    SEC("colorControl");
     kv("iLayerNum", 1); kv("dbLayerOffset", 0);
     kv("dbLayerHeight[0]", n(P.height));
     for (var i = 1; i < 7; i++) kv("dbLayerHeight[" + i + "]", i === 1 ? 10 : i === 2 || i === 3 ? 5 : 8);
     for (var j = 0; j < 7; j++) kv("iLayerGlueNo[" + j + "]", 3);
     kv("bNozzleUsed", "False"); kv("dbNozzleOffset", 1); kv("iNozzleCount", 1);
     kv("iSpeed", 2400); kv("dbGlueWidth", n(P.bead));
-    sec("footStep");
+    SEC("footStep");
     var fs = P.footstep;
     kv("bUsed[0]", b(fs.on)); kv("bUsed[1]", b(fs.on));
     for (var q = 2; q < 7; q++) kv("bUsed[" + q + "]", "False");
@@ -403,38 +407,38 @@
     kv("iSpeed", Math.round(fs.feed));
     kv("dbGlueOffsetXY", 0.6); kv("dbGlueWidth", n(P.bead));
     kv("dbGlueThickness", n(fs.thickness));
-    sec("preventCurl");
+    SEC("preventCurl");
     kv("dbCurlWidth", n(P.curl.on ? P.curl.width : 0));
     kv("dbCurlPressureWidth", 0.2); kv("dbCurlGlueWidth", n(P.bead));
     kv("iSpeed", 1260); kv("dbCurlHeight", n(P.layerH));
     kv("bCurlUsedOut", b(P.curl.on)); kv("bCurlUsedIn", "False");
     kv("dbCurlLong", 8); kv("dbCurlGap", 3);
-    sec("surroundSide");
+    SEC("surroundSide");
     kv("bUsedFlat", "False"); kv("bUsedSharp", "False"); kv("bOutside", "False");
     kv("dbHeight1", 0.9); kv("dbHeight2", 3); kv("dbWidth", 3);
     kv("dbWtop", 2); kv("dbWbottom", 2); kv("iSpeed", 2400);
     kv("dbOffsetFlat", 0.8); kv("dbOffsetSharp", 0.4); kv("dbGlueWidth", n(P.bead));
     kv("bUsedBoard", "False"); kv("dbBoardPosX", 300); kv("dbBoardPosY", 300); kv("dbBoardHeight", 5);
-    sec("bottomFill");
+    SEC("bottomFill");
     kv("bUsed", b(P.bottomFill.on)); kv("bBottUsed", b(P.bottomFill.on)); kv("bGridUsed", "False");
     kv("dbHeight", n(P.bottomFill.height)); kv("dbDistance", n(P.bottomFill.distance));
     kv("iType", 1); kv("dbGlueWidth", n(P.bead)); kv("iSpeed", Math.round(P.bottomFill.feed));
     kv("iExtruder", 0); kv("dbInWidth", 0.8);
     kv("dbHeight2", 1.5); kv("dbDistance2", 8); kv("iType2", 1);
     kv("dbGlueWidth2", n(P.bead)); kv("iSpeed2", 3000); kv("iExtruder2", 0); kv("dbInWidth2", 0.8);
-    sec("panelFill");
+    SEC("panelFill");
     kv("bUsedFlower", "False"); kv("bUsedFill", "False"); kv("bLineSide", "True");
     kv("dbHeight", 0.2); kv("dbWidth", n(P.bead)); kv("dbThickBot", 0.6);
     kv("iSpeed", 2400); kv("dbGlueWidth", n(P.bead)); kv("iExtruder", 0);
-    sec("baseplateGet");
+    SEC("baseplateGet");
     kv("bUsed[0]", "False"); kv("bOutside[0]", "False"); kv("dbAlignment[0]", 0);
     kv("strCurPathBasplate[0]", "D:\\baseplate.dxf");
     kv("bUsed[1]", "False"); kv("bOutside[1]", "False"); kv("dbAlignment[1]", 0);
     kv("strCurPathBasplate[1]", "D:\\panel.dxf");
-    sec("connectWord");
+    SEC("connectWord");
     kv("bUsed", "False"); kv("bType", "False"); kv("dbWidth", 10); kv("dbHeight", 10);
     kv("dbHeightLow", 5); kv("dbOffsetSupport", 2.5); kv("dbRow", 0);
-    sec("printf3D_base");
+    SEC("printf3D_base");
     kv("strCurFilePath", "");
     kv("iSpeedWork", Math.round(P.work)); kv("iSpeedZ", 1200);
     kv("iSpeedGlueAhead", 3600); kv("iSpeedGlueBack", 3600);
@@ -445,7 +449,7 @@
     kv("iT0", Math.round(P.temp)); kv("iT1", Math.round(P.temp));
     kv("bHeadTear", "False"); kv("bNonPullback", "False"); kv("dbDisEarlyOff", 0);
     kv("iMachineSel", 1);
-    sec("gluePara");
+    SEC("gluePara");
     kv("dbStuffWidth", n(P.filamentD)); kv("dbDisGlueBack", 3);
     for (var t = 0; t < 3; t++) {
       kv("dbCompensateNear[" + t + "]", 0.1);
@@ -454,7 +458,76 @@
     }
     kv("iSpeedColorSwitch", 1200); kv("iSpeedColorBack", 1200);
     kv("dbDisColorBack", n(P.retract)); kv("dbCompensateColor", 5); kv("dbPointGap", 0);
+    return S;
+  }
+
+  /* LitCAD-compatible INI (GcodePara.ini shape) with current parameters. */
+  function emitINI(P, srcName) {
+    var S = sectionsFromParams(P, srcName);
+    var L = [];
+    Object.keys(S).forEach(function (s) {
+      L.push("[" + s + "]");
+      Object.keys(S[s]).forEach(function (k) { L.push(k + "=" + S[s][k]); });
+    });
     return L.join("\r\n") + "\r\n";
+  }
+
+  /* Inverse of sectionsFromParams: build P from parsed INI sections
+     (missing keys keep defaults; values clamped to sane ranges). */
+  function paramsFromINI(sections) {
+    var P = defaultParams();
+    function get(sec, key) {
+      var o = sections && sections[sec];
+      if (!o) return undefined;
+      if (o[key] !== undefined) return o[key];
+      var lk = key.toLowerCase();
+      for (var k in o) if (k.toLowerCase() === lk) return o[k];
+      return undefined;
+    }
+    function num(sec, key, fallback) {
+      var v = get(sec, key);
+      var x = v === undefined ? NaN : parseFloat(v);
+      return isNaN(x) ? fallback : x;
+    }
+    function bool(sec, key, fallback) {
+      var v = get(sec, key);
+      if (v === undefined) return fallback;
+      return /true/i.test(String(v));
+    }
+    function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+    P.reverse = bool("letterShell", "bPrintDir", P.reverse);
+    P.height = clamp(num("letterShell", "dbHeightShell", P.height), 1, 200);
+    P.slope = clamp(num("letterShell", "dbWidthSide", P.slope), 0, 20);
+    P.layerH = clamp(num("letterShell", "dbHeightLayer", P.layerH), 0.05, 2);
+    P.preside.count = clamp(Math.round(num("letterShell", "iNumPreSide", P.preside.count)), 0, 10);
+    P.preside.on = P.preside.count > 0;
+    P.preside.offset = clamp(num("letterShell", "dbOffsetPreSide", P.preside.offset), 0, 100);
+    P.bead = clamp(num("letterShell", "dbThicknessOrigin", P.bead), 0.1, 5);
+    var compRaw = get("letterShell", "dbThicknessCompensate");
+    if (compRaw === undefined) compRaw = get("letterShell", "dbThichnessCompensate");
+    var comp = compRaw === undefined ? NaN : parseFloat(compRaw);
+    P.compensate = clamp(isNaN(comp) ? P.compensate : comp, -5, 5);
+    P.passes = clamp(Math.round(num("letterShell", "iThichnessCount", P.passes)), 1, 20);
+    P.passOffset = clamp(num("letterShell", "dbThichnessOffset", P.passOffset), 0.05, 5);
+    P.footstep.on = bool("footStep", "bUsed[0]", P.footstep.on);
+    P.footstep.posLow = clamp(num("footStep", "dbPos[0]", P.footstep.posLow), 0, 500);
+    P.footstep.posHigh = clamp(num("footStep", "dbPos[1]", P.footstep.posHigh), 0, 500);
+    P.footstep.thickness = clamp(num("footStep", "dbGlueThickness", P.footstep.thickness), 0.05, 10);
+    P.footstep.extension = clamp(num("footStep", "dbWidth[0]", P.footstep.extension), 0, 20);
+    P.footstep.feed = clamp(num("footStep", "iSpeed", P.footstep.feed), 60, 12000);
+    P.curl.on = bool("preventCurl", "bCurlUsedOut", P.curl.on);
+    P.curl.width = clamp(num("preventCurl", "dbCurlWidth", P.curl.width), 0, 30);
+    P.bottomFill.on = bool("bottomFill", "bUsed", P.bottomFill.on);
+    P.bottomFill.distance = clamp(num("bottomFill", "dbDistance", P.bottomFill.distance), 0.5, 100);
+    P.bottomFill.height = clamp(num("bottomFill", "dbHeight", P.bottomFill.height), 0.05, 20);
+    P.bottomFill.feed = clamp(num("bottomFill", "iSpeed", P.bottomFill.feed), 60, 12000);
+    P.work = clamp(num("printf3D_base", "iSpeedWork", P.work), 60, 12000);
+    P.first = clamp(num("printf3D_base", "iSpeedFirstLayer", P.first), 60, 12000);
+    P.travel = clamp(num("printf3D_base", "iSpeedIdle", P.travel), 60, 30000);
+    P.temp = clamp(Math.round(num("printf3D_base", "iT0", P.temp)), 0, 350);
+    P.retract = clamp(num("gluePara", "dbDisColorBack", P.retract), 0, 300);
+    P.filamentD = clamp(num("gluePara", "dbStuffWidth", P.filamentD), 0.5, 4);
+    return P;
   }
 
   var api = {
@@ -462,7 +535,8 @@
     defaultParams: defaultParams, PRESETS: PRESETS, cloneParams: cloneParams,
     ePerMm: ePerMm, layerZs: layerZs, isLipLayer: isLipLayer,
     passCenters: passCenters, buildLoops: buildLoops, fillGridLoops: fillGridLoops,
-    emitGcode: emitGcode, estimate: estimate, emitINI: emitINI
+    emitGcode: emitGcode, estimate: estimate, emitINI: emitINI,
+    sectionsFromParams: sectionsFromParams, paramsFromINI: paramsFromINI
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.LitGcode = api;
