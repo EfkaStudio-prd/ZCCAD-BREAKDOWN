@@ -339,5 +339,14 @@ console.log("== INI parity vs golden E13a template ==");
   ok(!mismatch, mismatch ? "INI parity: " + mismatch : "INI sections identical to golden E13a (except strCurFilePath)");
 }
 
+console.log("== slope reverse mirror (updateCoor decompile) ==");
+{
+  const P = GC.cloneParams(GC.PRESETS.fix15);
+  P.slope = 2; P.panelH = 3; P.bottomH = 1; P.reverse = true;
+  ok(near(GC.slopeOffset(P, 0.3), 0, 0.001) && near(GC.slopeOffset(P, 15), 2, 0.001) &&
+     near(GC.slopeOffset(P, 9), 2 * (9 - 3) / 11, 0.001),
+    "reverse slope mirrors: 0 at bottom, full at top band");
+}
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

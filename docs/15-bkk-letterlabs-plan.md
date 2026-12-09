@@ -294,3 +294,26 @@ Temuan alur wajib yang sebelumnya tidak diketahui:
   pada CHEST (5 SPLINE + 5 HATCH dirantai jadi satu ring;
   presenter LitCAD memisahkan kontur bersarang). Perbaikan
   nesting DXF = pekerjaan terpisah.
+- **E10 curve terpecahkan penyebabnya**: mode curve
+  (`iSideLineSel=2`, `getSpecialShape` di OutKF.cs) memuat file
+  profil **`special_shape\<sCurFileName>`** dari folder aplikasi
+  — nama mengikuti nama file DXF terakhir di presenter
+  (di sesi ini `CHEST.dxf` yang basi). Tanpa file itu muncul
+  dialog “…\special_shape\<nama> is not exist.” dan kalkulasi
+  berhenti (temp.gcode 0 byte) — itulah “hang” curve sebelumnya,
+  bukan bug hitung. Folder `special_shape/` berisi 15 profil
+  preset `异形边1..15.dxf` (SPLINE 32 titik kontrol) + JPG
+  pratinjau. Semantik: profil di-resample per lapis
+  (`get_data_bezier_line`: sumbu-Y profil diskalakan ke
+  `dbHeightShell`, X profil = offset sisi per lapis;
+  `updateCoor` mengambilnya untuk `iSideLineSel==2`, grup
+  terbalik `[2]` untuk reverse). Golden curve penuh belum
+  tertangkap (seleksi hilang → body kosong 583 byte pada satu
+  percobaan; percobaan lain kalah rebutan fokus jendela saat
+  PC dipakai aktif). Cara manual: salin satu preset profil ke
+  `special_shape\<nama DXF hurufmu>.dxf` lalu get path — salinan
+  preset-1 ada di `probes/curve_profile_preset1.dxf`, bukti INI
+  `out/E10_curve_attempt2.ini`. Engine BKK nanti perlu input
+  profil curve setara (fitur fase UI); untuk sekarang
+  `slopeOffset` menangani reverse-mirror dari `updateCoor`
+  (top/low ditukar) — dites.

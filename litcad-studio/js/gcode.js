@@ -206,7 +206,14 @@
     var top = Math.max(0, P.panelH || 0);
     var bot = Math.max(0, Math.min(P.bottomH || 0, H));
     var taperH = Math.max(0.0001, H - top - bot);
-    var t = (H - top - z) / taperH;
+    var t;
+    if (P.reverse && P.sideType !== 2) {
+      // updateCoor reverse branch swaps dbHeightTop/dbHeightLow: the
+      // profile mirrors vertically (zero at bottom, full in top band).
+      t = (z - top) / taperH;
+    } else {
+      t = (H - top - z) / taperH;
+    }
     if (t < 0) t = 0;
     if (t > 1) t = 1;
     return s * t;
