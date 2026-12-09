@@ -231,5 +231,30 @@ console.log("== slope formula (E1 golden capture) ==");
   ok(near(GC.slopeOffset(Pb, 1), 2, 0.001) && near(GC.slopeOffset(Pb, 9), 1, 0.001), "bottom band holds full oblique");
 }
 
+console.log("== surround side + hatch + reverse (E2/E3/E6 golden semantics) ==");
+{
+  const box = G.rectPoly(340, 370, 460, 430);
+  const P = GC.cloneParams(GC.PRESETS.fix15);
+  P.surround.flat = true; P.surround.sharp = true;
+  const cnt = (li, f) => GC.surroundLoops(box, P, Math.round((li + 1) * 0.3 * 1000) / 1000, li)
+    .filter(l => l.feature === f).length;
+  ok(cnt(0, "surroundFlat") === 2 && cnt(3, "surroundFlat") === 2 && cnt(4, "surroundFlat") === 0,
+    "surround flat: 2 loops on layers Z0.3-Z1.2 only");
+  ok(cnt(1, "surroundSharp") === 0 && cnt(2, "surroundSharp") === 1 &&
+     cnt(10, "surroundSharp") === 1 && cnt(11, "surroundSharp") === 0,
+    "surround sharp: 1 loop on layers Z0.9-Z3.3 only");
+  const fl = GC.surroundLoops(box, P, 0.3, 0).filter(l => l.feature === "surroundFlat");
+  ok(fl.length === 2 && near(Math.min(...fl[0].pts.map(p => p[0])), 340.8, 0.01) &&
+     near(Math.min(...fl[1].pts.map(p => p[0])), 341.6, 0.01),
+    "surround flat offsets -0.8/-1.6 inward from contour");
+  ok(GC.fillHatchLoops(box, P, 0.3, 1260, { angle: 45, distance: 10 }).length > 0,
+    "floor hatch (45deg) produces lines");
+  const P2 = GC.cloneParams(GC.PRESETS.frame25);
+  const offs = PP => GC.passCenters(0.9, PP, 2, 84).filter(c => c.feature === "wall").map(c => c.offset);
+  ok(JSON.stringify(offs(P2)) === JSON.stringify([0, -0.9, -1.8]), "normal passes out->in");
+  P2.reverse = true;
+  ok(JSON.stringify(offs(P2)) === JSON.stringify([-1.8, -0.9, 0]), "reverse passes in->out, same offset set");
+}
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

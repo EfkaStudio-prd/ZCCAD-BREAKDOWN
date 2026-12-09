@@ -29,10 +29,19 @@
     return {
       height: 25, layerH: 0.3, bead: 1.2, passes: 3, passOffset: 0.9,
       compensate: 0, slope: 0, panelH: 0, bottomH: 0, reverse: false,
+      sideType: 0,
       preside: { on: true, offset: 15, count: 2 },
       curl: { on: true, width: 3 },
       footstep: { on: true, posLow: 8, posHigh: 22, thickness: 0.9, extension: 2.4, feed: 1800 },
-      bottomFill: { on: false, distance: 8, height: 1.2, feed: 1260 },
+      bottomFill: { on: false, bottUsed: false, gridUsed: false, distance: 8, height: 1.2,
+        feed: 1260, sideOffset: 0.8, angle: 45, bottDistance: 10, bottAngle: 45,
+        height2: 1.5, distance2: 8, feed2: 3000 },
+      panelFill: { on: false },
+      surround: { flat: false, sharp: false, outside: false, height1: 0.9, height2: 3,
+        width: 3, speed: 2400, offsetFlat: 0.8, offsetSharp: 0.4 },
+      colorZones: null, colorCompensate: 5,
+      glueComp: { near: [0.1, 0.1, 0.1], far: [0.1, 0.1, 0.1], dis: [30, 30, 30] },
+      connect: { on: false },
       temp: 220, work: 3000, first: 1260, travel: 18000,
       retract: 85, filamentD: 1.75,
       style: {
@@ -203,17 +212,19 @@
     return s * t;
   }
 
-  /* Wall-pass centreline offsets (mm from contour; +outward, -inward). */
+  /* Wall-pass centreline offsets (mm from contour; +outward, -inward).
+     Reverse print (bPrintDir, golden E6): same offset set, printed
+     innermost-first — LitCAD flips print order, not the geometry. */
   function passCenters(z, P, layerIndex, layerCount) {
     var base = (P.compensate || 0) + slopeOffset(P, z);
-    var dir = P.reverse ? 1 : -1;
     var feed = layerIndex === 0 ? P.first : P.work;
     var out = [];
     var span = (P.passes - 1) * P.passOffset;
     var k;
     for (k = 0; k < P.passes; k++) {
-      out.push({ offset: base + dir * k * P.passOffset, feed: feed, feature: "wall" });
+      out.push({ offset: base - k * P.passOffset, feed: feed, feature: "wall" });
     }
+    if (P.reverse) out.reverse();
     if (isLipLayer(z, P)) {
       out = out.concat(lipPasses(base, span, P.footstep.extension, P.bead, P.footstep.feed, "lip"));
     }
@@ -239,7 +250,7 @@
 
   function cavityPolys(polys, P, z) {
     var span = (P.passes - 1) * P.passOffset;
-    var inset = (P.reverse ? P.bead / 2 : span + P.bead / 2);
+    var inset = span + P.bead / 2;
     return G.offsetPolys(polys, -inset + (P.compensate || 0) + slopeOffset(P, z));
   }
 
@@ -362,6 +373,90 @@
       spans.forEach(function (sp) { loops.push({ feature: feature, z: z, feed: feed, pts: sp }); });
     });
     return loops;
+  }
+
+  /* Single-direction hatch at angleDeg (LitCAD floor fill: TC1/TC2
+     alternate direction per layer; spacing from Serial.ini TCBJDisDB). */
+  function fillHatchLoops(polys, P, z, feed, opts) {
+    opts = opts || {};
+    var distance = opts.distance || 10;
+    var feature = opts.feature || "bottfill";
+    var ang = (opts.angle || 45) * Math.PI / 180;
+    var cavity = cavityPolys(polys, P, z);
+    var bb = G.bboxOfPolys(cavity);
+    if (!isFinite(bb.minX)) return [];
+    var cx = (bb.minX + bb.maxX) / 2, cy = (bb.minY + bb.maxY) / 2;
+    var cos = Math.cos(-ang), sin = Math.sin(-ang);
+    function rot(p) {
+      var dx = p[0] - cx, dy = p[1] - cy;
+      return [cx + dx * cos - dy * sin, cy + dx * sin + dy * cos];
+    }
+    var cosB = Math.cos(ang), sinB = Math.sin(ang);
+    function unrot(p) {
+      var dx = p[0] - cx, dy = p[1] - cy;
+      return [cx + dx * cosB - dy * sinB, cy + dx * sinB + dy * cosB];
+    }
+    var rotCavity = cavity.map(function (poly) {
+      var o = { outer: poly.outer.map(rot), holes: poly.holes.map(function (h) { return h.map(rot); }) };
+      return o;
+    });
+    var rbb = G.bboxOfPolys(rotCavity);
+    var loops = [];
+    for (var c = Math.ceil(rbb.minY / distance) * distance; c <= rbb.maxY + 1e-9; c += distance) {
+      var xs = [];
+      rotCavity.forEach(function (poly) {
+        [poly.outer].concat(poly.holes).forEach(function (ring) {
+          for (var i = 0; i < ring.length; i++) {
+            var p = ring[i], q = ring[(i + 1) % ring.length];
+            if ((p[1] <= c && q[1] > c) || (q[1] <= c && p[1] > c)) {
+              var t = (c - p[1]) / (q[1] - p[1]);
+              xs.push(p[0] + (q[0] - p[0]) * t);
+            }
+          }
+        });
+      });
+      xs.sort(function (a, b) { return a - b; });
+      for (var s = 0; s + 1 < xs.length; s += 2) {
+        if (xs[s + 1] - xs[s] <= 0.01) continue;
+        loops.push({
+          feature: feature, z: z, feed: feed,
+          pts: [unrot([xs[s], c]), unrot([xs[s + 1], c])], layerEnd: false
+        });
+      }
+    }
+    return loops;
+  }
+
+  /* Surround side band loops (golden E2 flat / E3 sharp; decompile
+     surroundSideProcess_flat/_sharp in OutKF.cs).  Offsets are from
+     the contour base (compensate+slope), inward unless outside. */
+  function surroundLoops(polys, P, z, li) {
+    var S = P.surround;
+    if (!S) return [];
+    var out = [];
+    var base = (P.compensate || 0) + slopeOffset(P, z);
+    var h = P.layerH;
+    var sgn = S.outside ? 1 : -1;
+    if (S.flat && S.height1 >= h && li * h <= S.height1 + 1e-9) {
+      var cnt = Math.floor((S.width - P.bead) / S.offsetFlat);
+      var feedF = li === 0 ? P.first : S.speed;
+      for (var i = 1; i <= cnt; i++) {
+        ringsOf(G.offsetPolys(polys, base + sgn * i * S.offsetFlat)).forEach(function (ring) {
+          out.push({ feature: "surroundFlat", z: z, feed: feedF, pts: ring, layerEnd: false });
+        });
+      }
+    }
+    if (S.sharp && S.width >= h && li >= 2) {
+      var num = S.height2 / h + 1;
+      if (li * h < num * h - 1e-9) {
+        var step = S.width / num;
+        var extra = sgn * (step * Math.max(0, li - 1) + S.offsetSharp);
+        ringsOf(G.offsetPolys(polys, base + extra)).forEach(function (ring) {
+          out.push({ feature: "surroundSharp", z: z, feed: S.speed, pts: ring, layerEnd: false });
+        });
+      }
+    }
+    return out;
   }
 
   /* Build ordered loops: {feature, z, feed, pts} pts[0] ~ start point. */
@@ -824,6 +919,7 @@
     sectionsFromParams: sectionsFromParams, paramsFromINI: paramsFromINI,
     STYLES: STYLES, styleById: styleById, applyStyle: applyStyle, applyPreset: applyPreset,
     ribRects: ribRects, ledDepths: ledDepths, cavityPolys: cavityPolys, slopeOffset: slopeOffset,
+    fillHatchLoops: fillHatchLoops, surroundLoops: surroundLoops,
     cutoutHoles: cutoutHoles, isTopLipLayer: isTopLipLayer
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
