@@ -165,3 +165,43 @@ sekarang ada di zip pemilik.
    sisa native hanyalah loader Virbox yang tidak disentuh.
 3. **Chat AI**: parser aturan offline dulu (Fase 2), LLM
    opsional menyusul bila pemilik menyiapkan API key.
+
+## 8. Hasil sesi Fase 0 (parsial, 2026-12-09 — otomasi UI)
+
+Sesi dijalankan lewat PowerShell UI Automation dari shell Muse
+(scripts di `litcad-studio/bridge/automation/`): screenshot,
+klik kontrol berdasar nama+rect UIA, ketik via clipboard.
+Temuan alur wajib yang sebelumnya tidak diketahui:
+
+- **Import ≠ siap hitung.** Page vectors hanya dibangun dari
+  bentuk yang **terseleksi** saat get path (presenter `_1717`:
+  gate `selections.Count > 0`). Tanpa seleksi, kalkulasi kosong
+  (header+footer 468 byte) untuk DXF apa pun — termasuk CHEST
+  yang sama. Ritual terkunci: Import → **drag-select semua
+  bentuk** → (atur nilai) → get path.
+- `temp.gcode` ditulis ke `Environment.CurrentDirectory` proses;
+  launch dari folder S528 agar selalu di sana
+  (`killstart.ps1` sudah memakai `-WorkingDirectory` S528).
+- Dialog **file output** asli: field file name + tombol save-as +
+  OK? (menyalin temp ke path tujuan dan menutup). Kotak abu di
+  panel utama bukan field tujuan.
+- **E1 bevel (CHEST, oblique=2)**: kontur melebar keluar
+  +2,0 mm/sisi di dasar, menyusut linear ke kontur asli di puncak
+  (lebar bawah +4,00 mm, atas +0,16 mm pada Z15.3).
+  **Panel height=3**: taper selesai di `H−panelH`; di atasnya
+  tegak persis kontur asli. Rumus terkunci di
+  `GC.slopeOffset` (dengan `bottomH`=dbHeightLow untuk band
+  lurus di dasar, analog).
+- **E2 surround flat** (height1=0.9): +2 loop per lapis pada
+  4 lapis bawah (Z0.3–1.2).
+- **E3 surround sharp** (height=3): +1 loop mulai Z0.9,
+  menurun mengikuti taper sampai ~Z3.6.
+- Trio file tersimpan: `samples/golden-capture/out/E0_*`,
+  `E1a_*`, `E1b_*`, `E2_*`, `E3_*` (+INI pasangannya).
+- Catatan probe: SPLINE buatan ezdxf dengan knots tidak konsisten
+  membuat presenter LitCAD menggambar garis diagonal raksasa +
+  exception "Index was out of range" (Continue aman, tanpa
+  kerusakan permanen). Probe berikutnya memakai CHEST (format
+  Corel SPLINE+HATCH terbukti) atau spline valid dari struktur
+  CHEST; LWPOLYLINE/POLYLINE belum terbukti bisa dihitung
+  (belum terisolasi dari seleksi — uji ulang dengan seleksi).

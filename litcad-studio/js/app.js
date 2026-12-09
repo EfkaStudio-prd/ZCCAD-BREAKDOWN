@@ -27,7 +27,9 @@
         { p: "passes", label: "Jumlah dinding", ini: "iThichnessCount", unit: "pass", min: 1, max: 5, step: 1, fmt: 0 },
         { p: "passOffset", label: "Jarak antar dinding", ini: "dbThichnessOffset", unit: "mm", min: 0.3, max: 1.5, step: 0.05, fmt: 2 },
         { p: "compensate", label: "Kompensasi dinding", ini: "dbThicknessCompensate", unit: "mm", min: -0.5, max: 0.5, step: 0.05, fmt: 2 },
-        { p: "slope", label: "Kemiringan sisi (oblique)", ini: "dbWidthSide", unit: "mm", min: 0, max: 4, step: 0.1, fmt: 1 }
+        { p: "slope", label: "Kemiringan sisi (oblique)", ini: "dbWidthSide", unit: "mm", min: 0, max: 4, step: 0.1, fmt: 1 },
+        { p: "panelH", label: "Panel atas lurus", ini: "dbHeightTop", unit: "mm", min: 0, max: 20, step: 0.5, fmt: 1 },
+        { p: "bottomH", label: "Dasar lurus", ini: "dbHeightLow", unit: "mm", min: 0, max: 20, step: 0.5, fmt: 1 }
       ],
       toggles: [
         { p: "reverse", label: "Cetak terbalik (reverse print)", ini: "bPrintDir" }
@@ -447,7 +449,7 @@
       var za = slab[0], zb = slab[1], zm = (za + zb) / 2;
       var layerAtMid = Math.min(zs.length, Math.max(1, Math.round(zm / P.layerH)));
       var isLip = GC.isLipLayer(layerAtMid * P.layerH, P);
-      var lean = (P.compensate || 0) - (P.slope || 0) * (zm / P.height);
+      var lean = (P.compensate || 0) + GC.slopeOffset(P, zm);
       var outerOff, innerOff;
       if (!P.reverse) {
         outerOff = lean + P.bead / 2;
@@ -522,7 +524,7 @@
         st.cutout && st.cutout.on ? GC.cutoutHoles(polys, P) : null);
     }
     if (st.face === "acrylic") {
-      var leanTop = (P.compensate || 0) - (P.slope || 0);
+      var leanTop = (P.compensate || 0) + GC.slopeOffset(P, P.height);
       var faceOff = leanTop + (P.reverse ? span + P.bead / 2 : P.bead / 2);
       if (st.frameLip) faceOff -= P.bead * 0.6;
       var matFace = new THREE.MeshStandardMaterial({ color: 0x3a7bff, roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.55, depthWrite: false, clippingPlanes: [clipPlane] });
@@ -536,7 +538,7 @@
       letterMats.push(matLed);
       var zc = st.led === "neon" ? P.height - 2 : P.height * 0.55;
       ledDepthsP.forEach(function (depth) {
-        var baseL = (P.compensate || 0) - (P.slope || 0) * (zc / P.height);
+        var baseL = (P.compensate || 0) + GC.slopeOffset(P, zc);
         var innerEdgeL = baseL + (P.reverse ? -P.bead / 2 : -(span + P.bead / 2));
         var ribOut = G.offsetPolys(polys, innerEdgeL);
         var ribIn = G.offsetPolys(polys, innerEdgeL - depth - P.bead);

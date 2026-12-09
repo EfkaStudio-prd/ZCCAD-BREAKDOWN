@@ -284,7 +284,13 @@
     var open = [];
     pieces.forEach(function (pc) {
       if (pc.closed && pc.pts.length >= 3) loops.push(pc.pts.slice());
-      else if (pc.pts.length >= 2) open.push(pc);
+      else if (pc.pts.length >= 2) {
+        // geometrically closed single chain (e.g. clamped spline whose
+        // last control point duplicates the first) closes itself
+        var a = pc.pts[0], b = pc.pts[pc.pts.length - 1];
+        if (Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol && pc.pts.length >= 3) loops.push(pc.pts.slice());
+        else open.push(pc);
+      }
     });
     function dist(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
     var changed = true, guard = 0;

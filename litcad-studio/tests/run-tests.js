@@ -222,5 +222,14 @@ console.log("== letter styles ==");
   ok(Pback.height === 25 && Pback.passes === 3 && Pback.style.ribs === 2, "preset25 + dual-support preserved");
 }
 
+console.log("== slope formula (E1 golden capture) ==");
+{
+  const P = GC.cloneParams(GC.PRESETS.fix15); P.slope = 2; P.panelH = 3; P.bottomH = 0;
+  ok(near(GC.slopeOffset(P, 0.3), 1.95, 0.01), "offset at z0.3 = " + GC.slopeOffset(P, 0.3).toFixed(2) + " (~oblique)");
+  ok(near(GC.slopeOffset(P, 12), 0, 0.001) && near(GC.slopeOffset(P, 15), 0, 0.001), "offset zero above H-panelH");
+  const Pb = GC.cloneParams(GC.PRESETS.fix15); Pb.slope = 2; Pb.bottomH = 3;
+  ok(near(GC.slopeOffset(Pb, 1), 2, 0.001) && near(GC.slopeOffset(Pb, 9), 1, 0.001), "bottom band holds full oblique");
+}
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

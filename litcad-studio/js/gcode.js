@@ -28,7 +28,7 @@
   function defaultParams() {
     return {
       height: 25, layerH: 0.3, bead: 1.2, passes: 3, passOffset: 0.9,
-      compensate: 0, slope: 0, reverse: false,
+      compensate: 0, slope: 0, panelH: 0, bottomH: 0, reverse: false,
       preside: { on: true, offset: 15, count: 2 },
       curl: { on: true, width: 3 },
       footstep: { on: true, posLow: 8, posHigh: 22, thickness: 0.9, extension: 2.4, feed: 1800 },
@@ -183,9 +183,29 @@
     return layerIndex >= layerCount - n;
   }
 
+  /* Oblique (dbWidthSide) outward offset at height z — golden-capture
+     E1 (2026-12-09): LitCAD expands the contour by the full oblique
+     width at the bottom, tapering linearly to zero at
+     z = height - panelH (dbHeightTop), held constant below bottomH
+     (dbHeightLow).  Measured on CHEST: oblique=2 -> width +4.00mm at
+     z=0.6 shrinking to +0.16mm at z=15.3; with panelH=3 the top band
+     is exactly the unexpanded contour. */
+  function slopeOffset(P, z) {
+    var s = P.slope || 0;
+    if (!s) return 0;
+    var H = P.height || 0;
+    var top = Math.max(0, P.panelH || 0);
+    var bot = Math.max(0, Math.min(P.bottomH || 0, H));
+    var taperH = Math.max(0.0001, H - top - bot);
+    var t = (H - top - z) / taperH;
+    if (t < 0) t = 0;
+    if (t > 1) t = 1;
+    return s * t;
+  }
+
   /* Wall-pass centreline offsets (mm from contour; +outward, -inward). */
   function passCenters(z, P, layerIndex, layerCount) {
-    var base = (P.compensate || 0) - (P.slope || 0) * (P.height ? z / P.height : 0);
+    var base = (P.compensate || 0) + slopeOffset(P, z);
     var dir = P.reverse ? 1 : -1;
     var feed = layerIndex === 0 ? P.first : P.work;
     var out = [];
@@ -220,7 +240,7 @@
   function cavityPolys(polys, P, z) {
     var span = (P.passes - 1) * P.passOffset;
     var inset = (P.reverse ? P.bead / 2 : span + P.bead / 2);
-    return G.offsetPolys(polys, -inset + (P.compensate || 0) - (P.slope || 0) * (P.height ? z / P.height : 0));
+    return G.offsetPolys(polys, -inset + (P.compensate || 0) + slopeOffset(P, z));
   }
 
   /* Cutout hole centres on a grid over the placed bbox. */
@@ -375,7 +395,7 @@
     zs.forEach(function (z, li) {
       var layerLoops = [];
       var wfeed = li === 0 ? P.first : P.work;
-      var base = (P.compensate || 0) - (P.slope || 0) * (P.height ? z / P.height : 0);
+      var base = (P.compensate || 0) + slopeOffset(P, z);
       if (li < floorLayers) {
         layerLoops = layerLoops.concat(fillGridLoops(polys, P, z, wfeed, { distance: P.bead * 0.9, feature: "floor" }));
       }
@@ -587,7 +607,7 @@
     zs.forEach(function (z, li) {
       passCenters(z, P, li, zs.length).forEach(function (pc) { add(perAt(pc.offset), pc.feed); });
       var wfeed = li === 0 ? P.first : P.work;
-      var baseE = (P.compensate || 0) - (P.slope || 0) * (P.height ? z / P.height : 0);
+      var baseE = (P.compensate || 0) + slopeOffset(P, z);
       if (li < floorLayersE) add(fillApprox(polys, P, z, P.bead * 0.9), wfeed);
       if (P.bottomFill && P.bottomFill.on && z <= P.bottomFill.height + 1e-9) {
         add(fillApprox(polys, P, z, P.bottomFill.distance), P.bottomFill.feed);
@@ -637,7 +657,7 @@
     kv("bPrintDir", b(P.reverse));
     kv("dbHeightShell", n(P.height));
     kv("dbWidthSide", n(P.slope || 0));
-    kv("dbHeightTop", 0); kv("dbHeightLow", 0);
+    kv("dbHeightTop", n(P.panelH || 0)); kv("dbHeightLow", n(P.bottomH || 0));
     kv("dbHeightLayer", n(P.layerH));
     kv("dbOffsetPreSide", n(P.preside.on ? P.preside.offset : 0));
     kv("iNumPreSide", P.preside.on ? P.preside.count : 0);
@@ -761,6 +781,8 @@
     P.reverse = bool("letterShell", "bPrintDir", P.reverse);
     P.height = clamp(num("letterShell", "dbHeightShell", P.height), 1, 200);
     P.slope = clamp(num("letterShell", "dbWidthSide", P.slope), 0, 20);
+    P.panelH = clamp(num("letterShell", "dbHeightTop", P.panelH || 0), 0, 200);
+    P.bottomH = clamp(num("letterShell", "dbHeightLow", P.bottomH || 0), 0, 200);
     P.layerH = clamp(num("letterShell", "dbHeightLayer", P.layerH), 0.05, 2);
     P.preside.count = clamp(Math.round(num("letterShell", "iNumPreSide", P.preside.count)), 0, 10);
     P.preside.on = P.preside.count > 0;
@@ -801,7 +823,7 @@
     emitGcode: emitGcode, estimate: estimate, emitINI: emitINI,
     sectionsFromParams: sectionsFromParams, paramsFromINI: paramsFromINI,
     STYLES: STYLES, styleById: styleById, applyStyle: applyStyle, applyPreset: applyPreset,
-    ribRects: ribRects, ledDepths: ledDepths, cavityPolys: cavityPolys,
+    ribRects: ribRects, ledDepths: ledDepths, cavityPolys: cavityPolys, slopeOffset: slopeOffset,
     cutoutHoles: cutoutHoles, isTopLipLayer: isTopLipLayer
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
