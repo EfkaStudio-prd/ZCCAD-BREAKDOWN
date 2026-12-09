@@ -494,8 +494,16 @@
       if (li < floorLayers) {
         layerLoops = layerLoops.concat(fillGridLoops(polys, P, z, wfeed, { distance: P.bead * 0.9, feature: "floor" }));
       }
-      if (P.bottomFill && P.bottomFill.on && z <= P.bottomFill.height + 1e-9) {
-        layerLoops = layerLoops.concat(fillGridLoops(polys, P, z, P.bottomFill.feed));
+      var bf = P.bottomFill || {};
+      var bfeed = li === 0 ? P.first : (bf.feed || P.first);
+      if (bf.gridUsed && z <= bf.height + 1e-9) {
+        layerLoops = layerLoops.concat(fillGridLoops(polys, P, z, bfeed,
+          { distance: bf.distance2 || 8, feature: "grid" }));
+      }
+      if ((bf.bottUsed || (bf.on && !bf.gridUsed)) && z <= bf.height + 1e-9) {
+        var bang = (bf.bottAngle != null ? bf.bottAngle : 45) + (li % 2 ? 90 : 0);
+        layerLoops = layerLoops.concat(fillHatchLoops(polys, P, z, bfeed,
+          { angle: bang, distance: bf.bottDistance || 10, feature: "bottfill" }));
       }
       passCenters(z, P, li, layerCount).forEach(function (pc) {
         var offPolys = G.offsetPolys(polys, pc.offset);
@@ -503,9 +511,10 @@
           layerLoops.push({ feature: pc.feature, z: z, feed: pc.feed, pts: ring, layerEnd: false });
         });
       });
+      layerLoops = layerLoops.concat(surroundLoops(polys, P, z, li));
       if (st.retro && li < flangeLayers) {
         [0.5, 1.5].forEach(function (k) {
-          var off = base + (P.reverse ? -1 : 1) * P.bead * k;
+          var off = base + P.bead * k;
           ringsOf(G.offsetPolys(polys, off)).forEach(function (ring) {
             layerLoops.push({ feature: "flange", z: z, feed: wfeed, pts: ring, layerEnd: false });
           });
@@ -516,7 +525,7 @@
         layerLoops.push({ feature: "rib", z: z, feed: wfeed, pts: ring, layerEnd: false });
       });
       ledDepths(P).forEach(function (depth) {
-        var innerEdge = base + (P.reverse ? -P.bead / 2 : -(span + P.bead / 2));
+        var innerEdge = base - (span + P.bead / 2);
         ringsOf(G.offsetPolys(polys, innerEdge - depth)).forEach(function (ring) {
           layerLoops.push({ feature: "led", z: z, feed: wfeed, pts: ring, layerEnd: false });
         });
@@ -540,6 +549,23 @@
   function fmtCoord(n) { return String(Math.round(n * 10000) / 10000); }
   function fmtE(n) { return String(Number(n.toPrecision(15))); }
   function fmtFeed(n) { return String(Math.round(n)); }
+
+  /* Colour zones (golden E7): cumulative heights + glue numbers.
+     Reverse print swaps the zone arrays (sortPrint3D in OutKF.cs). */
+  function effectiveZones(P) {
+    var zs = (P.colorZones || []).filter(function (z) { return z && z.h > 0; });
+    if (!zs.length) return null;
+    var list = zs.map(function (z) { return { h: z.h, glue: z.glue || 3 }; });
+    if (P.reverse) list.reverse();
+    var cum = 0;
+    list.forEach(function (z) { cum += z.h; z.cum = cum; });
+    return list;
+  }
+
+  function zoneIdxForZ(zones, z) {
+    for (var i = 0; i < zones.length; i++) if (z <= zones[i].cum + 1e-9) return i;
+    return zones.length - 1;
+  }
 
   function emitGcode(polys, P) {
     var loops = buildLoops(polys, P);
@@ -600,10 +626,51 @@
 
     var firstLoop = true;
     var lastStart = null;
+    var zones = effectiveZones(P);
+    var curGlue = 3, curZoneIdx = 0;
+    var presideOn = !!(P.preside && P.preside.on && P.preside.count > 0);
+    var firstMainSeen = false;
+    var prevStart = null;
     loops.forEach(function (loop) {
       var ring = G.cleanRing(loop.pts);
       if (ring.length < 2) return;
       var x0 = ring[0][0], y0 = ring[0][1];
+      if (zones) {
+        var zi = zoneIdxForZ(zones, loop.z);
+        if (zi > curZoneIdx) {
+          var wantGlue = zones[zi].glue;
+          if (wantGlue !== curGlue) {
+            L(";extruder switch");
+            L("G92 E0");
+            L("G91");
+            L("G1 F1200 E-" + fmtE(P.retract));
+            L("M104 S" + P.temp + " T0");
+            L("T" + (wantGlue - 1));
+            L("G92 E0");
+            L("G90");
+            curE = P.retract;
+            L("G1 F" + fmtFeed(P.work) + " E" + fmtE(curE));
+            curE += (P.colorCompensate != null ? P.colorCompensate : 5);
+            L("G1 F" + fmtFeed(P.work) + " E" + fmtE(curE));
+            curGlue = wantGlue;
+          }
+          curZoneIdx = zi;
+        }
+      }
+      if (loop.feature !== "preside" && P.glueComp) {
+        var gc = P.glueComp;
+        var ti = Math.min(2, Math.max(0, curGlue - 1));
+        var td = prevStart ? Math.hypot(x0 - prevStart[0], y0 - prevStart[1]) : 0;
+        var doPrime = false;
+        if (!firstMainSeen) { firstMainSeen = true; doPrime = presideOn; }
+        else doPrime = true;
+        if (doPrime) {
+          var extraE = (gc.near[ti] || 0) +
+            (gc.far[ti] || 0) * Math.floor(td / (gc.dis[ti] || 30));
+          curE += extraE; stats.filamentMm += extraE;
+        }
+      }
+      prevStart = [x0, y0];
       L(";start printf");
       if (firstLoop) {
         L("G0 F" + fmtFeed(P.travel / 2) + " X" + fmtCoord(x0 - 3) + " Y" + fmtCoord(y0 - 3));
@@ -704,16 +771,24 @@
       var wfeed = li === 0 ? P.first : P.work;
       var baseE = (P.compensate || 0) + slopeOffset(P, z);
       if (li < floorLayersE) add(fillApprox(polys, P, z, P.bead * 0.9), wfeed);
-      if (P.bottomFill && P.bottomFill.on && z <= P.bottomFill.height + 1e-9) {
-        add(fillApprox(polys, P, z, P.bottomFill.distance), P.bottomFill.feed);
+      var bfE = P.bottomFill || {};
+      var bfeedE = li === 0 ? P.first : (bfE.feed || P.first);
+      if (bfE.gridUsed && z <= bfE.height + 1e-9) {
+        add(fillApprox(polys, P, z, bfE.distance2 || 8), bfeedE);
       }
+      if ((bfE.bottUsed || (bfE.on && !bfE.gridUsed)) && z <= bfE.height + 1e-9) {
+        add(fillApprox(polys, P, z, bfE.bottDistance || 10) / 2, bfeedE);
+      }
+      surroundLoops(polys, P, z, li).forEach(function (lp) {
+        add(G.polysPerimeter([{ outer: lp.pts, holes: [] }]), lp.feed);
+      });
       if (ribPerim) add(ribPerim, wfeed);
       ledDepths(P).forEach(function (depth) {
-        var innerEdge = baseE + (P.reverse ? -P.bead / 2 : -(span + P.bead / 2));
+        var innerEdge = baseE - (span + P.bead / 2);
         add(perAt(innerEdge - depth), wfeed);
       });
       if (stE.retro && li < flangeLayersE) {
-        [0.5, 1.5].forEach(function (k) { add(perAt(baseE + (P.reverse ? -1 : 1) * P.bead * k), wfeed); });
+        [0.5, 1.5].forEach(function (k) { add(perAt(baseE + P.bead * k), wfeed); });
       }
       if (capLayersE > 0 && li >= zs.length - capLayersE) add(fillApprox(polys, P, z, P.bead * 0.9), wfeed);
     });
@@ -747,8 +822,12 @@
     function SEC(s) { sec(s); cur = s; }
     function b(v) { return v ? "True" : "False"; }
     function n(v) { return String(Math.round(v * 1000) / 1000); }
+    var bf = P.bottomFill || {};
+    var bottOn = !!(bf.bottUsed || bf.on);
+    var zones = (P.colorZones || []).filter(function (z) { return z && z.h > 0; });
+    var sur = P.surround || {};
     SEC("letterShell");
-    kv("iSideLineSel", 0);
+    kv("iSideLineSel", P.sideType || 0);
     kv("bPrintDir", b(P.reverse));
     kv("dbHeightShell", n(P.height));
     kv("dbWidthSide", n(P.slope || 0));
@@ -760,82 +839,130 @@
     kv("dbThicknessOrigin", n(P.bead));
     kv("iThichnessType", 0);
     kv("dbThichnessCompensate", n(P.compensate || 0));
-    kv("dbThicknessCompensate", n(P.compensate || 0));
     kv("iThichnessCount", P.passes);
     kv("dbHeightPin", 0); kv("dbWidthSidePin", 0);
     kv("dbThichnessHeight", 0);
     kv("dbThichnessOffset", n(P.passOffset));
+    kv("dbThicknessCompensate", n(P.compensate || 0));
     kv("sCurFileName", srcName || "");
     SEC("colorControl");
-    kv("iLayerNum", 1); kv("dbLayerOffset", 0);
-    kv("dbLayerHeight[0]", n(P.height));
-    for (var i = 1; i < 7; i++) kv("dbLayerHeight[" + i + "]", i === 1 ? 10 : i === 2 || i === 3 ? 5 : 8);
-    for (var j = 0; j < 7; j++) kv("iLayerGlueNo[" + j + "]", 3);
+    kv("iLayerNum", zones.length || 1); kv("dbLayerOffset", 0);
+    var zHeights = zones.length ? zones.map(function (z) { return z.h; }) : [P.height];
+    var zTail = [10, 5, 5, 8, 8, 8];
+    for (var i = 0; i < 7; i++) {
+      kv("dbLayerHeight[" + i + "]", n(i < zHeights.length ? zHeights[i] : zTail[i - 1]));
+    }
+    for (var j = 0; j < 7; j++) {
+      kv("iLayerGlueNo[" + j + "]", (zones.length && j < zones.length && zones[j].glue) || 3);
+    }
     kv("bNozzleUsed", "False"); kv("dbNozzleOffset", 1); kv("iNozzleCount", 1);
     kv("iSpeed", 2400); kv("dbGlueWidth", n(P.bead));
     SEC("footStep");
     var fs = P.footstep;
-    kv("bUsed[0]", b(fs.on)); kv("bUsed[1]", b(fs.on));
-    for (var q = 2; q < 7; q++) kv("bUsed[" + q + "]", "False");
-    kv("dbPos[0]", n(fs.posLow)); kv("dbPos[1]", n(fs.posHigh));
-    for (var r = 2; r < 7; r++) kv("dbPos[" + r + "]", r === 2 ? 22 : 55);
-    for (var s2 = 0; s2 < 7; s2++) kv("dbHeight[" + s2 + "]", 0);
-    kv("dbWidth[0]", n(fs.extension)); kv("dbWidth[1]", n(fs.extension)); kv("dbWidth[2]", n(fs.extension));
-    for (var s3 = 3; s3 < 7; s3++) kv("dbWidth[" + s3 + "]", 1.2);
+    kv("bUsed[0]", b(fs.on)); kv("bUsed[1]", b(fs.on)); kv("bUsed[2]", "False");
+    kv("dbPos[0]", n(fs.posLow)); kv("dbPos[1]", n(fs.posHigh)); kv("dbPos[2]", 22);
+    kv("dbHeight[0]", 0); kv("dbHeight[1]", 0); kv("dbHeight[2]", 0);
+    kv("dbWtop[0]", 3); kv("dbWtop[1]", 2.4); kv("dbWtop[2]", 2.4);
+    kv("dbWbottom[0]", 0); kv("dbWbottom[1]", 0); kv("dbWbottom[2]", 0);
     kv("iSpeed", Math.round(fs.feed));
     kv("dbGlueOffsetXY", 0.6); kv("dbGlueWidth", n(P.bead));
+    kv("dbWidth[0]", n(fs.extension)); kv("dbWidth[1]", n(fs.extension)); kv("dbWidth[2]", n(fs.extension));
     kv("dbGlueThickness", n(fs.thickness));
+    for (var q = 3; q < 7; q++) kv("bUsed[" + q + "]", "False");
+    for (var r = 3; r < 7; r++) kv("dbPos[" + r + "]", 55);
+    for (var s2 = 3; s2 < 7; s2++) kv("dbHeight[" + s2 + "]", 0);
+    for (var s3 = 3; s3 < 7; s3++) kv("dbWidth[" + s3 + "]", 1.2);
     SEC("preventCurl");
-    kv("dbCurlWidth", n(P.curl.on ? P.curl.width : 0));
-    kv("dbCurlPressureWidth", 0.2); kv("dbCurlGlueWidth", n(P.bead));
-    kv("iSpeed", 1260); kv("dbCurlHeight", n(P.layerH));
+    kv("dbCurlBaseOffset", n(P.curl.width)); kv("dbCurlPressureWidth", 0.2);
+    kv("dbCurlGlueWidth", n(P.bead)); kv("iCurlSpeed", 2400);
+    kv("dbCurlHeight", n(P.layerH));
+    kv("bGridUsed", "False"); kv("dbGridDisX", 20); kv("dbGridDisY", 20);
+    kv("dbGridWidth", n(P.bead)); kv("dbGridAngle", 45); kv("bGridAllConnect", "False");
+    kv("bVcurlUsedOut", "False"); kv("bVcurlUsedIn", "False");
+    kv("dbVcurlDis", 8); kv("dbVcurlGap", 3);
+    kv("bMiniUsed", "False"); kv("dbMiniWidthMin", 0); kv("dbMiniDis", 0); kv("dbMiniThickness", 0);
+    kv("dbCurlWidth", n(P.curl.width));
     kv("bCurlUsedOut", b(P.curl.on)); kv("bCurlUsedIn", "False");
     kv("dbCurlLong", 8); kv("dbCurlGap", 3);
+    kv("iSpeed", 1260);
     SEC("surroundSide");
-    kv("bUsedFlat", "False"); kv("bUsedSharp", "False"); kv("bOutside", "False");
-    kv("dbHeight1", 0.9); kv("dbHeight2", 3); kv("dbWidth", 3);
-    kv("dbWtop", 2); kv("dbWbottom", 2); kv("iSpeed", 2400);
-    kv("dbOffsetFlat", 0.8); kv("dbOffsetSharp", 0.4); kv("dbGlueWidth", n(P.bead));
+    kv("bUsed", "False"); kv("bOutside", b(sur.outside));
+    kv("dbHeight", 2.2); kv("dbWtop", 2); kv("dbWbottom", 2);
+    kv("iSpeed", Math.round(sur.speed || 2400)); kv("dbGlueOffset", 0.8);
+    kv("dbGlueWidth", n(P.bead));
+    kv("bUsedFlat", b(sur.flat)); kv("bUsedSharp", b(sur.sharp));
+    kv("dbHeight1", n(sur.height1 != null ? sur.height1 : 0.9));
+    kv("dbHeight2", n(sur.height2 != null ? sur.height2 : 3));
+    kv("dbWidth", n(sur.width != null ? sur.width : 3));
     kv("bUsedBoard", "False"); kv("dbBoardPosX", 300); kv("dbBoardPosY", 300); kv("dbBoardHeight", 5);
+    kv("dbOffsetFlat", n(sur.offsetFlat != null ? sur.offsetFlat : 0.8));
+    kv("dbOffsetSharp", n(sur.offsetSharp != null ? sur.offsetSharp : 0.4));
+    SEC("ThousandColor");
+    kv("bUsed", "False"); kv("dbOffset", 0); kv("dbHeight", 0);
     SEC("bottomFill");
-    kv("bUsed", b(P.bottomFill.on)); kv("bBottUsed", b(P.bottomFill.on)); kv("bGridUsed", "False");
-    kv("dbHeight", n(P.bottomFill.height)); kv("dbDistance", n(P.bottomFill.distance));
-    kv("iType", 1); kv("dbGlueWidth", n(P.bead)); kv("iSpeed", Math.round(P.bottomFill.feed));
+    kv("bUsed", b(bottOn || bf.gridUsed));
+    kv("dbSideOffset", n(bf.sideOffset != null ? bf.sideOffset : 0.8));
+    kv("dbHeight", n(bf.height != null ? bf.height : 1.2));
+    kv("dbDistance", n(bf.distance != null ? bf.distance : 8));
+    kv("dbGlueWidth", n(P.bead));
+    kv("dbAngle", n(bf.angle != null ? bf.angle : 45));
+    kv("iSpeed", Math.round(bf.feed || 1260));
+    kv("bBottUsed", b(bottOn)); kv("bGridUsed", b(bf.gridUsed));
     kv("iExtruder", 0); kv("dbInWidth", 0.8);
-    kv("dbHeight2", 1.5); kv("dbDistance2", 8); kv("iType2", 1);
-    kv("dbGlueWidth2", n(P.bead)); kv("iSpeed2", 3000); kv("iExtruder2", 0); kv("dbInWidth2", 0.8);
-    SEC("panelFill");
-    kv("bUsedFlower", "False"); kv("bUsedFill", "False"); kv("bLineSide", "True");
-    kv("dbHeight", 0.2); kv("dbWidth", n(P.bead)); kv("dbThickBot", 0.6);
-    kv("iSpeed", 2400); kv("dbGlueWidth", n(P.bead)); kv("iExtruder", 0);
-    SEC("baseplateGet");
-    kv("bUsed[0]", "False"); kv("bOutside[0]", "False"); kv("dbAlignment[0]", 0);
-    kv("strCurPathBasplate[0]", "D:\\baseplate.dxf");
-    kv("bUsed[1]", "False"); kv("bOutside[1]", "False"); kv("dbAlignment[1]", 0);
-    kv("strCurPathBasplate[1]", "D:\\panel.dxf");
-    SEC("connectWord");
-    kv("bUsed", "False"); kv("bType", "False"); kv("dbWidth", 10); kv("dbHeight", 10);
-    kv("dbHeightLow", 5); kv("dbOffsetSupport", 2.5); kv("dbRow", 0);
+    kv("dbHeight2", n(bf.height2 != null ? bf.height2 : 1.5));
+    kv("dbDistance2", n(bf.distance2 || 8));
+    kv("dbGlueWidth2", n(P.bead)); kv("iSpeed2", Math.round(bf.feed2 || 3000));
+    kv("iExtruder2", 0); kv("dbInWidth2", 0.8);
+    kv("iType", 1); kv("iType2", 1);
+    SEC("surfaceCalculate");
+    kv("bLightUsed", "False"); kv("bLightInside", "False"); kv("dbLightOffset", 0);
+    kv("bBottomUsed", "False"); kv("bBottomInside", "False"); kv("dbBottomOffset", 0.6);
+    kv("bGlueUsed", "False"); kv("dbGlueHeight", 0); kv("dbGlueDensity", 0);
+    kv("dbGluePara", 0); kv("dbGlueWaste", 0);
     SEC("printf3D_base");
     kv("strCurFilePath", "");
     kv("iSpeedWork", Math.round(P.work)); kv("iSpeedZ", 1200);
     kv("iSpeedGlueAhead", 3600); kv("iSpeedGlueBack", 3600);
     kv("iSpeedFirstLayer", Math.round(P.first));
-    kv("dbDisClear", 8); kv("iSpeedIdle", Math.round(P.travel));
-    kv("dbHeightIdle", 0.3); kv("dbHeightIdleSta", 0.3); kv("dbDisIdle", 1200);
-    kv("dbEndPosGluePoint", 0);
+    kv("dbDisGluePoint", 50); kv("iSpeedIdle", Math.round(P.travel));
+    kv("dbHeightIdle", 0.3); kv("dbEndPosGluePoint", 0);
     kv("iT0", Math.round(P.temp)); kv("iT1", Math.round(P.temp));
-    kv("bHeadTear", "False"); kv("bNonPullback", "False"); kv("dbDisEarlyOff", 0);
-    kv("iMachineSel", 1);
+    kv("bHeadTear", "False"); kv("dbDisClear", 8); kv("dbDisIdle", 1200);
+    kv("dbDisEarlyOff", 0); kv("iMachineSel", 1);
+    kv("bNonPullback", "False"); kv("dbHeightIdleSta", 0.3);
     SEC("gluePara");
+    var gc = P.glueComp || { near: [0.1, 0.1, 0.1], far: [0.1, 0.1, 0.1], dis: [30, 30, 30] };
     kv("dbStuffWidth", n(P.filamentD)); kv("dbDisGlueBack", 3);
+    kv("dbCompensateNear", 0.01); kv("dbCompensateFar", 0.02); kv("dbCompensateDis", 50);
+    kv("dbDisOriginBack", 0);
+    kv("iSpeedColorSwitch", 1200);
+    kv("dbDisColorBack", n(P.retract));
+    kv("dbCompensateColor", n(P.colorCompensate != null ? P.colorCompensate : 5));
     for (var t = 0; t < 3; t++) {
-      kv("dbCompensateNear[" + t + "]", 0.1);
-      kv("dbCompensateFar[" + t + "]", 0.1);
-      kv("dbCompensateDis[" + t + "]", 30);
+      kv("dbCompensateNear[" + t + "]", n(gc.near[t] != null ? gc.near[t] : 0.1));
+      kv("dbCompensateFar[" + t + "]", n(gc.far[t] != null ? gc.far[t] : 0.1));
+      kv("dbCompensateDis[" + t + "]", n(gc.dis[t] != null ? gc.dis[t] : 30));
     }
-    kv("iSpeedColorSwitch", 1200); kv("iSpeedColorBack", 1200);
-    kv("dbDisColorBack", n(P.retract)); kv("dbCompensateColor", 5); kv("dbPointGap", 0);
+    kv("iSpeedColorBack", 1200); kv("dbPointGap", 0);
+    SEC("panelFill");
+    kv("bUsedFlower", "False"); kv("iColourType", 0); kv("bLineSide", "True");
+    kv("dbHeight", 0.2); kv("dbInterval", 1); kv("dbWidth", n(P.bead));
+    kv("dbDistance", 1); kv("dbAngle", 45);
+    kv("iSpeed", 2400); kv("dbGlueWidth", n(P.bead));
+    kv("bUsedFill", b(P.panelFill && P.panelFill.on));
+    kv("dbThickBot", 0.6); kv("iExtruder", 0);
+    SEC("connectWord");
+    kv("bUsed", b(P.connect && P.connect.on)); kv("bType", "False");
+    kv("dbWidth", 10); kv("dbHeight", 10);
+    kv("dbHeightLow", 5); kv("dbOffsetSupport", 2.5); kv("dbExtra", 0); kv("dbRow", 0);
+    SEC("boardCompensate");
+    kv("bUsedTop", "False"); kv("bAlignTop", "False"); kv("dbComensateTop", 0);
+    kv("bUsedBottom", "False"); kv("bAlignBottom", "False"); kv("dbComensateBottom", 0);
+    SEC("baseplateGet");
+    kv("bUsed[0]", "False"); kv("bOutside[0]", "False"); kv("dbAlignment[0]", 0);
+    kv("strCurPathBasplate[0]", "D:\\baseplate.dxf");
+    kv("bUsed[1]", "False"); kv("bOutside[1]", "False"); kv("dbAlignment[1]", 0);
+    kv("strCurPathBasplate[1]", "D:\\panel.dxf");
     return S;
   }
 
@@ -898,9 +1025,46 @@
     P.curl.on = bool("preventCurl", "bCurlUsedOut", P.curl.on);
     P.curl.width = clamp(num("preventCurl", "dbCurlWidth", P.curl.width), 0, 30);
     P.bottomFill.on = bool("bottomFill", "bUsed", P.bottomFill.on);
+    P.bottomFill.bottUsed = bool("bottomFill", "bBottUsed", P.bottomFill.bottUsed);
+    P.bottomFill.gridUsed = bool("bottomFill", "bGridUsed", P.bottomFill.gridUsed);
     P.bottomFill.distance = clamp(num("bottomFill", "dbDistance", P.bottomFill.distance), 0.5, 100);
     P.bottomFill.height = clamp(num("bottomFill", "dbHeight", P.bottomFill.height), 0.05, 20);
     P.bottomFill.feed = clamp(num("bottomFill", "iSpeed", P.bottomFill.feed), 60, 12000);
+    P.bottomFill.sideOffset = clamp(num("bottomFill", "dbSideOffset", P.bottomFill.sideOffset), 0, 10);
+    P.bottomFill.angle = clamp(num("bottomFill", "dbAngle", P.bottomFill.angle), 0, 90);
+    P.bottomFill.height2 = clamp(num("bottomFill", "dbHeight2", P.bottomFill.height2), 0.05, 20);
+    P.bottomFill.distance2 = clamp(num("bottomFill", "dbDistance2", P.bottomFill.distance2), 0.5, 100);
+    P.bottomFill.feed2 = clamp(num("bottomFill", "iSpeed2", P.bottomFill.feed2), 60, 12000);
+    P.surround.flat = bool("surroundSide", "bUsedFlat", P.surround.flat);
+    P.surround.sharp = bool("surroundSide", "bUsedSharp", P.surround.sharp);
+    P.surround.outside = bool("surroundSide", "bOutside", P.surround.outside);
+    P.surround.height1 = clamp(num("surroundSide", "dbHeight1", P.surround.height1), 0, 20);
+    P.surround.height2 = clamp(num("surroundSide", "dbHeight2", P.surround.height2), 0, 50);
+    P.surround.width = clamp(num("surroundSide", "dbWidth", P.surround.width), 0, 20);
+    P.surround.speed = clamp(num("surroundSide", "iSpeed", P.surround.speed), 60, 12000);
+    P.surround.offsetFlat = clamp(num("surroundSide", "dbOffsetFlat", P.surround.offsetFlat), 0.05, 5);
+    P.surround.offsetSharp = clamp(num("surroundSide", "dbOffsetSharp", P.surround.offsetSharp), 0, 5);
+    P.sideType = clamp(Math.round(num("letterShell", "iSideLineSel", P.sideType || 0)), 0, 2);
+    P.panelFill.on = bool("panelFill", "bUsedFill", P.panelFill.on);
+    P.connect.on = bool("connectWord", "bUsed", P.connect.on);
+    P.colorCompensate = clamp(num("gluePara", "dbCompensateColor", P.colorCompensate != null ? P.colorCompensate : 5), 0, 50);
+    for (var t2 = 0; t2 < 3; t2++) {
+      P.glueComp.near[t2] = clamp(num("gluePara", "dbCompensateNear[" + t2 + "]", P.glueComp.near[t2]), -2, 5);
+      P.glueComp.far[t2] = clamp(num("gluePara", "dbCompensateFar[" + t2 + "]", P.glueComp.far[t2]), -2, 5);
+      P.glueComp.dis[t2] = clamp(num("gluePara", "dbCompensateDis[" + t2 + "]", P.glueComp.dis[t2]), 1, 500);
+    }
+    var lnZones = clamp(Math.round(num("colorControl", "iLayerNum", 1)), 1, 7);
+    if (lnZones > 1) {
+      P.colorZones = [];
+      for (var zi2 = 0; zi2 < lnZones; zi2++) {
+        P.colorZones.push({
+          h: clamp(num("colorControl", "dbLayerHeight[" + zi2 + "]", P.height / lnZones), 0.1, 200),
+          glue: clamp(Math.round(num("colorControl", "iLayerGlueNo[" + zi2 + "]", 3)), 1, 8)
+        });
+      }
+    } else {
+      P.colorZones = null;
+    }
     P.work = clamp(num("printf3D_base", "iSpeedWork", P.work), 60, 12000);
     P.first = clamp(num("printf3D_base", "iSpeedFirstLayer", P.first), 60, 12000);
     P.travel = clamp(num("printf3D_base", "iSpeedIdle", P.travel), 60, 30000);

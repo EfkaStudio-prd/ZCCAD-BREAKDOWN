@@ -262,3 +262,35 @@ Temuan alur wajib yang sebelumnya tidak diketahui:
   sehingga delta bersih = ΔNear (+0.2/loop saat 0.1→0.3),
   XY dan panjang ekstrusi tidak berubah.
   Trio: `E13a_base`, `E13_gluecomp`.
+
+### Implementasi engine lanjutan (sesi berikutnya)
+
+- **Wiring selesai di `litcad-studio/js/gcode.js`**: surround
+  flat/sharp, grid fill (crosshatch `dbDistance2`, gate
+  `z <= dbHeight`), floor hatch miring bergantian per lapis
+  (spacing `bottDistance` default 10 dari Serial.ini
+  `TCBJDisDB`, sudut `bottAngle` 45°), color zones di
+  `emitGcode` (ritual switch persis golden E7; zona pertama
+  tidak di-switch — quirk T2 awal dipertahankan; reverse
+  membalik array zona seperti `sortPrint3D`), glue-comp di
+  awal tiap loop non-preside (prime pertama = site1 sesudah
+  preside). Panel fill sengaja tanpa geometri (golden E4a
+  memang no-op tanpa alur panel-selection).
+- **Parity INI**: `sectionsFromParams` ditulis ulang persis
+  template golden `E13a_base.ini` — tes membuktikan semua
+  section/key/urutan/nilai identik (kecuali `strCurFilePath`).
+  `paramsFromINI` kini membaca surround, bott/grid, panel,
+  connect, glue-comp arrays, color zones, `iSideLineSel`.
+- **Tes: 81/81 hijau** (surround gates, wiring buildLoops,
+  switch zona T1→T2, 58 lompatan glue-comp pada rect,
+  parity INI vs golden).
+- **Validasi vs golden**: E13 di rect asli — engine 57
+  lompatan prime vs golden 58 (golden mem-prime satu loop
+  preventCurl pre-side meski `bCurlUsedOut=False`; engine
+  mengikat loop curl ke `curl.on`). E2/E3 di CHEST:
+  tambahan relatif surround cocok (flat ≈ 2× perimeter
+  wall per lapis), tetapi panjang absolut kontur engine
+  +46% dari golden — keterbatasan lama parser DXF kita
+  pada CHEST (5 SPLINE + 5 HATCH dirantai jadi satu ring;
+  presenter LitCAD memisahkan kontur bersarang). Perbaikan
+  nesting DXF = pekerjaan terpisah.

@@ -256,5 +256,88 @@ console.log("== surround side + hatch + reverse (E2/E3/E6 golden semantics) ==")
   ok(JSON.stringify(offs(P2)) === JSON.stringify([-1.8, -0.9, 0]), "reverse passes in->out, same offset set");
 }
 
+console.log("== buildLoops wiring: surround/grid/bott (E2/E3/E4 golden) ==");
+{
+  const box = G.rectPoly(340, 370, 460, 430);
+  let P = GC.cloneParams(GC.PRESETS.fix15);
+  P.surround.flat = true;
+  let loops = GC.buildLoops(box, P).filter(l => l.feature === "surroundFlat");
+  ok(loops.length === 8 && Math.max(...loops.map(l => l.z)) === 1.2,
+    "flat in buildLoops: 2x4 layers up to Z1.2 (got " + loops.length + ")");
+  P = GC.cloneParams(GC.PRESETS.fix15);
+  P.surround.sharp = true;
+  loops = GC.buildLoops(box, P).filter(l => l.feature === "surroundSharp");
+  ok(loops.length === 9 && Math.min(...loops.map(l => l.z)) === 0.9 && Math.max(...loops.map(l => l.z)) === 3.3,
+    "sharp in buildLoops: Z0.9-Z3.3 (got " + loops.length + ")");
+  P = GC.cloneParams(GC.PRESETS.fix15);
+  P.bottomFill.gridUsed = true;
+  loops = GC.buildLoops(box, P).filter(l => l.feature === "grid");
+  ok(loops.length > 0 && Math.max(...loops.map(l => l.z)) === 1.2, "grid layers stop at Z1.2");
+  P = GC.cloneParams(GC.PRESETS.fix15);
+  P.bottomFill.bottUsed = true;
+  loops = GC.buildLoops(box, P).filter(l => l.feature === "bottfill");
+  const bzs = [...new Set(loops.map(l => l.z))].sort((a, b) => a - b);
+  ok(loops.length > 0 && bzs[0] === 0.3 && bzs[bzs.length - 1] === 1.2 && bzs.length === 4,
+    "bott hatch layers Z0.3-Z1.2 (got " + bzs.join(",") + ")");
+}
+
+console.log("== color zones + glue compensation (E7/E13 golden semantics) ==");
+{
+  const box = G.rectPoly(340, 370, 460, 430);
+  const P = GC.cloneParams(GC.PRESETS.fix15);
+  P.colorZones = [{ h: 5, glue: 1 }, { h: 5, glue: 2 }, { h: 5, glue: 3 }];
+  const txt = GC.emitGcode(box, P).gcode;
+  const swIdx = [...txt.matchAll(/;extruder switch/g)].map(m => m.index);
+  const zoneTools = swIdx.slice(-2).map(i => {
+    const m = txt.slice(i, i + 300).match(/\nT(\d)\n/);
+    return m ? m[1] : "?";
+  });
+  ok(swIdx.length === 3 && zoneTools.join(",") === "1,2",
+    "zone switches to T1 then T2 (got switches=" + swIdx.length + " tools=" + zoneTools.join(",") + ")");
+  const eSeq = t => t.split("\n").map(l => { const m = l.match(/\bE(-?[\d.]+)/); return m ? parseFloat(m[1]) : null; });
+  const Pbase = GC.cloneParams(GC.PRESETS.fix15);
+  const Pcomp = GC.cloneParams(GC.PRESETS.fix15);
+  Pcomp.glueComp.near = [0.3, 0.3, 0.3];
+  const ea = eSeq(GC.emitGcode(box, Pbase).gcode), eb = eSeq(GC.emitGcode(box, Pcomp).gcode);
+  let jumps = 0, prev = null, maxDelta = 0;
+  for (let i = 0; i < Math.min(ea.length, eb.length); i++) {
+    if (ea[i] == null || eb[i] == null) continue;
+    const d = Math.round((eb[i] - ea[i]) * 1e6) / 1e6;
+    if (prev === null) prev = d;
+    else if (d > prev) { jumps++; prev = d; }
+    if (d > maxDelta) maxDelta = d;
+  }
+  ok(jumps === 58, "glue-comp delta jumps = 58 loop starts (got " + jumps + ")");
+  ok(maxDelta >= 11.6 - 1e-6, "glue-comp max delta >= 58*0.2 (got " + maxDelta.toFixed(2) + ")");
+}
+
+console.log("== INI parity vs golden E13a template ==");
+{
+  const raw = fs.readFileSync(path.join(__dirname, "../../samples/golden-capture/out/E13a_base.ini"), "utf8");
+  const golden = {}; let cur = null;
+  raw.split(/\r?\n/).forEach(l => {
+    const m = l.match(/^\[(.+)\]$/);
+    if (m) { cur = m[1]; golden[cur] = {}; }
+    else if (cur && l.includes("=")) { const i = l.indexOf("="); golden[cur][l.slice(0, i)] = l.slice(i + 1); }
+  });
+  const P = GC.paramsFromINI(golden);
+  const mine = GC.sectionsFromParams(P, "CHEST.dxf");
+  let mismatch = "";
+  for (const secName of Object.keys(golden)) {
+    const gk = Object.keys(golden[secName]), mk = Object.keys(mine[secName] || {});
+    if (!mine[secName]) { mismatch = "missing section " + secName; break; }
+    if (gk.join(",") !== mk.join(",")) { mismatch = secName + " key order/set differs"; break; }
+    for (const k of gk) {
+      if (secName === "printf3D_base" && k === "strCurFilePath") continue;
+      if (mine[secName][k] !== golden[secName][k]) {
+        mismatch = secName + "." + k + ": mine=" + mine[secName][k] + " golden=" + golden[secName][k];
+        break;
+      }
+    }
+    if (mismatch) break;
+  }
+  ok(!mismatch, mismatch ? "INI parity: " + mismatch : "INI sections identical to golden E13a (except strCurFilePath)");
+}
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

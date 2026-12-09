@@ -54,10 +54,25 @@
         { p: "curl.width", label: "Jarak loop anti-curl", ini: "dbCurlWidth", unit: "mm", min: 0.5, max: 8, step: 0.5, fmt: 1 }
       ] },
     { id: "fill", title: "Alas Grid (Bottom Fill)", sub: "Opsional · tidak aktif di preset teruji",
-      toggles: [{ p: "bottomFill.on", label: "Aktifkan alas grid", ini: "bottomFill.bUsed" }],
+      toggles: [
+        { p: "bottomFill.bottUsed", label: "Alas lantai (floor fill)", ini: "bottomFill.bBottUsed" },
+        { p: "bottomFill.gridUsed", label: "Grid penuh (grid fill)", ini: "bottomFill.bGridUsed" }
+      ],
       params: [
-        { p: "bottomFill.distance", label: "Jarak grid", ini: "dbDistance", unit: "mm", min: 3, max: 24, step: 1, fmt: 0 },
+        { p: "bottomFill.bottDistance", label: "Jarak garis alas", ini: "TCBJDisDB", unit: "mm", min: 3, max: 24, step: 1, fmt: 0 },
+        { p: "bottomFill.distance2", label: "Jarak grid penuh", ini: "dbDistance2", unit: "mm", min: 3, max: 24, step: 1, fmt: 0 },
         { p: "bottomFill.height", label: "Tinggi alas", ini: "dbHeight", unit: "mm", min: 0.3, max: 3, step: 0.3, fmt: 1 }
+      ] },
+    { id: "surround", title: "Surround Side", sub: "Band dalam di dasar huruf · E2/E3",
+      toggles: [
+        { p: "surround.flat", label: "Surround flat (dasar)", ini: "bUsedFlat" },
+        { p: "surround.sharp", label: "Surround sharp (taper)", ini: "bUsedSharp" }
+      ],
+      params: [
+        { p: "surround.height1", label: "Tinggi flat", ini: "dbHeight1", unit: "mm", min: 0.3, max: 3, step: 0.3, fmt: 1 },
+        { p: "surround.height2", label: "Tinggi sharp", ini: "dbHeight2", unit: "mm", min: 0.5, max: 6, step: 0.5, fmt: 1 },
+        { p: "surround.width", label: "Lebar band", ini: "dbWidth", unit: "mm", min: 1, max: 8, step: 0.5, fmt: 1 },
+        { p: "surround.speed", label: "Kecepatan surround", ini: "surroundSide.iSpeed", unit: "mm/s", min: 10, max: 80, step: 1, fmt: 0, scale: 60 }
       ] },
     { id: "styleadv", title: "Style Lanjutan", sub: "Sesuai style terpilih di atas",
       params: [
@@ -451,13 +466,8 @@
       var isLip = GC.isLipLayer(layerAtMid * P.layerH, P);
       var lean = (P.compensate || 0) + GC.slopeOffset(P, zm);
       var outerOff, innerOff;
-      if (!P.reverse) {
-        outerOff = lean + P.bead / 2;
-        innerOff = lean - span - P.bead / 2 - (isLip ? P.footstep.extension : 0);
-      } else {
-        outerOff = lean + span + P.bead / 2;
-        innerOff = lean - P.bead / 2 - (isLip ? P.footstep.extension : 0);
-      }
+      outerOff = lean + P.bead / 2;
+      innerOff = lean - span - P.bead / 2 - (isLip ? P.footstep.extension : 0);
       if (st.topLip > 0 && zm > P.height - st.topLipThick) innerOff -= st.topLip;
       if (st.frameLip && zm > P.height - 0.6) outerOff += P.bead;
       if (st.retro && zm <= st.flangeH) outerOff += st.flange;
@@ -525,7 +535,7 @@
     }
     if (st.face === "acrylic") {
       var leanTop = (P.compensate || 0) + GC.slopeOffset(P, P.height);
-      var faceOff = leanTop + (P.reverse ? span + P.bead / 2 : P.bead / 2);
+      var faceOff = leanTop + P.bead / 2;
       if (st.frameLip) faceOff -= P.bead * 0.6;
       var matFace = new THREE.MeshStandardMaterial({ color: 0x3a7bff, roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.55, depthWrite: false, clippingPlanes: [clipPlane] });
       letterMats.push(matFace);
@@ -539,7 +549,7 @@
       var zc = st.led === "neon" ? P.height - 2 : P.height * 0.55;
       ledDepthsP.forEach(function (depth) {
         var baseL = (P.compensate || 0) + GC.slopeOffset(P, zc);
-        var innerEdgeL = baseL + (P.reverse ? -P.bead / 2 : -(span + P.bead / 2));
+        var innerEdgeL = baseL - (span + P.bead / 2);
         var ribOut = G.offsetPolys(polys, innerEdgeL);
         var ribIn = G.offsetPolys(polys, innerEdgeL - depth - P.bead);
         G.differencePolys(ribOut, ribIn).forEach(function (poly) {
@@ -622,12 +632,22 @@
       }
     }
     if (P.curl.on) loopLines(G.offsetPolys(polys, P.curl.width + (P.compensate || 0)), 0xef476f, P.layerH);
-    if (P.bottomFill.on) {
+    if (P.bottomFill.gridUsed || P.bottomFill.bottUsed || P.bottomFill.on) {
       var m2 = new THREE.LineBasicMaterial({ color: 0x4cc9f0, transparent: true, opacity: 0.85, clippingPlanes: [clipPlane] });
       letterMats.push(m2);
-      zs.forEach(function (z) {
+      zs.forEach(function (z, li) {
         if (z > P.bottomFill.height + 1e-9) return;
-        GC.fillGridLoops(polys, P, z, P.bottomFill.feed).forEach(function (loop) {
+        var fillLoops = [];
+        if (P.bottomFill.gridUsed) {
+          fillLoops = fillLoops.concat(GC.fillGridLoops(polys, P, z, P.bottomFill.feed,
+            { distance: P.bottomFill.distance2 || 8, feature: "grid" }));
+        }
+        if (P.bottomFill.bottUsed || (P.bottomFill.on && !P.bottomFill.gridUsed)) {
+          fillLoops = fillLoops.concat(GC.fillHatchLoops(polys, P, z, P.bottomFill.feed,
+            { angle: (P.bottomFill.bottAngle != null ? P.bottomFill.bottAngle : 45) + (li % 2 ? 90 : 0),
+              distance: P.bottomFill.bottDistance || 10, feature: "bottfill" }));
+        }
+        fillLoops.forEach(function (loop) {
           var pts = loop.pts.map(function (p) { return new THREE.Vector3(p[0], p[1], z); });
           letterGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), m2));
         });
@@ -705,7 +725,7 @@
     var P = state.P, st = P.style || {};
     var span = (P.passes - 1) * P.passOffset;
     var leanTop = (P.compensate || 0) - (P.slope || 0);
-    var faceOff = leanTop + (P.reverse ? span + P.bead / 2 : P.bead / 2);
+    var faceOff = leanTop + P.bead / 2;
     if (st.frameLip) faceOff -= P.bead * 0.6;
     var facePolys = G.offsetPolys(polys, faceOff);
     var paths = "";
