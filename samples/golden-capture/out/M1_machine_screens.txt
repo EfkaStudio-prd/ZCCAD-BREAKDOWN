@@ -1,0 +1,86 @@
+M1 — Transkripsi layar mesin Iguana (MKS TFT) — PARSIAL
+Sumber: foto 10 layar dari mesin workshop, ditranskripsikan pemilik (2026-12-09).
+Satu foto buram (layar 9) — nilainya belum terbaca. Ini setting DISPLAY,
+bukan dump M503 (steps/feedrate/accel firmware masih belum diketahui).
+
+Mesin: Iguana 3D 21 (Taesin Indonesia) — printer huruf timbul.
+Teknisi vendor menyatakan firmware Marlin. Halaman produk:
+https://taesin.id/product/3d-21-iguana-3d-print-huruf/
+(tabel spek di situs berupa gambar; tidak terbaca sebagai teks.)
+
+1. ReadyPrint > ... > About
+   Type: MKS TFT
+   Firmware: 1.1.0        <- versi firmware DISPLAY (bukan Marlin)
+   WiFi: CS1.0.4_200227
+
+2. Machine Settings > Machine type
+   Normal Machine: dipilih
+   Delta Machine: tidak
+
+3. Machine Settings > Firmware type
+   Marlin: dipilih
+   Repetier: tidak
+   Smoothie: tidak
+
+4. Machine Settings > Baud rate
+   Pilihan: 9600, 57600, 115200, 250000
+   Dipilih: 250000
+
+5. Machine Settings > Temperature settings
+   Number of nozzles: 2
+   Nozzle maximum temperature (°C): 270
+   Enable heatbed: NO
+   Hotbed maximum temperature (°C): 150
+
+6. Machine Settings > Pause position
+   X-axis pause position: -1
+   Y-axis pause position: -1
+   Z-axis pause position (relative position): 5
+
+7. Machine Settings > Advance
+   power off dection module: PWC   (ejaan "dection" memang begitu di layar)
+   Auto Shutdown after print: YES
+   Has UPS power supply: NO
+   Error range of Z-axis: 0.2
+
+8. Display config
+   Button 3D effects: YES
+   button text offset: 23
+   Screen overturn 180: NO
+   Classic mode: nilainya tidak tampil di foto
+
+9. Buttons config (foto buram — nilai belum terbaca)
+   Label kira-kira: Display function btn, Function btn1 cmd,
+   Display quickstop btn, satu baris "Display ... offset btn".
+   Toggle dan isi perintah tidak terbaca. Perlu foto ulang layar ini.
+
+10. Layar Printing
+    File: C500_H60_2PA~.g
+    Progress: 11%
+    Waktu berjalan: 00:54:07
+    Z: 9
+    Nozzle 1: 220/220 (aktual/target)
+    Nozzle 2: 0/0
+    Bed: 0/0
+    Fan: 255
+    Tombol: Pause, Stop, Option
+
+Cara baca (dari transkripsi pemilik):
+- Layar MKS TFT bicara ke board Marlin via serial 250000; mesin kartesian biasa.
+- Bed tidak dipanaskan; 150 °C hanya batas konfigurasi yang tidak terpakai.
+- Pause X/Y -1 kemungkinan berarti kepala tidak pindah, Z naik 5 mm relatif.
+- Mesin mati sendiri setelah cetak selesai via modul PWC, tanpa UPS.
+- Saat foto diambil hanya nozzle 1 panas (220 °C), nozzle 2 mati, fan penuh.
+
+Konsistensi dengan profil kita (terverifikasi):
+- Area kerja 800x800 mm (Serial.ini MachineSizeX/Y=800; profil Orca sama).
+- Bed tanpa panas (Orca machine_start memakai M140 S0).
+- Suhu kerja 220 °C dan fan penuh M106 S255 sesuai dialek LitCAD.
+- Mesin fisik 2 nozzle; profil Orca memodelkannya sebagai satu jalur
+  single-extruder multi-material (ritual retract 85 dialek dipertahankan).
+  Pemetaan T0/T1/T2 dialek ke hotend fisik TIDAK diubah dari golden.
+
+Masih kurang untuk M1 penuh:
+- Dump M503 asli (steps/mm, feedrate, accel, jerk) via Pronterface/USB.
+- Foto ulang layar 9 (Buttons config) + nilai Classic mode di layar 8.
+- M2: 5 angka diameter filamen aktual hasil caliper.

@@ -340,3 +340,17 @@ Temuan alur wajib yang sebelumnya tidak diketahui:
   `GetVectorDXF` OutKF adalah jalur terpisah (dipakai profil
   curve). Engine BKK kita tetap menerima semua entitas itu
   lewat parser sendiri — divergensi disengaja, dicatat.
+- **M1 parsial** (`out/M1_machine_screens.txt`): transkripsi 10
+  layar MKS TFT Iguana 3D 21 dari Taesin. Konfirmasi kunci:
+  firmware **Marlin @ baud 250000** (kartesian, bukan delta),
+  **2 nozzle** maks 270 °C, **heatbed tidak aktif** (150 °C
+  hanya batas config), pause X/Y −1 & Z +5 relatif, modul
+  **PWC auto-shutdown** sesudah cetak (tanpa UPS), error range
+  Z 0,2. Halaman produk taesin.id: tabel spek berupa gambar
+  (tidak terbaca teks); deskripsi menguatkan konteks
+  one-stop workshop (filamen opaque/non-opaque, platform glue,
+  UV curing). Profil Orca kita sudah konsisten (800×800 dari
+  Serial.ini, bed M140 S0, 220 °C, fan 255, nozzle 1,2).
+  **Belum**: dump M503 asli (steps/feedrate/accel), foto ulang
+  layar Buttons config (buram) + nilai Classic mode, dan M2
+  (5 angka caliper filamen).
