@@ -63,6 +63,7 @@ See [`docs/05-protection-and-licensing.md`](docs/05-protection-and-licensing.md)
 ├── samples/gcode/             captured vendor G-code output
 ├── samples/template-gcode/    proven user presets + G-code pairs (Orca source of truth)
 ├── orca-profiles/             OrcaSlicer profiles translating proven LitCAD settings
+├── litcad-studio/             friendly slider UI + live 3D preview replacing LitCAD WinForms (open index.html)
 ├── assets/                    icons, UI screenshot, special-shape DXF/JPG sets
 ├── binaries/pdb/              vendor PDB files (symbol/source-name evidence)
 ├── evidence/                  PE dumps, type lists, PDB source list, plugin strings

@@ -1,0 +1,690 @@
+/*
+ * app.js — LitCAD Studio UI: sliders + numeric inputs with live 3D preview.
+ * Parameter set mirrors the proven LitCAD INI (see docs/12 & docs/13).
+ * Z-up world: bed XY = (x, y), height = z. Camera up is +Z.
+ */
+(function () {
+  "use strict";
+  var G = window.LitGeom, GC = window.LitGcode, DXF = window.LitDXF;
+  var BED = 800;
+
+  var state = {
+    P: GC.cloneParams(GC.PRESETS.frame25),
+    layoutWidth: 600,
+    clipZ: null, // null = full height
+    source: { kind: "text", text: "SIGN", fontIdx: 0, customFont: null, customName: "", dxfPolys: null, dxfName: "" },
+    placedCache: { key: "", polys: null }
+  };
+
+  /* ---------- parameter definitions (UI <-> P) ---------- */
+  // scale: UI value * scale = P value (speeds are shown in mm/s, stored mm/min)
+  var GROUPS = [
+    { id: "shell", title: "Huruf & Dinding", sub: "Letter Shell · GcodePara.ini",
+      params: [
+        { p: "height", label: "Tinggi huruf", ini: "dbHeightShell", unit: "mm", min: 3, max: 65, step: 0.5, fmt: 1 },
+        { p: "layerH", label: "Tinggi lapis", ini: "dbHeightLayer", unit: "mm", min: 0.1, max: 0.6, step: 0.05, fmt: 2 },
+        { p: "bead", label: "Lebar dinding (bead)", ini: "dbThicknessOrigin", unit: "mm", min: 0.6, max: 2.4, step: 0.1, fmt: 1 },
+        { p: "passes", label: "Jumlah dinding", ini: "iThichnessCount", unit: "pass", min: 1, max: 5, step: 1, fmt: 0 },
+        { p: "passOffset", label: "Jarak antar dinding", ini: "dbThichnessOffset", unit: "mm", min: 0.3, max: 1.5, step: 0.05, fmt: 2 },
+        { p: "compensate", label: "Kompensasi dinding", ini: "dbThicknessCompensate", unit: "mm", min: -0.5, max: 0.5, step: 0.05, fmt: 2 },
+        { p: "slope", label: "Kemiringan sisi (oblique)", ini: "dbWidthSide", unit: "mm", min: 0, max: 4, step: 0.1, fmt: 1 }
+      ],
+      toggles: [
+        { p: "reverse", label: "Cetak terbalik (reverse print)", ini: "bPrintDir" }
+      ] },
+    { id: "foot", title: "Pangkon / Footstep", sub: "Footstep · ledge penahan huruf",
+      toggles: [{ p: "footstep.on", label: "Aktifkan pangkon", ini: "bUsed[0..1]" }],
+      params: [
+        { p: "footstep.posLow", label: "Posisi pangkon bawah", ini: "dbPos[0]", unit: "mm", min: 0, max: 65, step: 0.5, fmt: 1 },
+        { p: "footstep.posHigh", label: "Posisi pangkon atas", ini: "dbPos[1]", unit: "mm", min: 0, max: 65, step: 0.5, fmt: 1 },
+        { p: "footstep.thickness", label: "Tebal pangkon", ini: "dbGlueThickness", unit: "mm", min: 0.3, max: 2.1, step: 0.3, fmt: 1 },
+        { p: "footstep.extension", label: "Lebar pangkon (ke dalam)", ini: "dbWidth", unit: "mm", min: 0, max: 4, step: 0.2, fmt: 1 },
+        { p: "footstep.feed", label: "Kecepatan pangkon", ini: "iSpeed", unit: "mm/s", min: 10, max: 80, step: 1, fmt: 0, scale: 60 }
+      ] },
+    { id: "frame", title: "Frame Luar & Anti-Curl", sub: "PreSide + PreventCurl · lapis pertama",
+      toggles: [
+        { p: "preside.on", label: "Frame luar (preside)", ini: "iNumPreSide" },
+        { p: "curl.on", label: "Loop anti-curl luar", ini: "bCurlUsedOut" }
+      ],
+      params: [
+        { p: "preside.offset", label: "Jarak frame dari huruf", ini: "dbOffsetPreSide", unit: "mm", min: 3, max: 35, step: 0.5, fmt: 1 },
+        { p: "preside.count", label: "Jumlah loop frame", ini: "iNumPreSide", unit: "loop", min: 0, max: 3, step: 1, fmt: 0 },
+        { p: "curl.width", label: "Jarak loop anti-curl", ini: "dbCurlWidth", unit: "mm", min: 0.5, max: 8, step: 0.5, fmt: 1 }
+      ] },
+    { id: "fill", title: "Alas Grid (Bottom Fill)", sub: "Opsional · tidak aktif di preset teruji",
+      toggles: [{ p: "bottomFill.on", label: "Aktifkan alas grid", ini: "bottomFill.bUsed" }],
+      params: [
+        { p: "bottomFill.distance", label: "Jarak grid", ini: "dbDistance", unit: "mm", min: 3, max: 24, step: 1, fmt: 0 },
+        { p: "bottomFill.height", label: "Tinggi alas", ini: "dbHeight", unit: "mm", min: 0.3, max: 3, step: 0.3, fmt: 1 }
+      ] },
+    { id: "machine", title: "Mesin & Kecepatan", sub: "printf3D_base + gluePara",
+      params: [
+        { p: "temp", label: "Suhu nozzle", ini: "iT0/iT1", unit: "°C", min: 180, max: 260, step: 1, fmt: 0 },
+        { p: "work", label: "Kecepatan dinding", ini: "iSpeedWork", unit: "mm/s", min: 10, max: 80, step: 1, fmt: 0, scale: 60 },
+        { p: "first", label: "Kecepatan lapis pertama", ini: "iSpeedFirstLayer", unit: "mm/s", min: 5, max: 40, step: 1, fmt: 0, scale: 60 },
+        { p: "travel", label: "Kecepatan travel", ini: "iSpeedIdle", unit: "mm/s", min: 50, max: 350, step: 5, fmt: 0, scale: 60 },
+        { p: "retract", label: "Retract ganti tool", ini: "dbDisColorBack", unit: "mm", min: 0, max: 120, step: 1, fmt: 0 }
+      ] }
+  ];
+
+  function getPath(obj, path) {
+    return path.split(".").reduce(function (o, k) { return o[k]; }, obj);
+  }
+  function setPath(obj, path, val) {
+    var parts = path.split("."), o = obj;
+    for (var i = 0; i < parts.length - 1; i++) o = o[parts[i]];
+    o[parts[parts.length - 1]] = val;
+  }
+  function fmtVal(v, fmt) {
+    var s = Number(v).toFixed(fmt || 0);
+    if (s.indexOf(".") >= 0) s = s.replace(/0+$/, "").replace(/\.$/, "");
+    return s;
+  }
+
+  /* ---------- controls ---------- */
+  var boundInputs = []; // {path, range, number, def, scale}
+  function buildControls() {
+    var host = document.getElementById("groups");
+    GROUPS.forEach(function (grp) {
+      var sec = document.createElement("section");
+      sec.className = "group";
+      sec.innerHTML = "<h2></h2><div class=\"sub\"></div>";
+      sec.querySelector("h2").textContent = grp.title;
+      sec.querySelector(".sub").textContent = grp.sub;
+      (grp.toggles || []).forEach(function (t) {
+        var lab = document.createElement("label");
+        lab.className = "tgl";
+        lab.innerHTML = "<input type=\"checkbox\"> <span></span>";
+        var box = lab.querySelector("input");
+        lab.querySelector("span").textContent = t.label + "  ·  " + t.ini;
+        box.checked = !!getPath(state.P, t.p);
+        box.addEventListener("change", function () {
+          setPath(state.P, t.p, box.checked);
+          scheduleRebuild();
+        });
+        sec.appendChild(lab);
+        t._box = box;
+      });
+      (grp.params || []).forEach(function (d) {
+        var scale = d.scale || 1;
+        var row = document.createElement("div");
+        row.className = "ctl";
+        row.innerHTML =
+          "<div class=\"row\"><span class=\"name\"></span><span class=\"ini\"></span></div>" +
+          "<div class=\"inputs\"><input type=\"range\"><input type=\"number\"><span class=\"unit\"></span></div>";
+        row.querySelector(".name").textContent = d.label;
+        row.querySelector(".ini").textContent = d.ini;
+        row.querySelector(".unit").textContent = d.unit;
+        var range = row.querySelector("input[type=range]");
+        var number = row.querySelector("input[type=number]");
+        range.min = d.min; range.max = d.max; range.step = d.step;
+        number.min = d.min; number.max = d.max; number.step = d.step;
+        var uiVal = function () { return getPath(state.P, d.p) / scale; };
+        function show() {
+          var v = uiVal();
+          range.value = v;
+          number.value = fmtVal(v, d.fmt);
+        }
+        range.addEventListener("input", function () {
+          setPath(state.P, d.p, parseFloat(range.value) * scale);
+          number.value = range.value;
+          scheduleRebuild();
+        });
+        number.addEventListener("change", function () {
+          var v = parseFloat(number.value);
+          if (isNaN(v)) { show(); return; }
+          v = Math.max(d.min, Math.min(d.max, v));
+          setPath(state.P, d.p, v * scale);
+          show();
+          scheduleRebuild();
+        });
+        show();
+        boundInputs.push({ p: d.p, range: range, number: number, def: d, scale: scale, show: show });
+        sec.appendChild(row);
+      });
+      host.appendChild(sec);
+    });
+    // layout width + clip controls (outside P)
+    makeSimpleCtl("ctl-layoutwidth", "Lebar total huruf di bed", "layout", "mm", 60, 780, 5, 0, function () { return state.layoutWidth; }, function (v) { state.layoutWidth = v; invalidatePlaced(); scheduleRebuild(); });
+    makeSimpleCtl("ctl-clipz", "Potong preview di Z", "preview", "mm", 0, 65, 0.3, 1, function () { return state.clipZ === null ? state.P.height : state.clipZ; }, function (v) { state.clipZ = v >= state.P.height ? null : v; applyClip(); });
+  }
+
+  var simpleBound = [];
+  function makeSimpleCtl(elId, label, ini, unit, min, max, step, fmt, get, set) {
+    var host = document.getElementById(elId);
+    host.innerHTML =
+      "<div class=\"row\"><span class=\"name\"></span><span class=\"ini\"></span></div>" +
+      "<div class=\"inputs\"><input type=\"range\"><input type=\"number\"><span class=\"unit\"></span></div>";
+    host.querySelector(".name").textContent = label;
+    host.querySelector(".ini").textContent = ini;
+    host.querySelector(".unit").textContent = unit;
+    var range = host.querySelector("input[type=range]"), number = host.querySelector("input[type=number]");
+    range.min = min; range.max = max; range.step = step; number.min = min; number.max = max; number.step = step;
+    function show() { var v = get(); range.value = v; number.value = fmtVal(v, fmt); }
+    range.addEventListener("input", function () { set(parseFloat(range.value)); number.value = range.value; });
+    number.addEventListener("change", function () {
+      var v = parseFloat(number.value);
+      if (isNaN(v)) { show(); return; }
+      v = Math.max(min, Math.min(max, v)); set(v); show();
+    });
+    show();
+    simpleBound.push({ show: show, updateMax: function (mx) { range.max = mx; number.max = mx; } });
+  }
+
+  function refreshControls() {
+    boundInputs.forEach(function (b) { b.show(); });
+    GROUPS.forEach(function (grp) {
+      (grp.toggles || []).forEach(function (t) { if (t._box) t._box.checked = !!getPath(state.P, t.p); });
+    });
+    simpleBound.forEach(function (s) { s.show(); });
+  }
+
+  /* ---------- fonts & source polys ---------- */
+  var fontCache = {};
+  function getFont(idx) {
+    var key = "bundled" + idx;
+    if (fontCache[key]) return fontCache[key];
+    var b64 = LITCAD_FONTS[idx].data;
+    var bin = atob(b64), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    var font = opentype.parse(bytes.buffer);
+    fontCache[key] = font;
+    return font;
+  }
+  function currentFont() {
+    if (state.source.customFont) return state.source.customFont;
+    return getFont(state.source.fontIdx);
+  }
+
+  function fontPolys(font, text, fontSize) {
+    var path = font.getPath(text || " ", 0, 0, fontSize);
+    var raw = [], ring = null, cur = null;
+    function cubic(p0, p1, p2, p3) {
+      var approx = Math.hypot(p3[0] - p0[0], p3[1] - p0[1]);
+      var steps = Math.max(8, Math.min(72, Math.ceil(approx / (fontSize * 0.02))));
+      var pts = [];
+      for (var i = 1; i <= steps; i++) {
+        var t = i / steps, m = 1 - t;
+        pts.push([
+          m * m * m * p0[0] + 3 * m * m * t * p1[0] + 3 * m * t * t * p2[0] + t * t * t * p3[0],
+          m * m * m * p0[1] + 3 * m * m * t * p1[1] + 3 * m * t * t * p2[1] + t * t * t * p3[1]
+        ]);
+      }
+      return pts;
+    }
+    function quad(p0, p1, p2) {
+      var pts = [], steps = 20;
+      for (var i = 1; i <= steps; i++) {
+        var t = i / steps, m = 1 - t;
+        pts.push([m * m * p0[0] + 2 * m * t * p1[0] + t * t * p2[0],
+                  m * m * p0[1] + 2 * m * t * p1[1] + t * t * p2[1]]);
+      }
+      return pts;
+    }
+    path.commands.forEach(function (c) {
+      if (c.type === "M") { if (ring && ring.length > 2) raw.push(ring); ring = [[c.x, -c.y]]; cur = [c.x, -c.y]; }
+      else if (c.type === "L") { ring.push([c.x, -c.y]); cur = [c.x, -c.y]; }
+      else if (c.type === "C") { cubic(cur, [c.x1, -c.y1], [c.x2, -c.y2], [c.x, -c.y]).forEach(function (p) { ring.push(p); }); cur = [c.x, -c.y]; }
+      else if (c.type === "Q") { quad(cur, [c.x1, -c.y1], [c.x, -c.y]).forEach(function (p) { ring.push(p); }); cur = [c.x, -c.y]; }
+      else if (c.type === "Z") { if (ring && ring.length > 2) raw.push(ring); ring = null; }
+    });
+    if (ring && ring.length > 2) raw.push(ring);
+    return G.unionPolys(G.pathsToPolys(raw));
+  }
+
+  var rawCache = { key: "", polys: null };
+  function rawPolys() {
+    var key, polys;
+    if (state.source.kind === "dxf") {
+      polys = state.source.dxfPolys || [];
+      return polys;
+    }
+    var fontName = state.source.customFont ? ("file:" + state.source.customName) : LITCAD_FONTS[state.source.fontIdx].name;
+    key = fontName + "|" + state.source.text;
+    if (rawCache.key === key && rawCache.polys) return rawCache.polys;
+    polys = fontPolys(currentFont(), state.source.text, 1000);
+    rawCache = { key: key, polys: polys };
+    return polys;
+  }
+
+  function invalidatePlaced() { state.placedCache.key = ""; }
+
+  function placedPolys() {
+    var key = state.source.kind + "|" + Math.round(state.layoutWidth);
+    if (state.source.kind === "text") key += "|" + state.source.text + "|" + (state.source.customFont ? state.source.customName : state.source.fontIdx);
+    else key += "|" + (state.source.dxfName || "") + "|" + (state.source.dxfPolys ? state.source.dxfPolys.length : 0);
+    if (state.placedCache.key === key && state.placedCache.polys) return state.placedCache.polys;
+    var raw = rawPolys();
+    if (!raw.length) { state.placedCache = { key: key, polys: [] }; return []; }
+    var bb = G.bboxOfPolys(raw);
+    var w = bb.maxX - bb.minX;
+    var s = w > 0 ? state.layoutWidth / w : 1;
+    var polys = G.scalePolys(raw, s, s, bb.minX, bb.minY);
+    var bb2 = G.bboxOfPolys(polys);
+    var cx = (bb2.minX + bb2.maxX) / 2, cy = (bb2.minY + bb2.maxY) / 2;
+    polys = G.translatePolys(polys, BED / 2 - cx, BED / 2 - cy);
+    polys = G.simplifyPolys(polys, 0.2);
+    state.placedCache = { key: key, polys: polys };
+    return polys;
+  }
+
+  /* ---------- three.js preview ---------- */
+  var renderer, scene, camera, controls, letterGroup = null;
+  var clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 1e9);
+  var letterMats = [];
+
+  function initThree() {
+    var host = document.getElementById("viewport");
+    renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.localClippingEnabled = true;
+    host.appendChild(renderer.domElement);
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0e1319);
+    scene.fog = new THREE.Fog(0x0e1319, 1400, 3200);
+    camera = new THREE.PerspectiveCamera(42, 1, 1, 6000);
+    camera.up.set(0, 0, 1);
+    camera.position.set(520, -640, 520);
+    controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.target.set(400, 400, 12);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.12;
+    controls.maxDistance = 3000;
+
+    var amb = new THREE.AmbientLight(0xffffff, 0.55);
+    scene.add(amb);
+    var hemi = new THREE.HemisphereLight(0xdfefff, 0x30241a, 0.5);
+    scene.add(hemi);
+    var dir = new THREE.DirectionalLight(0xffffff, 0.95);
+    dir.position.set(500, -300, 900);
+    scene.add(dir);
+    var dir2 = new THREE.DirectionalLight(0xffe0b8, 0.3);
+    dir2.position.set(900, 700, 400);
+    scene.add(dir2);
+
+    // bed
+    var bed = new THREE.Mesh(
+      new THREE.PlaneGeometry(BED, BED),
+      new THREE.MeshStandardMaterial({ color: 0x18222e, roughness: 0.95 })
+    );
+    scene.add(bed);
+    var grid = new THREE.GridHelper(BED, 80, 0x35506a, 0x223242);
+    grid.rotation.x = Math.PI / 2;
+    grid.position.set(BED / 2, BED / 2, 0.15);
+    grid.material.transparent = true;
+    grid.material.opacity = 0.75;
+    scene.add(grid);
+    var borderPts = [
+      new THREE.Vector3(0, 0, 0.3), new THREE.Vector3(BED, 0, 0.3),
+      new THREE.Vector3(BED, BED, 0.3), new THREE.Vector3(0, BED, 0.3),
+      new THREE.Vector3(0, 0, 0.3)
+    ];
+    var border = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(borderPts),
+      new THREE.LineBasicMaterial({ color: 0x25b3a0 }));
+    scene.add(border);
+
+    onResize();
+  }
+  window.addEventListener("resize", onResize);
+  function onResize() {
+    if (!renderer) return;
+    var host = document.getElementById("viewport");
+    var w = host.clientWidth || 600, h = host.clientHeight || 400;
+    renderer.setSize(w, h);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+
+  function applyClip() {
+    var z = state.clipZ === null ? 1e9 : state.clipZ;
+    clipPlane.constant = z;
+  }
+
+  function frameCamera(polys) {
+    var bb = G.bboxOfPolys(polys);
+    if (!isFinite(bb.minX)) return;
+    var cx = (bb.minX + bb.maxX) / 2, cy = (bb.minY + bb.maxY) / 2;
+    var diag = Math.max(bb.maxX - bb.minX, bb.maxY - bb.minY, state.P.height);
+    controls.target.set(cx, cy, state.P.height / 2);
+    var d = diag * 1.15;
+    camera.position.set(cx - d * 0.55, cy - d * 0.95, d * 0.75 + state.P.height);
+  }
+
+  function shapeFromPoly(poly) {
+    var shape = new THREE.Shape();
+    poly.outer.forEach(function (p, i) {
+      if (i === 0) shape.moveTo(p[0], p[1]); else shape.lineTo(p[0], p[1]);
+    });
+    shape.closePath();
+    poly.holes.forEach(function (hole) {
+      var path = new THREE.Path();
+      hole.forEach(function (p, i) {
+        if (i === 0) path.moveTo(p[0], p[1]); else path.lineTo(p[0], p[1]);
+      });
+      path.closePath();
+      shape.holes.push(path);
+    });
+    return shape;
+  }
+
+  function buildPreview(polys, keepCamera) {
+    if (letterGroup) {
+      letterGroup.traverse(function (o) {
+        if (o.geometry) o.geometry.dispose();
+      });
+      letterMats.forEach(function (m) { m.dispose(); });
+      letterMats = [];
+      scene.remove(letterGroup);
+    }
+    letterGroup = new THREE.Group();
+    var P = state.P;
+    if (!polys.length) { scene.add(letterGroup); return; }
+
+    // slab boundaries (footstep ranges, 0, H)
+    var bounds = [0, P.height];
+    if (P.footstep.on) {
+      [P.footstep.posLow, P.footstep.posHigh].forEach(function (pos) {
+        bounds.push(Math.max(0, Math.min(P.height, pos)));
+        bounds.push(Math.max(0, Math.min(P.height, pos + P.footstep.thickness)));
+      });
+    }
+    bounds = bounds.filter(function (v, i, a) { return a.indexOf(v) === i; }).sort(function (a, b) { return a - b; });
+    var slabs = [];
+    for (var bi = 0; bi + 1 < bounds.length; bi++) {
+      var z0 = bounds[bi], z1 = bounds[bi + 1];
+      if (z1 - z0 < 1e-9) continue;
+      var subs = P.slope > 0 ? Math.max(1, Math.ceil((z1 - z0) / 1.5)) : 1;
+      for (var si = 0; si < subs; si++) {
+        slabs.push([z0 + (z1 - z0) * si / subs, z0 + (z1 - z0) * (si + 1) / subs]);
+      }
+    }
+
+    var span = (P.passes - 1) * P.passOffset;
+    var matBody = new THREE.MeshStandardMaterial({ color: 0xff8c42, roughness: 0.55, metalness: 0.05, clippingPlanes: [clipPlane] });
+    var matLip = new THREE.MeshStandardMaterial({ color: 0xff6b35, roughness: 0.55, metalness: 0.05, clippingPlanes: [clipPlane] });
+    letterMats.push(matBody, matLip);
+    var showLines = document.getElementById("chk-layerlines").checked;
+    var lineMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.16, clippingPlanes: [clipPlane] });
+    letterMats.push(lineMat);
+    var zs = GC.layerZs(P);
+    var lineStep = zs.length > 140 ? 2 : 1;
+
+    slabs.forEach(function (slab) {
+      var za = slab[0], zb = slab[1], zm = (za + zb) / 2;
+      var layerAtMid = Math.min(zs.length, Math.max(1, Math.round(zm / P.layerH)));
+      var isLip = GC.isLipLayer(layerAtMid * P.layerH, P);
+      var lean = (P.compensate || 0) - (P.slope || 0) * (zm / P.height);
+      var outerOff, innerOff;
+      if (!P.reverse) {
+        outerOff = lean + P.bead / 2;
+        innerOff = lean - span - P.bead / 2 - (isLip ? P.footstep.extension : 0);
+      } else {
+        outerOff = lean + span + P.bead / 2;
+        innerOff = lean - P.bead / 2 - (isLip ? P.footstep.extension : 0);
+      }
+      var outerSet = G.offsetPolys(polys, outerOff);
+      var innerSet = G.offsetPolys(polys, innerOff);
+      var band = G.differencePolys(outerSet, innerSet);
+      band.forEach(function (poly) {
+        var shape = shapeFromPoly(poly);
+        var geo = new THREE.ExtrudeGeometry(shape, { depth: zb - za, bevelEnabled: false });
+        geo.translate(0, 0, za);
+        var mesh = new THREE.Mesh(geo, isLip ? matLip : matBody);
+        letterGroup.add(mesh);
+      });
+      if (showLines) {
+        // layer lines on the outer surface within this slab
+        G.outerRings(outerSet).forEach(function (ring) {
+          for (var li = Math.floor(za / P.layerH); li * P.layerH < zb; li++) {
+            var idx = li; // zs index = layer number -1
+            if (idx < 0 || idx >= zs.length || (idx % lineStep) !== 0) continue;
+            var z = zs[idx];
+            if (z < za - 1e-9 || z > zb + 1e-9) continue;
+            var pts = ring.concat([ring[0]]).map(function (p) { return new THREE.Vector3(p[0], p[1], z); });
+            var lg = new THREE.BufferGeometry().setFromPoints(pts);
+            letterGroup.add(new THREE.Line(lg, lineMat));
+          }
+        });
+      }
+    });
+
+    // preside + curl loops on first layer
+    function flatRings(polysIn) {
+      var rings = [];
+      polysIn.forEach(function (poly) { rings.push(poly.outer); poly.holes.forEach(function (h) { rings.push(h); }); });
+      return rings;
+    }
+    function loopLines(polysIn, color, z) {
+      var m = new THREE.LineBasicMaterial({ color: color, transparent: true, opacity: 0.9, clippingPlanes: [clipPlane] });
+      letterMats.push(m);
+      flatRings(polysIn).forEach(function (ring) {
+        var pts = ring.concat([ring[0]]).map(function (p) { return new THREE.Vector3(p[0], p[1], z); });
+        letterGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), m));
+      });
+    }
+    if (P.preside.on) {
+      for (var i = 0; i < P.preside.count; i++) {
+        var off = (P.preside.offset - span) - i * P.bead + (P.compensate || 0);
+        loopLines(G.offsetPolys(polys, off), 0xffd166, P.layerH);
+      }
+    }
+    if (P.curl.on) loopLines(G.offsetPolys(polys, P.curl.width + (P.compensate || 0)), 0xef476f, P.layerH);
+    if (P.bottomFill.on) {
+      var m2 = new THREE.LineBasicMaterial({ color: 0x4cc9f0, transparent: true, opacity: 0.85, clippingPlanes: [clipPlane] });
+      letterMats.push(m2);
+      zs.forEach(function (z) {
+        if (z > P.bottomFill.height + 1e-9) return;
+        GC.fillGridLoops(polys, P, z, P.bottomFill.feed).forEach(function (loop) {
+          var pts = loop.pts.map(function (p) { return new THREE.Vector3(p[0], p[1], z); });
+          letterGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), m2));
+        });
+      });
+    }
+    scene.add(letterGroup);
+    if (!keepCamera) frameCamera(polys);
+  }
+
+  /* ---------- stats & warnings ---------- */
+  function fmtTime(sec) {
+    sec = Math.round(sec);
+    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60);
+    return h > 0 ? (h + "j " + m + "m") : (m + " mnt");
+  }
+  function updateStats(polys, est) {
+    document.getElementById("st-layers").textContent = est.layers;
+    var grams = est.filamentMm * Math.PI * Math.pow(state.P.filamentD / 2, 2) * 1.24 / 1000;
+    document.getElementById("st-filament").textContent =
+      (est.filamentMm / 1000).toFixed(1) + " m · " + grams.toFixed(0) + " g";
+    document.getElementById("st-time").textContent = fmtTime(est.estSeconds);
+    var bb = G.bboxOfPolys(polys);
+    var dims = isFinite(bb.minX)
+      ? Math.round(bb.maxX - bb.minX) + " × " + Math.round(bb.maxY - bb.minY) + " × " + fmtVal(state.P.height, 1) + " mm"
+      : "–";
+    document.getElementById("st-dims").textContent = dims;
+    // warnings
+    var host = document.getElementById("warnings");
+    host.innerHTML = "";
+    function warn(msg) {
+      var d = document.createElement("div");
+      d.className = "warn"; d.textContent = "⚠ " + msg;
+      host.appendChild(d);
+    }
+    if (isFinite(bb.minX)) {
+      if (state.P.preside.on && state.P.preside.count > 0) {
+        var mgn = state.P.preside.offset;
+        if (bb.minX - mgn < 2 || bb.minY - mgn < 2 || bb.maxX + mgn > BED - 2 || bb.maxY + mgn > BED - 2) {
+          warn("Frame preside keluar bed — kecilkan jarak frame atau lebar huruf.");
+        }
+      }
+      if (state.P.curl.on && (bb.minX - state.P.curl.width < 0 || bb.minY - state.P.curl.width < 0 || bb.maxX + state.P.curl.width > BED || bb.maxY + state.P.curl.width > BED)) {
+        warn("Loop anti-curl keluar bed.");
+      }
+    }
+    if (state.P.footstep.on && (state.P.footstep.posHigh >= state.P.height || state.P.footstep.posLow >= state.P.height)) {
+      warn("Posisi pangkon di luar tinggi huruf — pangkon atas/bawah tidak akan terbentuk.");
+    }
+    if (state.P.slope > 0 && state.P.slope > state.P.height * 0.2) {
+      warn("Kemiringan besar: huruf menyusut kuat di puncak. Periksa preview.");
+    }
+  }
+
+  /* ---------- rebuild plumbing ---------- */
+  var rebuildTimer = null, lastPolys = null;
+  function scheduleRebuild() {
+    if (rebuildTimer) clearTimeout(rebuildTimer);
+    rebuildTimer = setTimeout(function () { rebuild(true); }, 90);
+  }
+  function rebuild(keepCamera) {
+    var polys = placedPolys();
+    lastPolys = polys;
+    var est = GC.estimate(polys, state.P);
+    buildPreview(polys, keepCamera);
+    updateStats(polys, est);
+    applyClip();
+    simpleBound.forEach(function (s) { s.show(); });
+  }
+
+  /* ---------- exports ---------- */
+  function download(name, text, mime) {
+    var blob = new Blob([text], { type: mime || "text/plain" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+  }
+  function safeName(s) {
+    return (s || "letter").replace(/[^a-zA-Z0-9_-]+/g, "-").replace(/^-+|-+$/g, "") || "letter";
+  }
+  function sourceLabel() {
+    return state.source.kind === "dxf" ? safeName(state.source.dxfName.replace(/\.dxf$/i, "")) : safeName(state.source.text);
+  }
+
+  /* ---------- wiring ---------- */
+  function init() {
+    initThree();
+    buildControls();
+    // font select
+    var sel = document.getElementById("in-font");
+    LITCAD_FONTS.forEach(function (f, i) {
+      var opt = document.createElement("option");
+      opt.value = i; opt.textContent = f.name;
+      sel.appendChild(opt);
+    });
+    sel.addEventListener("change", function () {
+      state.source.fontIdx = parseInt(sel.value, 10);
+      state.source.customFont = null;
+      invalidatePlaced();
+      rebuild(false);
+    });
+    document.getElementById("in-fontfile").addEventListener("change", function (ev) {
+      var file = ev.target.files[0];
+      if (!file) return;
+      file.arrayBuffer().then(function (buf) {
+        try {
+          state.source.customFont = opentype.parse(buf);
+          state.source.customName = file.name;
+          invalidatePlaced();
+          rebuild(false);
+        } catch (e) { alert("Font tidak terbaca: " + e.message); }
+      });
+    });
+    document.getElementById("in-text").addEventListener("input", function (ev) {
+      state.source.text = ev.target.value.toUpperCase();
+      invalidatePlaced();
+      scheduleRebuild();
+    });
+    // source tabs
+    document.querySelectorAll(".tab").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        document.querySelectorAll(".tab").forEach(function (t) { t.classList.remove("active"); });
+        tab.classList.add("active");
+        state.source.kind = tab.dataset.source;
+        document.getElementById("src-text").hidden = state.source.kind !== "text";
+        document.getElementById("src-dxf").hidden = state.source.kind !== "dxf";
+        invalidatePlaced();
+        rebuild(false);
+      });
+    });
+    // dxf input + drop
+    document.getElementById("in-dxffile").addEventListener("change", function (ev) {
+      if (ev.target.files[0]) loadDXFFile(ev.target.files[0]);
+    });
+    var dz = document.getElementById("dropzone");
+    var vp = document.getElementById("viewport");
+    [dz, vp].forEach(function (el) {
+      el.addEventListener("dragover", function (e) { e.preventDefault(); dz.classList.add("drag"); });
+      el.addEventListener("dragleave", function () { dz.classList.remove("drag"); });
+      el.addEventListener("drop", function (e) {
+        e.preventDefault(); dz.classList.remove("drag");
+        var f = e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) loadDXFFile(f);
+      });
+    });
+    document.getElementById("chk-layerlines").addEventListener("change", function () { scheduleRebuild(); });
+    // presets
+    document.querySelectorAll("#preset-chips .chip").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        document.querySelectorAll("#preset-chips .chip").forEach(function (c) { c.classList.remove("active"); });
+        chip.classList.add("active");
+        state.P = GC.cloneParams(GC.PRESETS[chip.dataset.preset]);
+        refreshControls();
+        scheduleRebuild();
+      });
+    });
+    // exports
+    document.getElementById("btn-gcode").addEventListener("click", function () {
+      var polys = placedPolys();
+      var out = GC.emitGcode(polys, state.P);
+      download("litcad-" + sourceLabel() + "-" + state.P.height + "mm.gcode", out.gcode);
+    });
+    document.getElementById("btn-ini").addEventListener("click", function () {
+      download("GcodePara.ini", GC.emitINI(state.P, sourceLabel() + ".dxf"));
+    });
+    document.getElementById("btn-png").addEventListener("click", function () {
+      renderer.render(scene, camera);
+      var a = document.createElement("a");
+      a.href = renderer.domElement.toDataURL("image/png");
+      a.download = "litcad-studio-preview.png";
+      a.click();
+    });
+    rebuild(false);
+    (function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    })();
+  }
+
+  function loadDXFFile(file) {
+    file.text().then(function (text) {
+      try {
+        var res = DXF.parseDXF(text);
+        if (!res.polys.length) {
+          document.getElementById("dxf-info").textContent =
+            "Tidak ada loop tertutup terbaca. " + (res.warnings.join(" ") || "");
+          return;
+        }
+        state.source.dxfPolys = res.polys;
+        state.source.dxfName = file.name;
+        var bb = res.bbox;
+        if (bb) {
+          var w = bb.maxX - bb.minX;
+          state.layoutWidth = Math.round(Math.max(60, Math.min(780, w)));
+        }
+        document.getElementById("dxf-info").textContent =
+          file.name + " · " + res.polys.length + " kontur · " +
+          (bb ? Math.round(bb.maxX - bb.minX) + "×" + Math.round(bb.maxY - bb.minY) + " mm asli" : "") +
+          (res.warnings.length ? " · " + res.warnings.join(" ") : "");
+        invalidatePlaced();
+        rebuild(false);
+      } catch (e) {
+        document.getElementById("dxf-info").textContent = "DXF gagal dibaca: " + e.message;
+      }
+    });
+  }
+
+  init();
+})();

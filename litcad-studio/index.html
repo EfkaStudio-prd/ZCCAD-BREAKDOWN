@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LitCAD Studio — Letter Sign Generator</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">LS</div>
+    <div>
+      <h1>LitCAD Studio</h1>
+      <p>Letter sign generator — slider &amp; live 3D preview, G-code dialek LitCAD</p>
+    </div>
+  </div>
+  <div class="actions">
+    <div class="chips" id="preset-chips">
+      <button data-preset="frame25" class="chip active">Preset 25 mm · 3 dinding</button>
+      <button data-preset="fix15" class="chip">Preset 15 mm · 1 dinding</button>
+    </div>
+    <button id="btn-gcode" class="btn primary">Export G-code</button>
+    <button id="btn-ini" class="btn">Simpan INI LitCAD</button>
+    <button id="btn-png" class="btn ghost">Screenshot 3D</button>
+  </div>
+</header>
+
+<main>
+  <aside id="panel">
+    <section class="card">
+      <h2>Sumber Huruf</h2>
+      <div class="tabs">
+        <button class="tab active" data-source="text">Teks</button>
+        <button class="tab" data-source="dxf">File DXF</button>
+      </div>
+      <div id="src-text">
+        <label class="lbl">Teks huruf
+          <input id="in-text" type="text" value="SIGN" maxlength="24" spellcheck="false">
+        </label>
+        <label class="lbl">Font
+          <select id="in-font"></select>
+        </label>
+        <label class="lbl filelbl">Pakai font .ttf sendiri
+          <input id="in-fontfile" type="file" accept=".ttf,.otf,.woff">
+        </label>
+      </div>
+      <div id="src-dxf" hidden>
+        <div id="dropzone">Jatuhkan file <b>.dxf</b> di sini<br><span>atau</span>
+          <label class="filelbl">Pilih file DXF<input id="in-dxffile" type="file" accept=".dxf"></label>
+        </div>
+        <p class="note" id="dxf-info">Outline DXF (LINE / POLYLINE / ARC / SPLINE) dibaca sebagai kontur huruf.</p>
+      </div>
+      <div class="ctl" id="ctl-layoutwidth"></div>
+    </section>
+    <div id="groups"></div>
+    <section class="card">
+      <h2>Preview</h2>
+      <div class="ctl" id="ctl-clipz"></div>
+      <label class="tgl"><input type="checkbox" id="chk-layerlines" checked> Garis lapis</label>
+      <p class="note">Geser slider → preview 3D berubah langsung. Ketik angka di kotak kanan slider untuk nilai persis.</p>
+    </section>
+  </aside>
+
+  <section id="stage">
+    <div id="viewport"></div>
+    <div id="stats-bar">
+      <span class="stat"><b id="st-layers">–</b> lapis</span>
+      <span class="stat"><b id="st-filament">–</b></span>
+      <span class="stat"><b id="st-time">–</b></span>
+      <span class="stat"><b id="st-dims">–</b></span>
+    </div>
+    <div id="warnings"></div>
+    <div id="hint">Drag: putar · Scroll: zoom · Klik kanan: geser</div>
+  </section>
+</main>
+
+<footer>
+  Parameter mengikuti INI LitCAD teruji (samples/template-gcode) — lihat docs/12 &amp; docs/13 di repo ZCCAD-BREAKDOWN.
+  Bed 800×800 mm · nozzle 1.2 mm · filamen 1.75 mm @1.24 g/cm³.
+</footer>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="vendor/clipper.js"></script>
+<script src="vendor/opentype.min.js"></script>
+<script src="js/fonts.js"></script>
+<script src="js/geometry.js"></script>
+<script src="js/dxf.js"></script>
+<script src="js/gcode.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
